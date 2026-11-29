@@ -342,6 +342,7 @@ body.theme-car .grid,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 #topbar .tagline {
@@ -392,11 +393,19 @@ body.theme-car .grid,
 
 #heroGameName {
   font-style: normal;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: all var(--transition-medium);
+  display: inline-block;
+  color: var(--cyan);
+  transition: color var(--transition-medium);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  #heroGameName {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .hero .sub {
@@ -819,7 +828,17 @@ body.theme-bird #heroTitle {
 }
 
 body.theme-bird #heroGameName {
-  background: linear-gradient(135deg, #ffd76a, #f0c060);
+  color: #ffd76a;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.theme-bird #heroGameName {
+    background: linear-gradient(135deg, #ffd76a, #f0c060);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 body.theme-bird .hero .sub {
@@ -847,8 +866,18 @@ body.theme-table #heroTitle {
 }
 
 body.theme-table #heroGameName {
-  background: linear-gradient(135deg, #d98e96, #e6c766, #8aa87a);
+  color: #b8860b;
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.theme-table #heroGameName {
+    background: linear-gradient(135deg, #d98e96, #e6c766, #8aa87a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 body.theme-table .hero .sub {
@@ -874,6 +903,10 @@ body.theme-table .card:hover {
 
 body.theme-table #topbar .brand {
   color: #b8860b;
+  -webkit-text-fill-color: #b8860b;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
 }
 
 body.theme-table #topbar .stats,
@@ -892,7 +925,17 @@ body.theme-car #heroTitle {
 }
 
 body.theme-car #heroGameName {
-  background: linear-gradient(135deg, #f0c060, #e8a13a, #d99a2b);
+  color: #f0c060;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.theme-car #heroGameName {
+    background: linear-gradient(135deg, #f0c060, #e8a13a, #d99a2b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 body.theme-car .hero .sub {
@@ -915,4 +958,8 @@ body.theme-car .card:hover {
 
 body.theme-car #topbar .brand {
   color: #e8a13a;
+  -webkit-text-fill-color: #e8a13a;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
 }

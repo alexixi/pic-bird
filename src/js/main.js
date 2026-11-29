@@ -35,43 +35,34 @@ const ICONS = {
 
 // État actuel du thème
 let currentTheme = null;
-let currentGameTitle = 'jeu';
 let lastThemeTimeout = null;
-let lastHoverTimeout = null;
 
 // Temps de transition en ms
 const TRANSITION_DURATION = 500;
 const HOVER_DELAY = 60; // délai avant d'appliquer le thème au survol
 
-function setTheme(theme, gameTitle = null) {
+function setTheme(theme) {
   // Annuler les timeouts précédents
   if (lastThemeTimeout) {
     clearTimeout(lastThemeTimeout);
   }
-  
+
   // Si on est déjà sur ce thème, ne rien faire
   if (currentTheme === theme) return;
-  
+
   // Stocker le thème actuel
   currentTheme = theme;
-  currentGameTitle = gameTitle || 'jeu';
-  
+
   // Retirer tous les thèmes
   document.body.classList.remove('theme-bird', 'theme-table', 'theme-car');
   document.querySelector('.bg').classList.remove('theme-bird', 'theme-table', 'theme-car');
-  
+
   // Appliquer le nouveau thème
   if (theme) {
     document.body.classList.add('theme-' + theme);
     document.querySelector('.bg').classList.add('theme-' + theme);
   }
-  
-  // Mettre à jour le titre du jeu
-  const gameNameEl = document.getElementById('heroGameName');
-  if (gameNameEl) {
-    gameNameEl.textContent = currentGameTitle;
-  }
-  
+
   // Réinitialiser après la transition
   lastThemeTimeout = setTimeout(() => {
     // Rien à faire, juste attendre la fin de la transition
@@ -79,7 +70,7 @@ function setTheme(theme, gameTitle = null) {
 }
 
 function resetTheme() {
-  setTheme(null, 'jeu');
+  setTheme(null);
 }
 
 function renderHub() {
@@ -121,7 +112,7 @@ function renderHub() {
       }
       // Appliquer le thème après un petit délai pour éviter les changements trop rapides
       hoverTimeout = setTimeout(() => {
-        setTheme(g.theme, g.title);
+        setTheme(g.theme);
       }, HOVER_DELAY);
     });
     

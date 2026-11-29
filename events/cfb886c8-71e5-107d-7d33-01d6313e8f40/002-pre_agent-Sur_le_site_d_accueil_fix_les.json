@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-29T20:09:09.908907+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e514138eb6261e26c6c0300bfcbc83e6",
+    "prompt": "Sur le site d'accueil fix les titres. Le dégradé masque le texte"
+  }
+}

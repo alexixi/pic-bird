@@ -1,0 +1,37 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-29T20:15:29.931161+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cbubyqv0S",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -rn \"heroGameName\\|heroTitle\\|brand\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src --include=\"*.css\" --include=\"*.js\" --include=\"*.html\" | grep -v \"style.css\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -rn \"heroGameName\\|heroTitle\\|brand\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src --include=\"*.css\" --include=\"*.js\" --include=\"*.html\" | grep -v \"style.css\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/index.html:13:  <span class=\"brand\">Catch Bird</span>",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/index.html:12:  <span class=\"brand\"><svg width=\"34\" height=\"20\" viewBox=\"0 0 34 20\" aria-hidden=\"true\"><rect x=\"1\" y=\"6\" width=\"32\" height=\"10\" rx=\"4\" fill=\"#e8a13a\" stroke=\"#7a5a14\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"2\" width=\"16\" height=\"8\" rx=\"3\" fill=\"#bcd8ea\" stroke=\"#7a5a14\" stroke-width=\"1.5\"/><circle cx=\"8\" cy=\"17\" r=\"3\" fill=\"#2b2b30\"/><circle cx=\"26\" cy=\"17\" r=\"3\" fill=\"#2b2b30\"/></svg>Parking Panic</span>",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/index.html:15:  <span class=\"brand\"><svg width=\"30\" height=\"20\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"#c9a227\" stroke-width=\"2\"/><circle cx=\"19\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"#d98e96\" stroke-width=\"2\"/><path d=\"M15 0.5 l2.2 2.2 -2.2 2.2 -2.2 -2.2 z\" fill=\"#c9a227\"/></svg>Plan de Table</span>",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/main.js:70:  const gameNameEl = document.getElementById('heroGameName');",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/index.html:22:  <span class=\"brand\">",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/index.html:43:    <h1><span id=\"heroTitle\">Choisis ton </span><em id=\"heroGameName\">jeu</em></h1>",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 47885
+  }
+}

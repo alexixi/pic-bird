@@ -1,0 +1,38 @@
+{
+  "seq": 65,
+  "received_at": "2026-11-29T20:29:58.304727+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "t1JMv21AE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M src/css/style.css",
+        " M src/js/main.js",
+        "?? events/5693c30d-5fd7-f4c4-c950-f04c2c10ca88/",
+        "?? events/cfb886c8-71e5-107d-7d33-01d6313e8f40/",
+        " src/css/style.css | 63 ++++++++++++++++++++++++++++++++++++++++++++++++-------",
+        " src/js/main.js    | 25 +++++++---------------",
+        " 2 files changed, 63 insertions(+), 25 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 61
+  }
+}

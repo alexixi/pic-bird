@@ -1,0 +1,15 @@
+{
+  "seq": 46,
+  "received_at": "2026-11-29T20:21:34.613873+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d3bee0db77fba02725207c68b162cb09",
+    "prompt": "C'est bon on voit le titre. Mais enlève le choisis ton devant le nom du jeu"
+  }
+}

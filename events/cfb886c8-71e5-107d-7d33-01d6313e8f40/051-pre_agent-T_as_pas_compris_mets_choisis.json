@@ -1,0 +1,15 @@
+{
+  "seq": 51,
+  "received_at": "2026-11-29T20:26:35.069876+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-bd7462270dbbbaf80e2ea383f7b8d1c1",
+    "prompt": "T'as pas compris, mets choisis ton jeu mais pas choisi ton \"nom du jeu\" ! c'est pas correcte comme phrase"
+  }
+}

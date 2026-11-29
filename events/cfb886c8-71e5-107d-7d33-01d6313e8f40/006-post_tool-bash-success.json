@@ -1,0 +1,39 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-29T20:09:13.444039+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PvutARSCL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird -type f \\( -name \"*.html\" -o -name \"*.tsx\" -o -name \"*.jsx\" -o -name \"*.vue\" -o -name \"*.css\" -o -name \"*.scss\" \\) | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird -type f \\( -name \"*.html\" -o -name \"*.tsx\" -o -name \"*.jsx\" -o -name \"*.vue\" -o -name \"*.css\" -o -name \"*.scss\" \\) | head -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/index.html",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 340
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "seq": 34,
+  "received_at": "2026-11-29T20:18:20.097118+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Lj0U2GT48",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "old_string": [
+        "#heroGameName {",
+        "  font-style: normal;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "  -webkit-text-fill-color: transparent;",
+        "  transition: all var(--transition-medium);",
+        "}"
+      ],
+      "new_string": [
+        "#heroGameName {",
+        "  font-style: normal;",
+        "  display: inline-block;",
+        "  color: var(--cyan);",
+        "  transition: color var(--transition-medium);",
+        "}",
+        "",
+        "@supports ((-webkit-background-clip: text) or (background-clip: text)) {",
+        "  #heroGameName {",
+        "    background: var(--grad);",
+        "    -webkit-background-clip: text;",
+        "    background-clip: text;",
+        "    color: transparent;",
+        "    -webkit-text-fill-color: transparent;",
+        "  }",
+        "}"
+      ]
+    }
+  }
+}

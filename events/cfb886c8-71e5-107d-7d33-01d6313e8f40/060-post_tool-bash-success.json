@@ -1,0 +1,32 @@
+{
+  "seq": 60,
+  "received_at": "2026-11-29T20:27:16.374662+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sweBws6M6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"gameTitle\\|heroGameName\\|currentGameTitle\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/main.js; echo \"exit: $?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"gameTitle\\|heroGameName\\|currentGameTitle\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/main.js; echo \"exit: $?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "exit: 1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 8296
+  }
+}

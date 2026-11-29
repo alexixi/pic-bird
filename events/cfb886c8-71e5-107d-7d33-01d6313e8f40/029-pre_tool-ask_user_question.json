@@ -1,0 +1,62 @@
+{
+  "seq": 29,
+  "received_at": "2026-11-29T20:16:49.062511+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "ui.ask_user_question",
+    "tool_call_id": "1pc7vg80b",
+    "tool_input": {
+      "questions": [
+        {
+          "header": "Apparence",
+          "question": "Sur la page d'accueil, que se passe-t-il visuellement avec les titres (logo \"Pic'Bird\" en haut, et le gros titre \"Choisis ton jeu\") ?",
+          "options": [
+            {
+              "label": "Bloc de couleur sans texte",
+              "description": "On voit un rectangle de dégradé mais aucun texte à l'intérieur"
+            },
+            {
+              "label": "Texte invisible",
+              "description": "Le texte a disparu complètement, on ne voit rien"
+            },
+            {
+              "label": "Texte illisible",
+              "description": "Le texte est là mais illisible / mal contrasté sur le fond"
+            },
+            {
+              "label": "Autre",
+              "description": "Décrivez ce que vous voyez"
+            }
+          ]
+        },
+        {
+          "header": "Où ?",
+          "question": "Le problème concerne quels titres exactement ?",
+          "options": [
+            {
+              "label": "Les deux",
+              "description": "Le logo en haut + le gros titre du hero"
+            },
+            {
+              "label": "Gros titre uniquement",
+              "description": "Juste \"Choisis ton jeu\" au centre"
+            },
+            {
+              "label": "Logo uniquement",
+              "description": "Juste \"Pic'Bird\" dans la barre du haut"
+            },
+            {
+              "label": "Au survol d'une carte",
+              "description": "Seulement quand je survole une carte de jeu (thème qui change)"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

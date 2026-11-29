@@ -1,0 +1,48 @@
+{
+  "seq": 11,
+  "received_at": "2026-11-29T20:10:04.884107+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "YxZ8dNFq4",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "old_string": [
+        "#topbar .brand {",
+        "  font-family: 'Sora', sans-serif;",
+        "  font-size: 22px;",
+        "  font-weight: 800;",
+        "  letter-spacing: 0.3px;",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "}"
+      ],
+      "new_string": [
+        "#topbar .brand {",
+        "  font-family: 'Sora', sans-serif;",
+        "  font-size: 22px;",
+        "  font-weight: 800;",
+        "  letter-spacing: 0.3px;",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "  -webkit-text-fill-color: transparent;",
+        "}"
+      ]
+    }
+  }
+}

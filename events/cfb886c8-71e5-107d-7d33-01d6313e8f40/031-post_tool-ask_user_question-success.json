@@ -1,0 +1,80 @@
+{
+  "seq": 31,
+  "received_at": "2026-11-29T20:17:29.627269+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "ui.ask_user_question",
+    "tool_call_id": "1pc7vg80b",
+    "tool_input": {
+      "questions": [
+        {
+          "header": "Apparence",
+          "options": [
+            {
+              "description": "On voit un rectangle de dégradé mais aucun texte à l'intérieur",
+              "label": "Bloc de couleur sans texte"
+            },
+            {
+              "description": "Le texte a disparu complètement, on ne voit rien",
+              "label": "Texte invisible"
+            },
+            {
+              "description": "Le texte est là mais illisible / mal contrasté sur le fond",
+              "label": "Texte illisible"
+            },
+            {
+              "description": "Décrivez ce que vous voyez",
+              "label": "Autre"
+            }
+          ],
+          "question": "Sur la page d'accueil, que se passe-t-il visuellement avec les titres (logo \"Pic'Bird\" en haut, et le gros titre \"Choisis ton jeu\") ?"
+        },
+        {
+          "header": "Où ?",
+          "options": [
+            {
+              "description": "Le logo en haut + le gros titre du hero",
+              "label": "Les deux"
+            },
+            {
+              "description": "Juste \"Choisis ton jeu\" au centre",
+              "label": "Gros titre uniquement"
+            },
+            {
+              "description": "Juste \"Pic'Bird\" dans la barre du haut",
+              "label": "Logo uniquement"
+            },
+            {
+              "description": "Seulement quand je survole une carte de jeu (thème qui change)",
+              "label": "Au survol d'une carte"
+            }
+          ],
+          "question": "Le problème concerne quels titres exactement ?"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "answers": [
+        {
+          "answer": "Bloc de couleur sans texte",
+          "isOther": false,
+          "question": "Sur la page d'accueil, que se passe-t-il visuellement avec les titres (logo \"Pic'Bird\" en haut, et le gros titre \"Choisis ton jeu\") ?"
+        },
+        {
+          "answer": "Gros titre uniquement",
+          "isOther": false,
+          "question": "Le problème concerne quels titres exactement ?"
+        }
+      ],
+      "cancelled": false
+    },
+    "tool_error": null,
+    "duration_ms": 40463
+  }
+}

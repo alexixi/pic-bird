@@ -1,0 +1,46 @@
+{
+  "seq": 14,
+  "received_at": "2026-11-29T20:10:05.091336+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "exnypukak",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "new_string": [
+        "#heroGameName {",
+        "  font-style: normal;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "  -webkit-text-fill-color: transparent;",
+        "  transition: all var(--transition-medium);",
+        "}"
+      ],
+      "old_string": [
+        "#heroGameName {",
+        "  font-style: normal;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "  transition: all var(--transition-medium);",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 50
+  }
+}
