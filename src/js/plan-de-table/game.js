@@ -41,7 +41,8 @@ const el = {
 const gtx = el.graph.getContext('2d');
 
 // ---------- Scoring ----------
-const VOISIN_BONUS = 0.5; // fraction de v ajoutée pour les voisins directs
+// La logique de scoring pure vit dans scoring.js (partagée avec la CLI agent) :
+// planRelMap / planSameTable / planAdjacent / planComputeScore.
 
 // ---------- Têtes des invités ----------
 // Paramètres déterministes dérivés du prénom : la même personne a toujours la même tête.
@@ -230,54 +231,17 @@ function drawFace(name, x, y, r) {
   }
 }
 
-function relMap() {
-  const m = new Map();
-  for (const r of level.relations) {
-    const k = r.a < r.b ? r.a + '_' + r.b : r.b + '_' + r.a;
-    m.set(k, r.v);
-  }
-  return m;
-}
+// Wrappers sur le scoring pur (scoring.js) avec l'état global du jeu.
+function relMap() { return planRelMap(level); }
 
 function seatOf(g) { return placement[g]; }
 
-function sameTable(a, b) {
-  const sa = seatOf(a), sb = seatOf(b);
-  return sa && sb && sa.table === sb.table;
-}
+function sameTable(a, b) { return planSameTable(level, placement, a, b); }
 
-function adjacent(a, b) {
-  const sa = seatOf(a), sb = seatOf(b);
-  if (!sa || !sb || sa.table !== sb.table) return false;
-  const n = level.seats;
-  const d = Math.abs(sa.seat - sb.seat);
-  return d === 1 || d === n - 1;
-}
+function adjacent(a, b) { return planAdjacent(level, placement, a, b); }
 
 // Calcule le score brut, l'ambiance 0..100, et les conflits courants.
-function computeScore() {
-  const rel = relMap();
-  let total = 0;
-  let sumPos = 0, sumNeg = 0;
-  const conflicts = [];
-  const happy = [];
-  for (const r of level.relations) {
-    if (r.v > 0) sumPos += r.v; else sumNeg += r.v;
-  }
-  for (const r of level.relations) {
-    if (!sameTable(r.a, r.b)) continue;
-    let c = r.v;
-    if (adjacent(r.a, r.b)) c += Math.round(r.v * VOISIN_BONUS);
-    total += c;
-    if (r.v < 0) conflicts.push({ a: r.a, b: r.b, v: r.v, adjacent: adjacent(r.a, r.b) });
-    else if (r.v >= 2) happy.push({ a: r.a, b: r.b });
-  }
-  const maxTotal = Math.round(sumPos * (1 + VOISIN_BONUS));
-  const minTotal = Math.round(sumNeg * (1 + VOISIN_BONUS));
-  const span = maxTotal - minTotal || 1;
-  const ambiance = Math.max(0, Math.min(100, Math.round(100 * (total - minTotal) / span)));
-  return { total, ambiance, conflicts, happy, sumPos, sumNeg };
-}
+function computeScore() { return planComputeScore(level, placement); }
 
 // ---------- Rendu ----------
 function tableSize() { return Math.max(260, level.seats * 92); }

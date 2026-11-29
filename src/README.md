@@ -118,7 +118,8 @@ Le calibrage des seuils a été vérifié par simulation : un placement aléatoi
 - `src/js/plan-de-table/index.html` — HUD, panneau du schéma, tables, écrans
 - `src/js/plan-de-table/style.css` — habillage
 - `src/js/plan-de-table/levels.js` — données des 3 niveaux (invités, relations, seuils)
-- `src/js/plan-de-table/game.js` — graphe, drag & drop, scoring, progression
+- `src/js/plan-de-table/scoring.js` — scoring pur (sans DOM), partagé web/CLI agent
+- `src/js/plan-de-table/game.js` — graphe, drag & drop, progression (scoring via scoring.js)
 
 ---
 
@@ -168,8 +169,9 @@ haut de l'écran ; les touches de chaque action sont affichées en bas.
 - `src/js/parking-panic/levels.js` — les 4 voitures jouables, les 2 archétypes de monde et les données des 8 niveaux
 - `src/js/parking-panic/engine.js` — physique (modèle bicycle), collisions OBB/SAT (murs, blocs bloquants, voitures), détection de place
 - `src/js/parking-panic/traffic.js` — voitures perturbatrices (chemins, freinage, collisions)
+- `src/js/parking-panic/sim.js` — boucle de jeu autonome (sans DOM), partagée web/CLI agent
 - `src/js/parking-panic/render.js` — caméra et dessin du monde (canvas 2D)
-- `src/js/parking-panic/game.js` — boucle de jeu, entrées clavier, HUD, progression
+- `src/js/parking-panic/game.js` — entrées clavier, HUD, progression (boucle via sim.js)
 
 ---
 
@@ -194,15 +196,28 @@ src/
     │   ├── index.html
     │   ├── style.css
     │   ├── levels.js
+    │   ├── scoring.js     ← scoring pur, partagé web/CLI
     │   └── game.js
     └── parking-panic/
         ├── index.html
         ├── style.css
         ├── levels.js
-        ├── engine.js
-        ├── traffic.js
+        ├── engine.js      ← physique + collisions (OBB/SAT)
+        ├── traffic.js     ← circulation
+        ├── sim.js         ← boucle de jeu autonome, partagée web/CLI
         ├── render.js
         └── game.js
+```
+
+Et à la racine du repo, l'interface agent (voir étape 7) :
+
+```
+cli/
+├── README.md
+├── picbird.js            ← CLI
+├── mcp.js                ← serveur MCP stdio
+├── core.js               ← charge les moteurs des jeux (vm) + outils métier
+└── solve-in-context.js   ← recherche de trajectoire exécutée dans le vm
 ```
 
 Chaque jeu expose une petite interface commune (démarrer, score courant, seuil de
@@ -250,10 +265,27 @@ réussite, « réussi ? ») pour que le hub puisse :
 - Améliorations : écran de victoire entre les jeux, récapitulatif des scores,
   éventuels sons, page « à propos ».
 
-### Étape 7 — Utilisable par un agent
-- Exposer une interface utilisable par un agent (ligne de commande ou API/MCP) en
-  parallèle de l'interface web, par exemple pour lancer une partie, lire le score
-  ou la progression sans ouvrir de navigateur.
+### Étape 7 — Utilisable par un agent (fait)
+- Voir **`AGENT.md` à la racine du repo** : mode d'emploi pour qu'un agent joue
+  aux jeux (démo auto, CLI, MCP, formats, sauvegarde).
+- La logique des jeux est désormais **partagée** entre le web et un agent :
+  - `plan-de-table/scoring.js` : scoring pur (sans DOM), utilisé par `game.js` et la CLI ;
+  - `parking-panic/sim.js` : boucle de jeu autonome (`createSim`, `step`, `clone`),
+    utilisée par `game.js` et la CLI ; `engine.js` précalcule les collisions statiques.
+- **CLI** `cli/picbird.js` (Node, zéro dépendance) : `node cli/picbird.js status`,
+  `plan solve/validate <n>`, `parking state/drive/auto/solve <n>`, `catchbird photo <score>`,
+  `save show/export/import`. Sortie `--json` pour les agents. Voir `cli/README.md`.
+- **Serveur MCP** `cli/mcp.js` (JSON-RPC stdio pur, sans SDK) : 16 outils `picbird_*`
+  (mêmes opérations que la CLI) — `node cli/mcp.js` à connecter comme serveur MCP.
+- **Skill Vibe** `.vibe/skills/picbird/SKILL.md` : enseigne à l'agent le workflow
+  (status → plan solve/validate → parking auto/drive itératif → catchbird).
+- La progression se lit/écrit dans un fichier JSON (`picbird-save.json`, `--save` /
+  `$PICBIRD_SAVE`), échangeable avec le `localStorage` du navigateur
+  (`save export/import`). Les simulations sont déterministes (`--seed`).
+- Parking Panic se pilote par un agent en **itératif** : `parking drive <n>
+  --script S --state-in F --state-out F` chaîne les segments (lire l'état, décider,
+  répéter) ; `parking auto <n>` (pure pursuit) résout seul les places en
+  bataille/épi ; `parking solve <n>` (beam search) propose des scripts.
 
 ### Étape 8 — Rapport
 - Rédiger `report.md` à la racine : réflexion sur le processus de travail

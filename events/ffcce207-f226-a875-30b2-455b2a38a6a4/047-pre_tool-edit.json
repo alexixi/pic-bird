@@ -1,0 +1,38 @@
+{
+  "seq": 47,
+  "received_at": "2026-11-25T13:08:52.135255+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "DH2yBUbuW",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/game.js",
+      "old_string": [
+        "function toggleGear() {",
+        "  if (!playing || !player) return;",
+        "  if (Math.abs(player.speed) < 6) {",
+        "    player.gear *= -1;",
+        "    toast(player.gear > 0 ? 'Mode marche avant (AV)' : 'Mode marche arrière (AR)');",
+        "  } else {",
+        "    toast('Ralentissez complètement pour changer de mode (R)');",
+        "  }",
+        "}"
+      ],
+      "new_string": [
+        "function toggleGear() {",
+        "  if (!playing || !sim) return;",
+        "  if (sim.toggleGear()) {",
+        "    toast(sim.player.gear > 0 ? 'Mode marche avant (AV)' : 'Mode marche arrière (AR)');",
+        "  } else {",
+        "    toast('Ralentissez complètement pour changer de mode (R)');",
+        "  }",
+        "}"
+      ]
+    }
+  }
+}

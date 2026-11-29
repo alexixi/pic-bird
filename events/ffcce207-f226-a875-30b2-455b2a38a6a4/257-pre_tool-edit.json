@@ -1,0 +1,30 @@
+{
+  "seq": 257,
+  "received_at": "2026-11-25T14:18:06.928345+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Cp9mpT7Uf",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/README.md",
+      "old_string": [
+        "- `src/js/plan-de-table/index.html` — HUD, panneau du schéma, tables, écrans",
+        "- `src/js/plan-de-table/style.css` — habillage",
+        "- `src/js/plan-de-table/levels.js` — données des 3 niveaux (invités, relations, seuils)",
+        "- `src/js/plan-de-table/game.js` — graphe, drag & drop, scoring, progression"
+      ],
+      "new_string": [
+        "- `src/js/plan-de-table/index.html` — HUD, panneau du schéma, tables, écrans",
+        "- `src/js/plan-de-table/style.css` — habillage",
+        "- `src/js/plan-de-table/levels.js` — données des 3 niveaux (invités, relations, seuils)",
+        "- `src/js/plan-de-table/scoring.js` — scoring pur (sans DOM), partagé web/CLI agent",
+        "- `src/js/plan-de-table/game.js` — graphe, drag & drop, progression (scoring via scoring.js)"
+      ]
+    }
+  }
+}

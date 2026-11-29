@@ -1,0 +1,35 @@
+{
+  "seq": 342,
+  "received_at": "2026-11-29T14:56:47.014672+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "2W6dzf45z",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/.vibe/skills/picbird/SKILL.md",
+      "old_string": [
+        "## Deux interfaces au choix",
+        "",
+        "- **CLI** : `node cli/picbird.js <commande> [--json] [--save <fichier>]`",
+        "  (voir `cli/README.md` pour le détail ; `--json` pour une sortie machine)",
+        "- **MCP** : `node cli/mcp.js` (JSON-RPC stdio, 16 outils `picbird_*`) — à",
+        "  connecter comme serveur MCP dans la config du client."
+      ],
+      "new_string": [
+        "## Deux interfaces au choix",
+        "",
+        "- **CLI** : `node cli/picbird.js <commande> [--json] [--save <fichier>]`",
+        "  (voir `cli/README.md` pour le détail ; `--json` pour une sortie machine)",
+        "- **MCP** : `node cli/mcp.js` (JSON-RPC stdio, 16 outils `picbird_*`) — à",
+        "  connecter comme serveur MCP dans la config du client.",
+        "- **Démo** : `node cli/agent-demo.js --fresh` fait terminer tout le parcours",
+        "  par un agent, sans intervention."
+      ]
+    }
+  }
+}

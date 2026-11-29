@@ -1,0 +1,39 @@
+{
+  "seq": 158,
+  "received_at": "2026-11-25T13:57:53.227875+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JWDTbKw9n",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for n in 0 1 2 3 4 5 6 7; do node cli/picbird.js parking auto $n --json | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);console.log('niveau '+j.index+' ('+j.name+') success='+j.success+' t='+j.time.toFixed(1)+' chocs='+j.shocks+' pos=('+j.player.x.toFixed(0)+','+j.player.y.toFixed(0)+') cap='+j.player.angle.toFixed(2))})\"; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for n in 0 1 2 3 4 5 6 7; do node cli/picbird.js parking auto $n --json | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);console.log('niveau '+j.index+' ('+j.name+') success='+j.success+' t='+j.time.toFixed(1)+' chocs='+j.shocks+' pos=('+j.player.x.toFixed(0)+','+j.player.y.toFixed(0)+') cap='+j.player.angle.toFixed(2))})\"; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "niveau 0 (Première place) success=true t=6.6 chocs=0 pos=(701,202) cap=-1.77",
+        "niveau 1 (Entre deux voitures) success=true t=6.4 chocs=0 pos=(701,242) cap=-1.78",
+        "niveau 2 (Créneau tranquille) success=false t=60.0 chocs=1 pos=(699,501) cap=-0.68",
+        "niveau 3 (Bataille serrée) success=true t=6.8 chocs=0 pos=(650,241) cap=-1.57",
+        "niveau 4 (Parking en épi) success=false t=60.0 chocs=0 pos=(647,251) cap=25.26",
+        "niveau 5 (Rue passante) success=false t=60.0 chocs=1 pos=(699,501) cap=-0.69",
+        "niveau 6 (Créneau sous pression) success=false t=60.0 chocs=1 pos=(310,572) cap=-0.12",
+        "niveau 7 (Le boss du parking) success=false t=60.0 chocs=1 pos=(396,563) cap=-0.12",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

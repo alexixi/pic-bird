@@ -1,0 +1,61 @@
+{
+  "seq": 184,
+  "received_at": "2026-11-25T14:07:54.187194+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "sj5DGwEuH",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/core.js",
+      "new_string": [
+        "// Simule un script de conduite sur un niveau. Si la voiture est garée",
+        "// (maintenue 1 s dans la place cible), enregistre le chrono dans la",
+        "// sauvegarde comme dans le jeu web.",
+        "// opts.stateIn : fichier JSON d'état de sim (repart de cet état) ;",
+        "// opts.stateOut : fichier où écrire l'état final (pilotage itératif).",
+        "function parkingDrive(opts, i, scriptRaw, seed) {",
+        "  opts = opts || {};",
+        "  const ctx = loadParking({ store: loadStore(opts.save), seed: seed == null ? 1 : seed });",
+        "  const lv = ctx.PARKING_LEVELS[i];",
+        "  if (!lv) throw new Error('Niveau inconnu: ' + i);",
+        "  const segs = parseScript(scriptRaw);",
+        "  let sim;",
+        "  if (opts.stateIn) {",
+        "    sim = simFromState(ctx, lv, JSON.parse(fs.readFileSync(opts.stateIn, 'utf8')));",
+        "  } else {",
+        "    sim = ctx.createSim(lv);",
+        "  }",
+        "  const events = runScript(sim, segs);",
+        "  if (opts.stateOut) fs.writeFileSync(opts.stateOut, JSON.stringify(simToState(sim), null, 2) + '\\n');",
+        "  const state = simState(sim);"
+      ],
+      "old_string": [
+        "// Simule un script de conduite sur un niveau. Si la voiture est garée",
+        "// (maintenue 1 s dans la place cible), enregistre le chrono dans la",
+        "// sauvegarde comme dans le jeu web.",
+        "function parkingDrive(opts, i, scriptRaw, seed) {",
+        "  opts = opts || {};",
+        "  const ctx = loadParking({ store: loadStore(opts.save), seed: seed == null ? 1 : seed });",
+        "  const lv = ctx.PARKING_LEVELS[i];",
+        "  if (!lv) throw new Error('Niveau inconnu: ' + i);",
+        "  const segs = parseScript(scriptRaw);",
+        "  const sim = ctx.createSim(lv);",
+        "  const events = runScript(sim, segs);",
+        "  const state = simState(sim);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/core.js",
+      "lines_changed": 20,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

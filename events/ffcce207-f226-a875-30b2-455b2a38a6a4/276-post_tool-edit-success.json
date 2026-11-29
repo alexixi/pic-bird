@@ -1,0 +1,67 @@
+{
+  "seq": 276,
+  "received_at": "2026-11-25T14:22:03.105085+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "I4lZoIJfq",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "new_string": [
+        "  // 7 — créneau, trafic dans les deux sens",
+        "  Object.assign(streetWorld(1400, 780), {",
+        "    name: 'Créneau sous pression',",
+        "    desc: 'Créneau entre deux voitures de travers, et des voitures qui passent dans les deux sens.',",
+        "    car: 'break',",
+        "    start: { x: 180, y: 585, angle: 0 },",
+        "    spots: [ { x: 700, y: 500, w: 104, h: 38, angle: 0 } ],",
+        "    target: 0,",
+        "    parked: [",
+        "      { x: 630, y: 502, angle: 0.09, w: 50, h: 23, color: '#9aa0a8' },",
+        "      { x: 772, y: 498, angle: -0.08, w: 50, h: 23, color: '#7d6a55' },",
+        "      { x: 300, y: 500, angle: -0.05, w: 50, h: 23, color: '#5f8f5a' },",
+        "      { x: 1100, y: 500, angle: 0.08, w: 50, h: 23, color: '#8f6fb8' }",
+        "    ],",
+        "    traffic: [",
+        "      laneFwd(1400, 100, { color: '#c94f4f', spec: 'berline', phase: 0.2, gap: 3 }),",
+        "      laneBwd(1400, 85, { color: '#4a90d9', spec: 'citadine', phase: 0.65, gap: 4 })",
+        "    ]",
+        "  }),"
+      ],
+      "old_string": [
+        "  // 7 — créneau plus étroit, trafic dans les deux sens",
+        "  Object.assign(streetWorld(1400, 780), {",
+        "    name: 'Créneau sous pression',",
+        "    desc: 'Créneau plus étroit entre deux voitures de travers, et des voitures qui passent dans les deux sens.',",
+        "    car: 'break',",
+        "    start: { x: 180, y: 585, angle: 0 },",
+        "    spots: [ { x: 700, y: 500, w: 92, h: 34, angle: 0 } ],",
+        "    target: 0,",
+        "    parked: [",
+        "      { x: 636, y: 502, angle: 0.18, w: 50, h: 23, color: '#9aa0a8' },",
+        "      { x: 766, y: 498, angle: -0.16, w: 50, h: 23, color: '#7d6a55' },",
+        "      { x: 300, y: 500, angle: -0.05, w: 50, h: 23, color: '#5f8f5a' },",
+        "      { x: 1100, y: 500, angle: 0.08, w: 50, h: 23, color: '#8f6fb8' }",
+        "    ],",
+        "    traffic: [",
+        "      laneFwd(1400, 120, { color: '#c94f4f', spec: 'berline', phase: 0.2, gap: 2 }),",
+        "      laneBwd(1400, 100, { color: '#4a90d9', spec: 'citadine', phase: 0.65, gap: 3 })",
+        "    ]",
+        "  }),"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "lines_changed": 19,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

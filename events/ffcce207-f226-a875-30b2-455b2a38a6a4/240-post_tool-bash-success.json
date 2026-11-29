@@ -1,0 +1,41 @@
+{
+  "seq": 240,
+  "received_at": "2026-11-25T14:15:00.794385+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ru9hbChjn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -i \"s|const SAVE = '/tmp/agent-save.json';|const SAVE = process.env.PICBIRD_SAVE \\|\\| '/tmp/agent-save.json';|\" /tmp/agent-demo.js && PICBIRD_SAVE=/home/matheline/Documents/Semestre9/Agentique/pic-bird/picbird-save.json node /tmp/agent-demo.js 2>&1 | tail -2 && node cli/picbird.js status && node cli/picbird.js save show"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -i \"s|const SAVE = '/tmp/agent-save.json';|const SAVE = process.env.PICBIRD_SAVE \\|\\| '/tmp/agent-save.json';|\" /tmp/agent-demo.js && PICBIRD_SAVE=/home/matheline/Documents/Semestre9/Agentique/pic-bird/picbird-save.json node /tmp/agent-demo.js 2>&1 | tail -2 && node cli/picbird.js status && node cli/picbird.js save show",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "pos=(718.8,503.5) cap=0.04 vit=0.0 gear=1",
+        "niveauReussi=true",
+        "Parcours Pic'Bird (sauvegarde : /home/matheline/Documents/Semestre9/Agentique/pic-bird/picbird-save.json)",
+        "  1. Catch Bird — débloqué — Aucune photo pour le moment — objectif : un record de 100 pts",
+        "  2. Plan de Table — verrouillé — Aucun niveau réussi sur 3",
+        "  3. Parking Panic — verrouillé — Niveaux réussis 1/8 — objectif 5",
+        "Sauvegarde : /home/matheline/Documents/Semestre9/Agentique/pic-bird/picbird-save.json",
+        "  catch-bird : null",
+        "  plan-de-table : null",
+        "  parking-panic : {\"unlocked\":3,\"done\":{\"2\":21.6},\"cleared\":false}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

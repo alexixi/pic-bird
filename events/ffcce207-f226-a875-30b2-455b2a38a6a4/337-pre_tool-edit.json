@@ -1,0 +1,38 @@
+{
+  "seq": 337,
+  "received_at": "2026-11-29T14:56:32.595336+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "1LwU7A6CP",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/README.md",
+      "old_string": [
+        "```",
+        "cli/",
+        "├── README.md",
+        "├── picbird.js            CLI (parse args, rendu texte/--json)",
+        "├── mcp.js                serveur MCP stdio (JSON-RPC pur, sans SDK)",
+        "├── core.js               charge les moteurs des jeux (vm) + outils métier",
+        "└── solve-in-context.js   recherche de trajectoire exécutée dans le vm",
+        "```"
+      ],
+      "new_string": [
+        "```",
+        "cli/",
+        "├── README.md",
+        "├── picbird.js            CLI (parse args, rendu texte/--json)",
+        "├── mcp.js                serveur MCP stdio (JSON-RPC pur, sans SDK)",
+        "├── agent-demo.js         agent de démo : termine le parcours tout seul",
+        "├── core.js               charge les moteurs des jeux (vm) + outils métier",
+        "└── solve-in-context.js   recherche de trajectoire exécutée dans le vm",
+        "```"
+      ]
+    }
+  }
+}

@@ -16,7 +16,7 @@
 const SAVE_KEY = 'picbird.parkingPanic';
 const NEED_PDT_DONE = 2;  // niveaux de Plan de Table à réussir pour débloquer Parking Panic
 const NEED_DONE = 5;      // niveaux à réussir sur PARKING_LEVELS.length pour réussir le jeu
-const SHOCK_PENALTY = 2;  // secondes ajoutées au chrono par choc
+// SHOCK_PENALTY est défini dans engine.js (partagé avec la simulation sim.js)
 
 // ---------- Sauvegarde ----------
 function loadSave() {
@@ -51,14 +51,16 @@ const el = {
 };
 
 // ---------- État ----------
+// La simulation autonome (sim.js) est la source de vérité ; player, traffic
+// et inp en sont des alias pour le HUD et les entrées clavier.
 let levelIdx = 0;
 let level = null;
+let sim = null;
 let player = null;
 let traffic = [];
 let inp = { up: false, down: false, left: false, right: false, hand: false };
 let playing = false; // une partie est en cours
 let time = 0, shocks = 0, parkT = 0, flash = 0;
-let lastShock = -10; // cooldown anti-rebond des chocs (s)
 
 // ---------- Canvas ----------
 const canvas = $('game');
@@ -92,10 +94,9 @@ window.addEventListener('keyup', (e) => {
 });
 
 function toggleGear() {
-  if (!playing || !player) return;
-  if (Math.abs(player.speed) < 6) {
-    player.gear *= -1;
-    toast(player.gear > 0 ? 'Mode marche avant (AV)' : 'Mode marche arrière (AR)');
+  if (!playing || !sim) return;
+  if (sim.toggleGear()) {
+    toast(sim.player.gear > 0 ? 'Mode marche avant (AV)' : 'Mode marche arrière (AR)');
   } else {
     toast('Ralentissez complètement pour changer de mode (R)');
   }
@@ -105,11 +106,12 @@ function toggleGear() {
 function loadLevel(i) {
   levelIdx = i;
   level = PARKING_LEVELS[i];
-  player = makeCar(CAR_SPECS[level.car], level.start.x, level.start.y, level.start.angle);
-  traffic = level.traffic.map(makeTraffic);
+  sim = createSim(level);
+  player = sim.player;
+  traffic = sim.traffic;
+  inp = sim.inp;
   time = 0; shocks = 0; parkT = 0; flash = 0;
   playing = true;
-  for (const k of Object.keys(inp)) inp[k] = false;
   el.winOverlay.classList.add('hidden');
   updateHUD();
 }
@@ -155,43 +157,17 @@ function frame(ts) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.033, lastTs ? (ts - lastTs) / 1000 : 0.016);
   lastTs = ts;
-  if (playing && level && player) {
-    time += dt;
+  if (playing && sim) {
+    // la boucle de jeu complète vit dans sim.js (partagée avec la CLI agent)
+    const events = sim.step(dt);
+    time = sim.time; shocks = sim.shocks; parkT = sim.parkT; playing = sim.playing;
     if (flash > 0) flash -= dt;
-    stepCar(player, inp, dt);
-    // murs, blocs (trottoirs, bâtiments) et voitures garées
-    const impact = collideStatic(player, level);
-    if (impact > 0) {
-      if (impact > SHOCK_MIN_SPEED && time - lastShock > 0.6) {
-        shocks++; flash = 0.4; lastShock = time;
-        player.speed *= -0.2; // rebond
-      } else {
-        player.speed *= 0.4;
-      }
+    let won = false;
+    for (const ev of events) {
+      if (ev.type === 'shock') flash = 0.4;
+      if (ev.type === 'success') won = true;
     }
-    // voitures en circulation
-    for (const t of traffic) {
-      updateTraffic(t, dt, player);
-      if (t.active) {
-        const c = satCollide(player, t);
-        if (c) {
-          player.x += c.nx * c.depth;
-          player.y += c.ny * c.depth;
-          const ps = Math.abs(player.speed);
-          player.speed *= -0.25;
-          t.speed = 0; t.angry = 1.2;
-          if (ps > 30 && time - lastShock > 0.6) { shocks++; flash = 0.4; lastShock = time; }
-        }
-      }
-    }
-    // stationnement dans la place cible
-    const spot = level.spots[level.target];
-    if (canPark(player, spot)) {
-      parkT += dt;
-      if (parkT >= PARK_HOLD_TIME) levelSuccess();
-    } else {
-      parkT = 0;
-    }
+    if (won) levelSuccess();
     updateHUD();
   }
   drawGame(ctx, CW, CH, { level, player, traffic, parkT, flash, inp });
@@ -254,3 +230,10 @@ resize();
 refreshLock();
 renderLevelList();
 requestAnimationFrame(frame);
+
+// Handle d'introspection : console du navigateur, tests, agent dans la page
+window.ParkingPanic = {
+  get sim() { return sim; },
+  loadLevel,
+  restart: () => loadLevel(levelIdx)
+};

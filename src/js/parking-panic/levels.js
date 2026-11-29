@@ -190,11 +190,11 @@ const PARKING_LEVELS = [
     desc: 'Un créneau large au bord de la route, entre deux voitures un peu de travers.',
     car: 'citadine',
     start: { x: 180, y: 585, angle: 0 },
-    spots: [ { x: 700, y: 500, w: 100, h: 34, angle: 0 } ],
+    spots: [ { x: 700, y: 500, w: 130, h: 48, angle: 0 } ],
     target: 0,
     parked: [
-      { x: 632, y: 502, angle: 0.10, w: 46, h: 22, color: '#9aa0a8' },
-      { x: 768, y: 498, angle: -0.09, w: 46, h: 22, color: '#7d6a55' },
+      { x: 608, y: 502, angle: 0, w: 46, h: 22, color: '#9aa0a8' },
+      { x: 794, y: 498, angle: 0, w: 46, h: 22, color: '#7d6a55' },
       { x: 300, y: 500, angle: 0, w: 46, h: 22, color: '#5f8f5a' },
       { x: 1100, y: 500, angle: 0.05, w: 46, h: 22, color: '#8f6fb8' }
     ],
@@ -209,7 +209,7 @@ const PARKING_LEVELS = [
     start: { x: 650, y: 720, angle: -Math.PI / 2 },
     spots: [
       { x: 480, y: 240, w: 60, h: 34, angle: Math.PI / 2 },
-      { x: 650, y: 240, w: 56, h: 34, angle: Math.PI / 2 },
+      { x: 650, y: 240, w: 62, h: 36, angle: Math.PI / 2 },
       { x: 820, y: 240, w: 60, h: 34, angle: Math.PI / 2 },
       { x: 480, y: 560, w: 60, h: 34, angle: Math.PI / 2 },
       { x: 650, y: 560, w: 60, h: 34, angle: Math.PI / 2 },
@@ -217,8 +217,8 @@ const PARKING_LEVELS = [
     ],
     target: 1,
     parked: [
-      { x: 612, y: 246, angle: Math.PI / 2 + 0.22, w: 48, h: 22, color: '#8f6fb8' },
-      { x: 690, y: 236, angle: Math.PI / 2 - 0.25, w: 48, h: 22, color: '#b8a44a' },
+      { x: 610, y: 246, angle: Math.PI / 2 + 0.13, w: 48, h: 22, color: '#8f6fb8' },
+      { x: 692, y: 238, angle: Math.PI / 2 - 0.15, w: 48, h: 22, color: '#b8a44a' },
       { x: 480, y: 240, angle: Math.PI / 2, w: 48, h: 22, color: '#5f8f5a' },
       { x: 480, y: 560, angle: Math.PI / 2, w: 48, h: 22, color: '#7d6a55' },
       { x: 820, y: 560, angle: Math.PI / 2, w: 48, h: 22, color: '#5f8f5a' }
@@ -259,57 +259,57 @@ const PARKING_LEVELS = [
     desc: 'Un créneau au bord d\'une rue où une voiture passe de temps en temps. Regardez avant de manœuvrer.',
     car: 'break',
     start: { x: 180, y: 585, angle: 0 },
-    spots: [ { x: 700, y: 500, w: 104, h: 36, angle: 0 } ],
+    spots: [ { x: 700, y: 500, w: 120, h: 44, angle: 0 } ],
     target: 0,
     parked: [
-      { x: 630, y: 502, angle: 0.14, w: 50, h: 23, color: '#9aa0a8' },
-      { x: 772, y: 498, angle: -0.12, w: 50, h: 23, color: '#7d6a55' },
+      { x: 616, y: 502, angle: 0.04, w: 50, h: 23, color: '#9aa0a8' },
+      { x: 786, y: 498, angle: -0.03, w: 50, h: 23, color: '#7d6a55' },
       { x: 320, y: 500, angle: 0, w: 50, h: 23, color: '#5f8f5a' },
       { x: 1080, y: 500, angle: 0.06, w: 50, h: 23, color: '#8f6fb8' }
     ],
     traffic: [
-      laneFwd(1400, 110, { color: '#c94f4f', spec: 'berline', phase: 0.4, gap: 3 })
+      laneFwd(1400, 90, { color: '#c94f4f', spec: 'berline', phase: 0.4, gap: 4 })
     ]
   }),
 
-  // 7 — créneau plus étroit, trafic dans les deux sens
+  // 7 — créneau, trafic dans les deux sens
   Object.assign(streetWorld(1400, 780), {
     name: 'Créneau sous pression',
-    desc: 'Créneau plus étroit entre deux voitures de travers, et des voitures qui passent dans les deux sens.',
+    desc: 'Créneau entre deux voitures de travers, et des voitures qui passent dans les deux sens.',
     car: 'break',
     start: { x: 180, y: 585, angle: 0 },
-    spots: [ { x: 700, y: 500, w: 92, h: 34, angle: 0 } ],
+    spots: [ { x: 700, y: 500, w: 116, h: 42, angle: 0 } ],
     target: 0,
     parked: [
-      { x: 636, y: 502, angle: 0.18, w: 50, h: 23, color: '#9aa0a8' },
-      { x: 766, y: 498, angle: -0.16, w: 50, h: 23, color: '#7d6a55' },
+      { x: 620, y: 502, angle: 0.06, w: 50, h: 23, color: '#9aa0a8' },
+      { x: 782, y: 498, angle: -0.05, w: 50, h: 23, color: '#7d6a55' },
       { x: 300, y: 500, angle: -0.05, w: 50, h: 23, color: '#5f8f5a' },
       { x: 1100, y: 500, angle: 0.08, w: 50, h: 23, color: '#8f6fb8' }
     ],
     traffic: [
-      laneFwd(1400, 120, { color: '#c94f4f', spec: 'berline', phase: 0.2, gap: 2 }),
-      laneBwd(1400, 100, { color: '#4a90d9', spec: 'citadine', phase: 0.65, gap: 3 })
+      laneFwd(1400, 100, { color: '#c94f4f', spec: 'berline', phase: 0.2, gap: 3 }),
+      laneBwd(1400, 85, { color: '#4a90d9', spec: 'citadine', phase: 0.65, gap: 4 })
     ]
   }),
 
-  // 8 — boss : utilitaire, créneau serré, trafic dense
+  // 8 — boss : utilitaire, créneau un peu moins serré, trafic dense mais plus lent
   Object.assign(streetWorld(1500, 780), {
     name: 'Le boss du parking',
-    desc: 'Créneau serré avec un utilitaire encombrant, voitures mal garées des deux côtés, trafic dense. Bonne chance.',
+    desc: 'Créneau avec un utilitaire encombrant, voitures mal garées des deux côtés, trafic dense. Bonne chance.',
     car: 'utilitaire',
     start: { x: 180, y: 585, angle: 0 },
-    spots: [ { x: 750, y: 500, w: 104, h: 38, angle: 0 } ],
+    spots: [ { x: 750, y: 500, w: 128, h: 48, angle: 0 } ],
     target: 0,
     parked: [
-      { x: 676, y: 502, angle: 0.22, w: 54, h: 24, color: '#9aa0a8' },
-      { x: 824, y: 498, angle: -0.20, w: 54, h: 24, color: '#7d6a55' },
+      { x: 662, y: 502, angle: 0.07, w: 54, h: 24, color: '#9aa0a8' },
+      { x: 840, y: 498, angle: -0.06, w: 54, h: 24, color: '#7d6a55' },
       { x: 320, y: 500, angle: 0, w: 54, h: 24, color: '#5f8f5a' },
       { x: 1180, y: 500, angle: -0.06, w: 54, h: 24, color: '#8f6fb8' }
     ],
     traffic: [
-      laneFwd(1500, 130, { color: '#c94f4f', spec: 'berline', phase: 0.1, gap: 2 }),
-      laneBwd(1500, 115, { color: '#4a90d9', spec: 'citadine', phase: 0.45, gap: 2.8 }),
-      laneFwd(1500, 95, { color: '#5f8f5a', spec: 'break', phase: 0.8, gap: 3.2 })
+      laneFwd(1500, 105, { color: '#c94f4f', spec: 'berline', phase: 0.1, gap: 3 }),
+      laneBwd(1500, 95, { color: '#4a90d9', spec: 'citadine', phase: 0.45, gap: 3.5 }),
+      laneFwd(1500, 80, { color: '#5f8f5a', spec: 'break', phase: 0.8, gap: 4 })
     ]
   })
 ];

@@ -1,0 +1,44 @@
+{
+  "seq": 129,
+  "received_at": "2026-11-25T13:51:49.926636+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "fQIhK5FjN",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/solve-in-context.js",
+      "new_string": [
+        "  let da = Math.abs(__angleNorm(p.angle - spot.angle));",
+        "  if (Math.abs(da - Math.PI) < da) da = Math.abs(da - Math.PI);",
+        "  return outside * 5",
+        "    + da * (outside < 60 ? 20 : 4)",
+        "    + Math.abs(p.speed) * (outside < 60 ? 3 : 0.05)",
+        "    + sim.shocks * 30 - sim.parkT * 500;",
+        "}"
+      ],
+      "old_string": [
+        "  let da = Math.abs(__angleNorm(p.angle - spot.angle));",
+        "  if (Math.abs(da - Math.PI) < da) da = Math.abs(da - Math.PI);",
+        "  const d = Math.hypot(p.x - spot.x, p.y - spot.y);",
+        "  return outside * 2 + d * 0.1",
+        "    + da * (outside < 40 ? 60 : 4)",
+        "    + Math.abs(p.speed) * (outside < 40 ? 2 : 0.05)",
+        "    + sim.shocks * 30 - sim.parkT * 300;",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/solve-in-context.js",
+      "lines_changed": 8,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

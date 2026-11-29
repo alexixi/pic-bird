@@ -1,0 +1,18 @@
+{
+  "seq": 147,
+  "received_at": "2026-11-25T13:56:03.324654+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tclOrwJ2P",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && time node cli/picbird.js parking auto 0 --json | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);console.log('success:',j.success,'time:',j.time,'shocks:',j.shocks,'player:',JSON.stringify(j.player));console.log('script:',j.script.slice(0,400))})\""
+    }
+  }
+}

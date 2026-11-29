@@ -1,0 +1,61 @@
+{
+  "seq": 234,
+  "received_at": "2026-11-25T14:14:31.810575+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "l5qkXyHtR",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/solve-in-context.js",
+      "new_string": [
+        "    const dist = Math.hypot(target.x - p.x, target.y - p.y);",
+        "    const distSpot = Math.hypot(spot.x - p.x, spot.y - p.y);",
+        "    if (distSpot < 100) target = { x: spot.x, y: spot.y }; // approche finale : viser la place",
+        "    const desired = Math.atan2(target.y - p.y, target.x - p.x);",
+        "    let dCap = __angleNorm(desired - p.angle);",
+        "    // créneau : s'arrêter devant la place, passer en AR, reculer dedans",
+        "    const wantReverse = chosen.reverse && distSpot < back + 60;",
+        "    if (p.gear < 0) dCap = __angleNorm(dCap + Math.PI); // en AR, le volant est inversé"
+      ],
+      "old_string": [
+        "    const dist = Math.hypot(target.x - p.x, target.y - p.y);",
+        "    const distSpot = Math.hypot(spot.x - p.x, spot.y - p.y);",
+        "    if (distSpot < 100) target = { x: spot.x, y: spot.y }; // approche finale : viser la place",
+        "    // redressement final : dans la place mais cap de travers -> viser le cap",
+        "    // accepté le plus proche (spot.angle ou spot.angle + pi) en roulant en AV",
+        "    let daRaw = Math.abs(__angleNorm(p.angle - spot.angle));",
+        "    if (Math.abs(daRaw - Math.PI) < daRaw) daRaw = Math.abs(daRaw - Math.PI);",
+        "    const needAlign = distSpot < 25 && daRaw > 0.18;",
+        "    if (needAlign) {",
+        "      const e0 = Math.abs(__angleNorm(p.angle - spot.angle));",
+        "      const ePi = Math.abs(__angleNorm(p.angle - spot.angle - Math.PI));",
+        "      const capCible = e0 < ePi ? spot.angle : __angleNorm(spot.angle + Math.PI);",
+        "      target = { x: p.x + Math.cos(capCible), y: p.y + Math.sin(capCible) };",
+        "    }",
+        "    const desired = Math.atan2(target.y - p.y, target.x - p.x);",
+        "    let dCap = __angleNorm(desired - p.angle);",
+        "    // créneau : s'arrêter devant la place, passer en AR, reculer dedans",
+        "    const wantReverse = chosen.reverse && !needAlign && distSpot < back + 60;",
+        "    if (needAlign && p.gear < 0 && Math.abs(p.speed) < 6) {",
+        "      // repasser en AV pour redresser le cap en roulant",
+        "      sim.toggleGear();",
+        "      dCap = __angleNorm(desired - p.angle);",
+        "    }",
+        "    if (p.gear < 0) dCap = __angleNorm(dCap + Math.PI); // en AR, le volant est inversé"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/solve-in-context.js",
+      "lines_changed": 24,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
