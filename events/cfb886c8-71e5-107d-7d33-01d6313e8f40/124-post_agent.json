@@ -1,0 +1,15 @@
+{
+  "seq": 124,
+  "received_at": "2026-11-29T20:57:14.663526+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a09a9c2718a1dc570c6bb45ac9a1455b",
+    "response_text": "Plus rien en attente : `git status` est clean, dernier commit `08e38a5` (6 nouveaux fichiers `events/`). Note : la branche est toujours en avance de 2 commits sur `origin/main` — dis-moi si tu veux que je push."
+  }
+}
