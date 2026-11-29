@@ -157,9 +157,9 @@ function renderRecipes() {
       const icon = p.type === 'raw' ? '🥦' : p.type === 'cut' ? '✂️' : '🔥';
       return icon + (ing ? ing.emoji : '');
     }).join(' ');
-    div.innerHTML = '<span class="rprice">' + r.prix + ' pts</span>' +
-      '<div class="rname">' + r.emoji + ' ' + r.nom + '</div>' +
-      '<div class="rparts">' + parts + '</div>';
+    div.innerHTML = '<span class="rname">' + r.emoji + ' ' + r.nom + '</span>' +
+      '<span class="rparts">' + parts + '</span>' +
+      '<span class="rprice">' + r.prix + ' pts</span>';
     el.recipes.appendChild(div);
   }
 }
@@ -168,11 +168,11 @@ function renderReserveList() {
   el.reserveList.innerHTML = '';
   for (const id of Object.keys(CUISTO_INGREDIENTS)) {
     const ing = CUISTO_INGREDIENTS[id];
-    const row = document.createElement('div');
-    row.className = 'stationRow';
-    row.innerHTML = '<span class="key">' + ing.touche + '</span>' +
-      '<span class="sicon">' + ing.emoji + '</span><span>' + ing.nom + '</span>';
-    el.reserveList.appendChild(row);
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.title = ing.nom;
+    chip.innerHTML = '<span class="key">' + ing.touche + '</span><span>' + ing.emoji + '</span>';
+    el.reserveList.appendChild(chip);
   }
 }
 
