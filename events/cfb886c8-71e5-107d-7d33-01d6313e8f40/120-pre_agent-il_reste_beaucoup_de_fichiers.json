@@ -1,0 +1,15 @@
+{
+  "seq": 120,
+  "received_at": "2026-11-29T20:56:22.480732+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a09a9c2718a1dc570c6bb45ac9a1455b",
+    "prompt": "il reste beaucoup de fichiers non commités"
+  }
+}
