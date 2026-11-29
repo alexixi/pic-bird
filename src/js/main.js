@@ -3,6 +3,7 @@
 /* ============================================================
    Pic'Bird — hub : liste les jeux avec leur état
    Tous les jeux sont accessibles dès le début.
+   Changement de thème dynamique au survol des cartes.
    ============================================================ */
 
 const ICONS = {
@@ -32,6 +33,40 @@ const ICONS = {
     '</svg>'
 };
 
+// État actuel du thème
+let currentTheme = null;
+let isTransitioning = false;
+
+// Temps de transition en ms
+const TRANSITION_DURATION = 600;
+const HOVER_DELAY = 100; // délai avant d'appliquer le thème au survol
+
+function setTheme(theme) {
+  if (isTransitioning || currentTheme === theme) return;
+  
+  isTransitioning = true;
+  currentTheme = theme;
+  
+  // Retirer le thème actuel
+  document.body.classList.remove('theme-bird', 'theme-table', 'theme-car');
+  document.querySelector('.bg').classList.remove('theme-bird', 'theme-table', 'theme-car');
+  
+  // Appliquer le nouveau thème
+  if (theme) {
+    document.body.classList.add('theme-' + theme);
+    document.querySelector('.bg').classList.add('theme-' + theme);
+  }
+  
+  // Réactiver après la transition
+  setTimeout(() => {
+    isTransitioning = false;
+  }, TRANSITION_DURATION);
+}
+
+function resetTheme() {
+  setTheme(null);
+}
+
 function renderHub() {
   const list = document.getElementById('gameList');
   list.innerHTML = '';
@@ -59,12 +94,42 @@ function renderHub() {
       '<p class="detail">' + st.detail + '</p>' +
       '<div class="side">' + side + '</div>';
     list.appendChild(card);
+    
+    // Ajouter les événements de survol
+    let hoverTimeout;
+    
+    card.addEventListener('mouseenter', () => {
+      hoverTimeout = setTimeout(() => {
+        setTheme(g.theme);
+      }, HOVER_DELAY);
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      clearTimeout(hoverTimeout);
+      resetTheme();
+    });
+    
+    // Gérer le touch pour mobile
+    card.addEventListener('touchstart', () => {
+      setTheme(g.theme);
+    });
+    
+    card.addEventListener('touchend', () => {
+      resetTheme();
+    });
   });
+  
   // résumé dans la barre du haut
   const cleared = etats.filter((s) => s.cleared).length;
   document.getElementById('stats').innerHTML =
     '<b>' + etats.length + '</b> jeux disponibles · <b>' + cleared + '</b> réussis';
 }
+
+// Réinitialiser le thème lorsque la souris quitte la liste
+const gameList = document.getElementById('gameList');
+gameList.addEventListener('mouseleave', () => {
+  resetTheme();
+});
 
 document.getElementById('resetProg').addEventListener('click', () => {
   if (confirm('Effacer toute la progression (records, niveaux réussis) ?')) {
@@ -73,4 +138,5 @@ document.getElementById('resetProg').addEventListener('click', () => {
   }
 });
 
+// Initialisation
 renderHub();
