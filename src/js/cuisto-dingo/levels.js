@@ -26,20 +26,25 @@ const CUISTO_GRID = [
   '##########'
 ];
 
-// Ingrédients crus disponibles à la réserve (émojis pour le rendu)
+// Ingrédients crus disponibles à la réserve (émojis pour le rendu).
+// L'ordre définit la touche associée : 1..9, 0, a (affiché dans le panneau latéral).
 const CUISTO_INGREDIENTS = {
-  salade:  { nom: 'Salade',  emoji: '🥬' },
-  tomate:  { nom: 'Tomate',  emoji: '🍅' },
-  oignon:  { nom: 'Oignon',  emoji: '🧅' },
-  pain:    { nom: 'Pain',    emoji: '🍞' },
-  steak:   { nom: 'Steak',   emoji: '🥩' },
-  poulet:  { nom: 'Poulet',  emoji: '🍗' },
-  fromage: { nom: 'Fromage', emoji: '🧀' },
-  pate:    { nom: 'Pâtes',   emoji: '🍝' },
-  creme:   { nom: 'Crème',   emoji: '🥛' },
-  oeuf:    { nom: 'Œuf',     emoji: '🍳' },
-  riz:     { nom: 'Riz',     emoji: '🍚' }
+  salade:  { nom: 'Salade',  emoji: '🥬', touche: '1' },
+  tomate:  { nom: 'Tomate',  emoji: '🍅', touche: '2' },
+  oeuf:    { nom: 'Œuf',     emoji: '🍳', touche: '3' },
+  fromage: { nom: 'Fromage', emoji: '🧀', touche: '4' },
+  oignon:  { nom: 'Oignon',  emoji: '🧅', touche: '5' },
+  pain:    { nom: 'Pain',    emoji: '🍞', touche: '6' },
+  steak:   { nom: 'Steak',   emoji: '🥩', touche: '7' },
+  poulet:  { nom: 'Poulet',  emoji: '🍗', touche: '8' },
+  creme:   { nom: 'Crème',   emoji: '🥛', touche: '9' },
+  pate:    { nom: 'Pâtes',   emoji: '🍝', touche: '0' },
+  riz:     { nom: 'Riz',     emoji: '🍚', touche: 'a' }
 };
+
+// Touche -> id d'ingrédient
+const CUISTO_KEYMAP = {};
+Object.keys(CUISTO_INGREDIENTS).forEach((id) => { CUISTO_KEYMAP[CUISTO_INGREDIENTS[id].touche] = id; });
 
 // Une part de recette : { type: 'raw' | 'cut' | 'cook', item }
 //   raw:X  -> ingrédient cru (réserve)
@@ -76,10 +81,11 @@ const CUISTO_TIMING = {
   ASSEMBLE_TIME: 2.0, // assemblage d'un plat (s)
   MAX_CUSTOMERS: 4,   // clients en attente max dans la file
   MAX_LOST: 5,        // clients partis fâchés -> partie terminée
+  FIRST_SPAWN: 15,    // délai avant le tout premier client (s) — temps de prendre ses marques
   BASE_SPAWN: 12,     // intervalle d'apparition d'un client au début (s)
   MIN_SPAWN: 4,
-  BASE_PATIENCE: 45,  // patience initiale d'un client (s)
-  MIN_PATIENCE: 18,
+  BASE_PATIENCE: 60,  // patience initiale d'un client (s) — large au début
+  MIN_PATIENCE: 20,
   RAMP_EVERY: 30,     // montée en difficulté toutes les RAMP_EVERY s
   SCORE_BONUS: 10     // bonus max pour un service rapide (patience restante)
 };
@@ -121,6 +127,7 @@ if (typeof window !== 'undefined') {
   window.CuistoLevels = {
     GRID: CUISTO_GRID,
     INGREDIENTS: CUISTO_INGREDIENTS,
+    KEYMAP: CUISTO_KEYMAP,
     RECIPES: CUISTO_RECIPES,
     TIMING: CUISTO_TIMING,
     itemName: cuistoItemName,

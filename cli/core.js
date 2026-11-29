@@ -98,7 +98,7 @@ function loadContext(files, opts) {
 const loadPlan = (opts) => loadContext(['plan-de-table/levels.js', 'plan-de-table/scoring.js'], Object.assign({ expose: ['PLAN_LEVELS', 'planComputeScore', 'planValidatePlacement'] }, opts));
 const loadParking = (opts) => loadContext(['parking-panic/levels.js', 'parking-panic/engine.js', 'parking-panic/traffic.js', 'parking-panic/sim.js', path.join(__dirname, 'solve-in-context.js')], Object.assign({ expose: ['PARKING_LEVELS', 'CAR_SPECS', 'createSim'] }, opts));
 const loadProgression = (opts) => loadContext(['plan-de-table/levels.js', 'parking-panic/levels.js', 'progression.js'], opts);
-const loadCuisto = (opts) => loadContext(['cuisto-dingo/levels.js', 'cuisto-dingo/engine.js'], Object.assign({ expose: ['CUISTO_GRID', 'CUISTO_RECIPES', 'CUISTO_INGREDIENTS', 'CUISTO_TIMING', 'createCuisto', 'cuistoBotAction', 'cuistoItemName', 'cuistoLevelAt', 'cuistoRecipesAt', 'cuistoSpawnAt', 'cuistoPatienceAt', 'cuistoOrderSizeAt'] }, opts));
+const loadCuisto = (opts) => loadContext(['cuisto-dingo/levels.js', 'cuisto-dingo/engine.js'], Object.assign({ expose: ['CUISTO_GRID', 'CUISTO_RECIPES', 'CUISTO_INGREDIENTS', 'CUISTO_KEYMAP', 'CUISTO_TIMING', 'createCuisto', 'cuistoBotAction', 'cuistoItemName', 'cuistoLevelAt', 'cuistoRecipesAt', 'cuistoSpawnAt', 'cuistoPatienceAt', 'cuistoOrderSizeAt'] }, opts));
 
 // ---------- Progression du parcours (hub) ----------
 function status(opts) {
@@ -574,7 +574,8 @@ function cuistoInfo(opts) {
   return {
     grille: ctx.CUISTO_GRID,
     legende: { R: 'réserve (ingrédients crus)', C: 'planche (découpe)', F: 'feu (cuisson)', P: 'plan de travail (assemblage)', T: 'poubelle', S: 'comptoir (service)', '#': 'mur', '.': 'sol' },
-    ingredients: Object.fromEntries(Object.entries(ctx.CUISTO_INGREDIENTS).map(([k, v]) => [k, v.nom + ' ' + v.emoji])),
+    ingredients: Object.fromEntries(Object.entries(ctx.CUISTO_INGREDIENTS).map(([k, v]) => [k, v.nom + ' ' + v.emoji + ' (touche ' + v.touche + ')'])),
+    keymap: ctx.CUISTO_KEYMAP,
     recettes: ctx.CUISTO_RECIPES.map((r) => ({
       id: r.id, nom: r.nom, emoji: r.emoji, prix: r.prix,
       parts: r.parts.map((p) => p.type + ':' + p.item)

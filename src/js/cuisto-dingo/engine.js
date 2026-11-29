@@ -84,7 +84,7 @@ function createCuisto(opts) {
     stations,
     customers: [],
     nextCustomerId: 1,
-    spawnTimer: CUISTO_TIMING.BASE_SPAWN,
+    spawnTimer: CUISTO_TIMING.FIRST_SPAWN,
     score: 0,
     served: 0,   // clients servis
     lost: 0,     // clients partis fâchés

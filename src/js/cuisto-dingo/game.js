@@ -27,7 +27,7 @@ const el = {
   score: $('hScore'), served: $('hServed'), lost: $('hLost'), maxLost: $('hMaxLost'),
   level: $('hLevel'), best: $('hBest'),
   customers: $('customers'), kitchen: $('kitchen'), stations: $('stations'),
-  recipes: $('recipes'), carry: $('carryInfo'), toast: $('toast'),
+  recipes: $('recipes'), reserveList: $('reserveList'), carry: $('carryInfo'), toast: $('toast'),
   start: $('start'), startBtn: $('startBtn'),
   goOverlay: $('gameoverOverlay'), goText: $('goText'), goRecord: $('goRecord'), goRetry: $('goRetry'),
   btnPause: $('btnPause'), btnRestart: $('btnRestart')
@@ -164,6 +164,18 @@ function renderRecipes() {
   }
 }
 
+function renderReserveList() {
+  el.reserveList.innerHTML = '';
+  for (const id of Object.keys(CUISTO_INGREDIENTS)) {
+    const ing = CUISTO_INGREDIENTS[id];
+    const row = document.createElement('div');
+    row.className = 'stationRow';
+    row.innerHTML = '<span class="key">' + ing.touche + '</span>' +
+      '<span class="sicon">' + ing.emoji + '</span><span>' + ing.nom + '</span>';
+    el.reserveList.appendChild(row);
+  }
+}
+
 function renderHud() {
   const st = game.state;
   el.score.textContent = st.score;
@@ -189,6 +201,7 @@ function renderAll() {
   renderKitchen();
   renderCustomers();
   renderStations();
+  renderReserveList();
   renderRecipes();
   renderHud();
 }
@@ -207,7 +220,14 @@ function loop(ts) {
   }
   // toasts sur événements marquants
   for (const e of game.state.events || []) {
-    if (e.type === 'happy') toast('Client ' + e.customer + ' parti content ! +' + e.bonus + ' bonus 🎉');
+    if (e.type === 'spawn') {
+      const noms = e.order.map((d) => {
+        const r = CUISTO_RECIPES.find((x) => x.id === d);
+        return r ? r.emoji + ' ' + r.nom : d;
+      }).join(', ');
+      toast('Nouveau client : ' + noms + ' 🛎️');
+    }
+    else if (e.type === 'happy') toast('Client ' + e.customer + ' parti content ! +' + e.bonus + ' bonus 🎉');
     else if (e.type === 'angry') toast('Client ' + e.customer + ' parti fâché 😡');
     else if (e.type === 'burnt') toast('C\'est brûlé ! 🔥💀');
     else if (e.type === 'gameover') onGameOver();
@@ -246,12 +266,9 @@ document.addEventListener('keydown', (e) => {
     renderAll();
     e.preventDefault();
   }
-  // raccourcis numériques : prendre un ingrédient à la réserve
-  if (k >= '1' && k <= '9') {
-    const items = Object.keys(CUISTO_INGREDIENTS);
-    const idx = Number(k) - 1;
-    if (items[idx]) { game.step({ take: items[idx] }); renderAll(); }
-  }
+  // raccourcis ingrédient : la touche indiquée dans le panneau latéral
+  const item = CUISTO_KEYMAP[k.length === 1 ? k.toLowerCase() : k];
+  if (item) { game.step({ take: item }); renderAll(); }
 });
 
 // le cooldown de déplacement avance avec le temps réel

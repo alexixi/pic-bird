@@ -162,6 +162,14 @@ body {
 .stationRow.done .sstate { color: var(--green); }
 .stationRow.burnt { border-color: var(--red); background: #fdf0f0; }
 .stationRow.burnt .sstate { color: var(--red); }
+.stationRow .key {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 4px;
+  background: var(--accent); color: #fff;
+  border-radius: 6px; font-weight: 700; font-size: 12px;
+  font-family: 'Sora', sans-serif;
+  box-shadow: 0 2px 0 #d45a2e;
+}
 
 /* ---------- Recettes ---------- */
 #recipes { display: flex; flex-direction: column; gap: 6px; }
