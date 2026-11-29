@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisto Dingo — Pic'Bird</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="hud">
+  <span class="brand">🍳 Cuisto Dingo</span>
+  <a class="hubLink" href="../../index.html">← Hub</a>
+  <span class="stat">Score <b id="hScore">0</b></span>
+  <span class="stat">Servis <b id="hServed">0</b></span>
+  <span class="stat">Perdus <b id="hLost">0</b>/<span id="hMaxLost">5</span></span>
+  <span class="stat">Niveau <b id="hLevel">1</b></span>
+  <span class="stat">Record <b id="hBest">0</b></span>
+  <button id="btnPause" type="button">Pause</button>
+  <button id="btnRestart" type="button">Recommencer</button>
+</header>
+
+<main id="board">
+  <section id="customersPanel">
+    <h2>Commandes</h2>
+    <div id="customers"></div>
+  </section>
+  <section id="kitchenPanel">
+    <div id="kitchen"></div>
+    <div id="carryInfo">Mains vides</div>
+  </section>
+  <section id="stationsPanel">
+    <h2>Postes</h2>
+    <div id="stations"></div>
+    <h2>Recettes</h2>
+    <div id="recipes"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<div id="start" class="overlay">
+  <div class="box">
+    <div class="chefEmoji">👨‍🍳</div>
+    <h1>Cuisto Dingo</h1>
+    <p class="sub">Bienvenue dans la cuisine la plus dingue du coin ! Les clients arrivent,
+    prenez leurs commandes et servez-les avant qu'ils ne perdent patience.</p>
+    <ul>
+      <li><b>Déplacez-vous</b> avec les <b>flèches</b> ou <b>ZQSD/WASD</b>.</li>
+      <li><b>Espace</b> = interagir avec le poste devant vous (prendre, déposer, servir, jeter).</li>
+      <li>À la <b>réserve 🥦</b> : <b>Espace</b> puis choisissez un ingrédient, ou <b>1-9</b> directement.</li>
+      <li>Chaîne des recettes : <b>cru → planche ✂️ → feu 🔥 → plan de travail 🍽️ → comptoir 🛎️</b>.</li>
+      <li>Un plat laissé trop longtemps sur le <b>feu brûle</b> : direction la <b>poubelle 🗑️</b> !</li>
+      <li>Servez vite pour un <b>bonus de rapidité</b>. Partie terminée après <b>5 clients partis fâchés</b>.</li>
+      <li>La difficulté <b>monte toutes les 30 s</b> : plus de clients, plus vite, plus gros commandes.</li>
+    </ul>
+    <button id="startBtn" type="button">En cuisine !</button>
+    <a class="hubLink" href="../../index.html">← Retour au hub</a>
+  </div>
+</div>
+
+<div id="gameoverOverlay" class="overlay hidden">
+  <div class="box">
+    <div class="chefEmoji">😵‍💫</div>
+    <h2>Partie terminée !</h2>
+    <p id="goText"></p>
+    <p id="goRecord"></p>
+    <div class="row">
+      <button id="goRetry" type="button">Rejouer</button>
+      <a class="hubLink" href="../../index.html">← Hub</a>
+    </div>
+  </div>
+</div>
+
+<script src="levels.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
