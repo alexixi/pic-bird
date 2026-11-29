@@ -30,6 +30,15 @@ const ICONS = {
     '<rect x="8" y="41" width="48" height="9" rx="4" fill="rgba(255,255,255,0.18)"/>' +
     '<circle cx="20" cy="50" r="4.5" fill="#0a0e1a"/>' +
     '<circle cx="44" cy="50" r="4.5" fill="#0a0e1a"/>' +
+    '</svg>',
+  chef:
+    '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+    '<path d="M20 30c-6-2-9-7-8-12 1-4 5-7 9-6 2-4 6-6 11-6s9 2 11 6c4-1 8 2 9 6 1 5-2 10-8 12v6H20v-6z" fill="rgba(255,255,255,0.95)"/>' +
+    '<rect x="20" y="38" width="24" height="14" rx="3" fill="rgba(255,255,255,0.55)"/>' +
+    '<circle cx="27" cy="26" r="1.8" fill="#0a0e1a"/>' +
+    '<circle cx="37" cy="26" r="1.8" fill="#0a0e1a"/>' +
+    '<path d="M28 31q4 3 8 0" stroke="#0a0e1a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M46 44l6-6M50 40l4 4" stroke="rgba(255,255,255,0.8)" stroke-width="2.4" stroke-linecap="round"/>' +
     '</svg>'
 };
 
@@ -54,8 +63,8 @@ function setTheme(theme) {
   currentTheme = theme;
 
   // Retirer tous les thèmes
-  document.body.classList.remove('theme-bird', 'theme-table', 'theme-car');
-  document.querySelector('.bg').classList.remove('theme-bird', 'theme-table', 'theme-car');
+  document.body.classList.remove('theme-bird', 'theme-table', 'theme-car', 'theme-chef');
+  document.querySelector('.bg').classList.remove('theme-bird', 'theme-table', 'theme-car', 'theme-chef');
 
   // Appliquer le nouveau thème
   if (theme) {

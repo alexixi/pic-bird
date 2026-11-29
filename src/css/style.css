@@ -77,7 +77,9 @@ body.theme-table {
 
 /* ---------- Thème Parking Panic (car) ---------- */
 :root.theme-car,
-body.theme-car {
+:root.theme-chef,
+body.theme-car 
+body.theme-chef {
   --bg: #1d1f26;
   --panel: rgba(40, 43, 52, 0.55);
   --stroke: rgba(240, 192, 96, 0.3);
@@ -126,7 +128,7 @@ body {
 }
 
 /* Fond par défaut */
-.bg:not(.theme-bird):not(.theme-table):not(.theme-car) {
+.bg:not(.theme-bird):not(.theme-table):not(.theme-car):not(.theme-chef) {
   background:
     radial-gradient(1200px 600px at 70% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
     var(--bg);
@@ -160,8 +162,9 @@ body.theme-table .bg,
 }
 
 /* Fond Parking Panic - Voitures et routes */
-body.theme-car .bg,
-.bg.theme-car {
+body.theme-car 
+body.theme-chef .bg,
+.bg.theme-car, .bg.theme-chef {
   background:
     /* Routes et circulation */
     radial-gradient(1200px 600px at 70% -10%, rgba(240, 192, 96, 0.14), transparent 60%),
@@ -179,17 +182,17 @@ body.theme-car .bg,
   transition: all var(--transition-slow);
 }
 
-.bg:not(.theme-bird):not(.theme-table):not(.theme-car) .b1 {
+.bg:not(.theme-bird):not(.theme-table):not(.theme-car):not(.theme-chef) .b1 {
   width: 480px; height: 480px; left: -140px; top: -120px; 
   background: #8b5cf6; opacity: 0.5;
 }
 
-.bg:not(.theme-bird):not(.theme-table):not(.theme-car) .b2 {
+.bg:not(.theme-bird):not(.theme-table):not(.theme-car):not(.theme-chef) .b2 {
   width: 420px; height: 420px; right: -120px; top: 30%; 
   background: #22d3ee; opacity: 0.32;
 }
 
-.bg:not(.theme-bird):not(.theme-table):not(.theme-car) .b3 {
+.bg:not(.theme-bird):not(.theme-table):not(.theme-car):not(.theme-chef) .b3 {
   width: 380px; height: 380px; left: 35%; bottom: -180px; 
   background: #ec4899; opacity: 0.22;
 }
@@ -233,20 +236,23 @@ body.theme-table .b3,
 }
 
 /* Blobs pour Parking Panic */
-body.theme-car .b1,
-.bg.theme-car .b1 {
+body.theme-car 
+body.theme-chef .b1,
+.bg.theme-car, .bg.theme-chef .b1 {
   width: 540px; height: 540px; left: -170px; top: -170px;
   background: var(--blob1); opacity: 0.40;
 }
 
-body.theme-car .b2,
-.bg.theme-car .b2 {
+body.theme-car 
+body.theme-chef .b2,
+.bg.theme-car, .bg.theme-chef .b2 {
   width: 470px; height: 470px; right: -160px; top: 35%;
   background: var(--blob2); opacity: 0.35;
 }
 
-body.theme-car .b3,
-.bg.theme-car .b3 {
+body.theme-car 
+body.theme-chef .b3,
+.bg.theme-car, .bg.theme-chef .b3 {
   width: 440px; height: 440px; left: 35%; bottom: -240px;
   background: var(--blob3); opacity: 0.20;
 }
@@ -274,9 +280,9 @@ body.theme-car .b3,
 .bg.theme-table .b2 { border-radius: 50%; }
 .bg.theme-table .b3 { border-radius: 50%; }
 
-.bg.theme-car .b1 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
-.bg.theme-car .b2 { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
-.bg.theme-car .b3 { border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%; }
+.bg.theme-car, .bg.theme-chef .b1 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+.bg.theme-car, .bg.theme-chef .b2 { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+.bg.theme-car, .bg.theme-chef .b3 { border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%; }
 
 .grid {
   position: absolute;
@@ -306,8 +312,9 @@ body.theme-table .grid,
   opacity: 0.5;
 }
 
-body.theme-car .grid,
-.bg.theme-car .grid {
+body.theme-car 
+body.theme-chef .grid,
+.bg.theme-car, .bg.theme-chef .grid {
   background-image:
     linear-gradient(var(--primary-glow) 1px, transparent 1px),
     linear-gradient(90deg, var(--primary-glow) 1px, transparent 1px);
@@ -478,7 +485,8 @@ body.theme-table .card:hover {
     0 15px 40px -5px rgba(212, 175, 55, 0.35);
 }
 
-body.theme-car .card:hover {
+body.theme-car 
+body.theme-chef .card:hover {
   box-shadow: 
     0 30px 60px -12px rgba(0, 0, 0, 0.5),
     0 15px 40px -5px rgba(240, 192, 96, 0.35);
@@ -515,7 +523,8 @@ body.theme-table .card:hover::after {
   opacity: 0.3;
 }
 
-body.theme-car .card:hover::after {
+body.theme-car 
+body.theme-chef .card:hover::after {
   filter: blur(20px);
   opacity: 0.35;
 }
@@ -915,21 +924,25 @@ body.theme-table #topbar .tagline {
 }
 
 /* Thème Parking Panic - ajustements */
-body.theme-car #topbar {
+body.theme-car 
+body.theme-chef #topbar {
   border-bottom-color: rgba(240, 192, 96, 0.4);
   background: rgba(30, 31, 38, 0.75);
 }
 
-body.theme-car #heroTitle {
+body.theme-car 
+body.theme-chef #heroTitle {
   color: #f0c060;
 }
 
-body.theme-car #heroGameName {
+body.theme-car 
+body.theme-chef #heroGameName {
   color: #f0c060;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  body.theme-car #heroGameName {
+  body.theme-car 
+body.theme-chef #heroGameName {
     background: linear-gradient(135deg, #f0c060, #e8a13a, #d99a2b);
     -webkit-background-clip: text;
     background-clip: text;
@@ -938,25 +951,30 @@ body.theme-car #heroGameName {
   }
 }
 
-body.theme-car .hero .sub {
+body.theme-car 
+body.theme-chef .hero .sub {
   color: rgba(240, 192, 96, 0.6);
 }
 
-body.theme-car .card {
+body.theme-car 
+body.theme-chef .card {
   border-color: rgba(240, 192, 96, 0.35);
 }
 
-body.theme-car .card .tagline {
+body.theme-car 
+body.theme-chef .card .tagline {
   color: #f0c060;
 }
 
-body.theme-car .card:hover {
+body.theme-car 
+body.theme-chef .card:hover {
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.5),
     0 10px 25px -5px rgba(240, 192, 96, 0.35);
 }
 
-body.theme-car #topbar .brand {
+body.theme-car 
+body.theme-chef #topbar .brand {
   color: #e8a13a;
   -webkit-text-fill-color: #e8a13a;
   background: none;

@@ -9,6 +9,7 @@
        catch-bird    -> picbird.catchBird    { best, photos }
        plan-de-table -> picbird.planDeTable  { unlocked, done: {idx: ambiance} }
        parking-panic -> picbird.parkingPanic { unlocked, done: {idx: chrono}, cleared }
+       cuisto-dingo  -> picbird.cuistoDingo  { best, runs }
    ============================================================ */
 
 const CATCH_BIRD_SEUIL = 100;  // record (pts) à battre pour réussir Catch Bird
@@ -40,14 +41,26 @@ const GAMES = [
     path: 'js/parking-panic/index.html',
     icon: 'car',
     theme: 'car'
+  },
+  {
+    id: 'cuisto-dingo',
+    title: 'Cuisto Dingo',
+    tagline: 'La cuisine en folie',
+    desc: 'Gérez une cuisine dingue : prenez les commandes, enchaînez découpe, cuisson et dressage, servez avant que les clients ne perdent patience !',
+    path: 'js/cuisto-dingo/index.html',
+    icon: 'chef',
+    theme: 'chef'
   }
 ];
 
 const SAVE_KEYS = {
   'catch-bird': 'picbird.catchBird',
   'plan-de-table': 'picbird.planDeTable',
-  'parking-panic': 'picbird.parkingPanic'
+  'parking-panic': 'picbird.parkingPanic',
+  'cuisto-dingo': 'picbird.cuistoDingo'
 };
+
+const CUISTO_SEUIL = 150;  // score à battre en mode infini pour réussir Cuisto Dingo
 
 function readGameSave(id) {
   try {
@@ -95,6 +108,17 @@ function gameProgress(id) {
         : 'Aucun niveau réussi sur ' + total
     };
   }
+  if (id === 'cuisto-dingo') {
+    const best = s && s.best ? s.best : 0;
+    const runs = s && s.runs ? s.runs : 0;
+    return {
+      cleared: best >= CUISTO_SEUIL,
+      ratio: Math.min(1, best / CUISTO_SEUIL),
+      detail: best > 0
+        ? 'Record ' + best + ' pts · ' + runs + ' partie' + (runs > 1 ? 's' : '') + ' (objectif ' + CUISTO_SEUIL + ' pts)'
+        : 'Aucune partie pour le moment (objectif ' + CUISTO_SEUIL + ' pts)'
+    };
+  }
   return { cleared: false, ratio: 0, detail: '' };
 }
 
@@ -113,4 +137,4 @@ function resetProgression() {
   }
 }
 
-window.Progression = { GAMES, CATCH_BIRD_SEUIL, parcours, resetProgression, readGameSave };
+window.Progression = { GAMES, CATCH_BIRD_SEUIL, CUISTO_SEUIL, parcours, resetProgression, readGameSave };
