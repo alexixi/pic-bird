@@ -29,74 +29,75 @@
 :root.theme-bird,
 body.theme-bird {
   --bg: #05070a;
-  --panel: rgba(10, 18, 24, 0.5);
-  --stroke: rgba(255, 215, 106, 0.25);
+  --panel: rgba(15, 22, 30, 0.55);
+  --stroke: rgba(255, 215, 106, 0.3);
   --text: #e8eef2;
-  --muted: #8a8d98;
+  --muted: rgba(255, 215, 106, 0.6);
   --primary: #ffd76a;
-  --primary-glow: rgba(255, 215, 106, 0.45);
+  --primary-glow: rgba(255, 215, 106, 0.5);
   --secondary: #f0c060;
   --accent: #e8a13a;
   --grad: linear-gradient(135deg, #ffd76a, #f0c060);
-  --card-bg: rgba(13, 21, 28, 0.85);
-  --card-border: rgba(255, 215, 106, 0.35);
-  --card-hover-border: rgba(255, 215, 106, 0.6);
+  --card-bg: rgba(20, 28, 36, 0.88);
+  --card-border: rgba(255, 215, 106, 0.4);
+  --card-hover-border: rgba(255, 215, 106, 0.7);
   --blob1: #ffd76a;
   --blob2: #f0c060;
-  --blob3: #e8a13a;
-  --grid-color: rgba(255, 255, 255, 0.03);
-  --topbar-bg: rgba(5, 10, 14, 0.7);
+  --blob3: #ff9a56;
+  --grid-color: rgba(255, 215, 106, 0.02);
+  --topbar-bg: rgba(10, 14, 18, 0.75);
   --backdrop-blur: 14px;
+  --shadow-color: rgba(255, 215, 106, 0.2);
 }
 
 /* ---------- Thème Plan de Table (table) ---------- */
 :root.theme-table,
 body.theme-table {
   --bg: #f7f1e5;
-  --panel: rgba(255, 255, 255, 0.6);
-  --stroke: rgba(212, 175, 55, 0.3);
+  --panel: rgba(255, 254, 248, 0.7);
+  --stroke: rgba(212, 175, 55, 0.4);
   --text: #4a3f35;
   --muted: #8a7a63;
   --primary: #b8860b;
-  --primary-glow: rgba(184, 134, 11, 0.3);
+  --primary-glow: rgba(184, 134, 11, 0.4);
   --secondary: #d4af37;
   --accent: #e3d5b8;
   --grad: linear-gradient(135deg, #d98e96, #e6c766, #8aa87a);
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --card-border: rgba(212, 175, 55, 0.4);
-  --card-hover-border: rgba(212, 175, 55, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(212, 175, 55, 0.5);
+  --card-hover-border: rgba(212, 175, 55, 0.8);
   --blob1: #d98e96;
   --blob2: #e6c766;
   --blob3: #8aa87a;
-  --grid-color: rgba(212, 175, 55, 0.1);
-  --topbar-bg: rgba(255, 253, 247, 0.9);
-  --backdrop-blur: 10px;
-  --shadow-color: rgba(120, 90, 40, 0.15);
+  --grid-color: rgba(212, 175, 55, 0.12);
+  --topbar-bg: rgba(255, 253, 247, 0.98);
+  --backdrop-blur: 8px;
+  --shadow-color: rgba(120, 90, 40, 0.2);
 }
 
 /* ---------- Thème Parking Panic (car) ---------- */
 :root.theme-car,
 body.theme-car {
   --bg: #1d1f26;
-  --panel: rgba(42, 45, 54, 0.5);
-  --stroke: rgba(240, 192, 96, 0.25);
+  --panel: rgba(40, 43, 52, 0.55);
+  --stroke: rgba(240, 192, 96, 0.3);
   --text: #e8e4da;
-  --muted: #a8a49a;
+  --muted: rgba(240, 192, 96, 0.5);
   --primary: #e8a13a;
-  --primary-glow: rgba(240, 192, 96, 0.45);
+  --primary-glow: rgba(240, 192, 96, 0.5);
   --secondary: #f0c060;
   --accent: #d99a2b;
   --grad: linear-gradient(135deg, #f0c060, #e8a13a, #d99a2b);
-  --card-bg: rgba(38, 41, 50, 0.85);
-  --card-border: rgba(240, 192, 96, 0.3);
-  --card-hover-border: rgba(240, 192, 96, 0.6);
+  --card-bg: rgba(36, 39, 46, 0.88);
+  --card-border: rgba(240, 192, 96, 0.4);
+  --card-hover-border: rgba(240, 192, 96, 0.7);
   --blob1: #f0c060;
   --blob2: #e8a13a;
-  --blob3: #4ce07a;
-  --grid-color: rgba(240, 192, 96, 0.08);
-  --topbar-bg: rgba(30, 31, 38, 0.7);
+  --blob3: #7fa8c9;
+  --grid-color: rgba(240, 192, 96, 0.05);
+  --topbar-bg: rgba(32, 34, 40, 0.75);
   --backdrop-blur: 14px;
-  --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-color: rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- Base Styles ---------- */
@@ -120,42 +121,55 @@ body {
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  transition: background var(--transition-slow), opacity var(--transition-medium);
+  transition: background var(--transition-slow);
+  will-change: background;
 }
 
 /* Fond par défaut */
-:bg:not(.theme-bird):not(.theme-table):not(.theme-car) {
+.bg:not(.theme-bird):not(.theme-table):not(.theme-car) {
   background:
     radial-gradient(1200px 600px at 70% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
     var(--bg);
 }
 
-/* Fond Catch Bird */
+/* Fond Catch Bird - Oiseaux et nature */
 body.theme-bird .bg,
 .bg.theme-bird {
   background:
+    /* Oiseaux en silhouette */
     radial-gradient(1200px 600px at 70% -10%, rgba(255, 215, 106, 0.12), transparent 60%),
     radial-gradient(800px 400px at 30% 80%, rgba(240, 192, 96, 0.08), transparent 50%),
+    /* Motif d'oiseaux subtil */
+    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.03' fill='%23ffd76a'%3E%3Cpath d='M10 100c-5-3-6-10-2-14 3-3 8-4 12-2l3-9 5 8c7 1 11 5 11 11 0 9-9 15-19 15-4 0-8-1-10-3z'/%3E%3Cpath d='M50 50c-3-2-4-7-1-11 2-3 7-4 10-2s8 4 10 2c3 4 2 9-1 11-4 4-10 2-10-2z'/%3E%3Cpath d='M120 80c-4-2-5-8 0-11 3-2 8-1 11 2s8-1 11-4c3-3 2-8-2-11-5-3-12-1-15 3z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 200px,
     var(--bg);
+  background-size: auto, auto, cover;
 }
 
-/* Fond Plan de Table */
+/* Fond Plan de Table - Élégance et raffinement */
 body.theme-table .bg,
 .bg.theme-table {
   background:
+    /* Motif de table élégant */
     radial-gradient(circle at 15% 12%, rgba(217, 142, 150, 0.16), transparent 42%),
     radial-gradient(circle at 88% 85%, rgba(201, 162, 39, 0.14), transparent 45%),
     radial-gradient(circle at 70% 20%, rgba(138, 168, 122, 0.10), transparent 40%),
+    /* Motif de vaisselle et couverts */
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.04' stroke='%23d4af37' stroke-width='1.5' fill='none'%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='80' cy='20' r='3'/%3E%3Ccircle cx='20' cy='80' r='3'/%3E%3Ccircle cx='80' cy='80' r='3'/%3E%3Cline x1='30' y1='30' x2='70' y2='70'/%3E%3Cline x1='70' y1='30' x2='30' y2='70'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100px,
     var(--bg);
+  background-size: auto, auto, cover;
 }
 
-/* Fond Parking Panic */
+/* Fond Parking Panic - Voitures et routes */
 body.theme-car .bg,
 .bg.theme-car {
   background:
+    /* Routes et circulation */
     radial-gradient(1200px 600px at 70% -10%, rgba(240, 192, 96, 0.14), transparent 60%),
     radial-gradient(900px 500px at 20% 70%, rgba(76, 224, 122, 0.10), transparent 50%),
+    /* Motif de voitures */
+    url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.03' fill='%23f0c060'%3E%3Crect x='20' y='60' width='40' height='20' rx='10'/%3E%3Ccircle cx='30' cy='80' r='8'/%3E%3Ccircle cx='50' cy='80' r='8'/%3E%3Crect x='80' y='40' width='35' height='15' rx='7'/%3E%3Ccircle cx='88' cy='55' r='6'/%3E%3Ccircle cx='107' cy='55' r='6'/%3E%3Cpath d='M10 100 L50 100 L55 95 L105 95 L110 100 L140 100 L145 80 L5 80 Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 150px,
     var(--bg);
+  background-size: auto, auto, cover;
 }
 
 .blob {
@@ -242,9 +256,27 @@ body.theme-car .b3,
   to { transform: translate(60px, 40px) scale(1.15); }
 }
 
-.bg .b1 { animation: drift 16s ease-in-out infinite alternate; }
-.bg .b2 { animation: drift 20s ease-in-out infinite alternate-reverse; }
-.bg .b3 { animation: drift 24s ease-in-out infinite alternate; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.bg .b1 { animation: drift 16s ease-in-out infinite alternate, float 18s ease-in-out infinite; }
+.bg .b2 { animation: drift 20s ease-in-out infinite alternate-reverse, float 22s ease-in-out infinite; }
+.bg .b3 { animation: drift 24s ease-in-out infinite alternate, float 26s ease-in-out infinite; }
+
+/* Formes des blobs selon le thème */
+.bg.theme-bird .b1 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+.bg.theme-bird .b2 { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+.bg.theme-bird .b3 { border-radius: 70% 30% 40% 60% / 30% 60% 40% 70%; }
+
+.bg.theme-table .b1 { border-radius: 50%; }
+.bg.theme-table .b2 { border-radius: 50%; }
+.bg.theme-table .b3 { border-radius: 50%; }
+
+.bg.theme-car .b1 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+.bg.theme-car .b2 { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+.bg.theme-car .b3 { border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%; }
 
 .grid {
   position: absolute;
@@ -350,15 +382,21 @@ body.theme-car .grid,
   font-weight: 800;
   letter-spacing: -1.5px;
   line-height: 1.05;
+  transition: all var(--transition-medium);
+}
+
+#heroTitle {
+  color: var(--text);
   transition: color var(--transition-medium);
 }
 
-.hero h1 em {
+#heroGameName {
   font-style: normal;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  transition: all var(--transition-medium);
 }
 
 .hero .sub {
@@ -390,12 +428,12 @@ body.theme-car .grid,
   -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
   transition: 
-    transform var(--transition-fast),
-    border-color var(--transition-fast),
-    background var(--transition-fast),
-    box-shadow var(--transition-fast),
-    scale var(--transition-spring);
+    transform var(--transition-spring),
+    border-color var(--transition-medium),
+    background var(--transition-medium),
+    box-shadow var(--transition-medium);
   cursor: pointer;
+  will-change: transform, box-shadow, border-color;
 }
 
 .card::before {
@@ -413,8 +451,28 @@ body.theme-car .grid,
   border-color: var(--primary);
   background: var(--panel);
   box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.45),
-    0 10px 25px -5px var(--primary-glow, rgba(139, 92, 246, 0.25));
+    0 25px 50px -12px rgba(0, 0, 0, 0.35),
+    0 10px 30px -5px var(--primary-glow, rgba(139, 92, 246, 0.25));
+  z-index: 1;
+}
+
+/* Ombres spécifiques par thème */
+body.theme-bird .card:hover {
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.4),
+    0 15px 40px -5px rgba(255, 215, 106, 0.3);
+}
+
+body.theme-table .card:hover {
+  box-shadow: 
+    0 30px 60px -12px rgba(120, 90, 40, 0.2),
+    0 15px 40px -5px rgba(212, 175, 55, 0.35);
+}
+
+body.theme-car .card:hover {
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.5),
+    0 15px 40px -5px rgba(240, 192, 96, 0.35);
 }
 
 .card:hover::before { opacity: 1; }
@@ -423,17 +481,34 @@ body.theme-car .grid,
 .card::after {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: -3px;
   border-radius: 22px;
   background: var(--grad);
   opacity: 0;
   z-index: -1;
-  transition: opacity var(--transition-fast);
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+  filter: blur(0px);
 }
 
 .card:hover::after {
-  opacity: 0.25;
+  opacity: 0.35;
+  filter: blur(20px);
+}
+
+/* Glow spécifique par thème */
+body.theme-bird .card:hover::after {
+  filter: blur(25px);
+  opacity: 0.4;
+}
+
+body.theme-table .card:hover::after {
   filter: blur(15px);
+  opacity: 0.3;
+}
+
+body.theme-car .card:hover::after {
+  filter: blur(20px);
+  opacity: 0.35;
 }
 
 .card .top { 
@@ -469,9 +544,51 @@ body.theme-car .grid,
   transform: scale(1.05);
 }
 
-.icon.bird  { background: linear-gradient(135deg, var(--primary, #8b5cf6), var(--secondary, #22d3ee)); }
-.icon.table { background: linear-gradient(135deg, var(--primary, #f59e0b), var(--secondary, #ef4444)); }
-.icon.car   { background: linear-gradient(135deg, var(--primary, #22d3ee), var(--secondary, #34d399)); }
+.icon.bird  { 
+  background: linear-gradient(135deg, var(--primary, #8b5cf6), var(--secondary, #22d3ee));
+  box-shadow: 0 6px 16px rgba(255, 215, 106, 0.35);
+}
+.icon.table { 
+  background: linear-gradient(135deg, var(--primary, #f59e0b), var(--secondary, #ef4444));
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+}
+.icon.car   { 
+  background: linear-gradient(135deg, var(--primary, #22d3ee), var(--secondary, #34d399));
+  box-shadow: 0 6px 16px rgba(240, 192, 96, 0.35);
+}
+
+/* Icônes avec motifs */
+.icon.bird::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 14px;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.15), transparent 40%);
+}
+
+.icon.table::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 14px;
+  background: 
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.25), transparent 70%);
+}
+
+.icon.car::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 14px;
+  background: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.15) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.15) 75%);
+  background-size: 20px 20px;
+}
 
 .card .num {
   font-size: 11px;
@@ -694,58 +811,108 @@ body.theme-car .grid,
 /* Thème Catch Bird - ajustements */
 body.theme-bird #topbar {
   border-bottom-color: rgba(255, 215, 106, 0.3);
+  background: rgba(5, 10, 14, 0.75);
 }
 
-body.theme-bird .hero h1 {
+body.theme-bird #heroTitle {
   color: #ffd76a;
 }
 
-body.theme-bird .hero h1 em {
+body.theme-bird #heroGameName {
   background: linear-gradient(135deg, #ffd76a, #f0c060);
+}
+
+body.theme-bird .hero .sub {
+  color: rgba(255, 215, 106, 0.6);
+}
+
+body.theme-bird .card {
+  border-color: rgba(255, 215, 106, 0.35);
+}
+
+body.theme-bird .card .tagline {
+  color: #ffd76a;
 }
 
 /* Thème Plan de Table - ajustements */
 body.theme-table #topbar {
   border-bottom-color: #d4af37;
   background: rgba(255, 253, 247, 0.95);
+  box-shadow: 0 2px 12px rgba(120, 90, 40, 0.12);
 }
 
-body.theme-table .hero h1 {
+body.theme-table #heroTitle {
   color: #b8860b;
   font-family: 'Playfair Display', Georgia, serif;
 }
 
-body.theme-table .hero h1 em {
+body.theme-table #heroGameName {
   background: linear-gradient(135deg, #d98e96, #e6c766, #8aa87a);
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+body.theme-table .hero .sub {
+  color: #8a7a63;
+  font-style: italic;
+}
+
+body.theme-table .card {
+  border-color: #e3d5b8;
+  background: rgba(255, 255, 255, 0.92);
 }
 
 body.theme-table .card .tagline {
   color: #d4af37;
 }
 
-body.theme-table .card {
-  border-color: #e3d5b8;
-}
-
 body.theme-table .card:hover {
   box-shadow: 
     0 25px 50px -12px rgba(120, 90, 40, 0.15),
     0 10px 25px -5px rgba(212, 175, 55, 0.3);
+  border-color: #d4af37;
+}
+
+body.theme-table #topbar .brand {
+  color: #b8860b;
+}
+
+body.theme-table #topbar .stats,
+body.theme-table #topbar .tagline {
+  color: #7a5c14;
 }
 
 /* Thème Parking Panic - ajustements */
 body.theme-car #topbar {
   border-bottom-color: rgba(240, 192, 96, 0.4);
+  background: rgba(30, 31, 38, 0.75);
 }
 
-body.theme-car .hero h1 {
+body.theme-car #heroTitle {
   color: #f0c060;
 }
 
-body.theme-car .hero h1 em {
+body.theme-car #heroGameName {
   background: linear-gradient(135deg, #f0c060, #e8a13a, #d99a2b);
+}
+
+body.theme-car .hero .sub {
+  color: rgba(240, 192, 96, 0.6);
+}
+
+body.theme-car .card {
+  border-color: rgba(240, 192, 96, 0.35);
 }
 
 body.theme-car .card .tagline {
   color: #f0c060;
+}
+
+body.theme-car .card:hover {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 10px 25px -5px rgba(240, 192, 96, 0.35);
+}
+
+body.theme-car #topbar .brand {
+  color: #e8a13a;
 }

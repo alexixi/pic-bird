@@ -35,19 +35,28 @@ const ICONS = {
 
 // État actuel du thème
 let currentTheme = null;
-let isTransitioning = false;
+let currentGameTitle = 'jeu';
+let lastThemeTimeout = null;
+let lastHoverTimeout = null;
 
 // Temps de transition en ms
-const TRANSITION_DURATION = 600;
-const HOVER_DELAY = 100; // délai avant d'appliquer le thème au survol
+const TRANSITION_DURATION = 500;
+const HOVER_DELAY = 60; // délai avant d'appliquer le thème au survol
 
-function setTheme(theme) {
-  if (isTransitioning || currentTheme === theme) return;
+function setTheme(theme, gameTitle = null) {
+  // Annuler les timeouts précédents
+  if (lastThemeTimeout) {
+    clearTimeout(lastThemeTimeout);
+  }
   
-  isTransitioning = true;
+  // Si on est déjà sur ce thème, ne rien faire
+  if (currentTheme === theme) return;
+  
+  // Stocker le thème actuel
   currentTheme = theme;
+  currentGameTitle = gameTitle || 'jeu';
   
-  // Retirer le thème actuel
+  // Retirer tous les thèmes
   document.body.classList.remove('theme-bird', 'theme-table', 'theme-car');
   document.querySelector('.bg').classList.remove('theme-bird', 'theme-table', 'theme-car');
   
@@ -57,14 +66,20 @@ function setTheme(theme) {
     document.querySelector('.bg').classList.add('theme-' + theme);
   }
   
-  // Réactiver après la transition
-  setTimeout(() => {
-    isTransitioning = false;
+  // Mettre à jour le titre du jeu
+  const gameNameEl = document.getElementById('heroGameName');
+  if (gameNameEl) {
+    gameNameEl.textContent = currentGameTitle;
+  }
+  
+  // Réinitialiser après la transition
+  lastThemeTimeout = setTimeout(() => {
+    // Rien à faire, juste attendre la fin de la transition
   }, TRANSITION_DURATION);
 }
 
 function resetTheme() {
-  setTheme(null);
+  setTheme(null, 'jeu');
 }
 
 function renderHub() {
@@ -77,6 +92,7 @@ function renderHub() {
     card.className = 'card ' + (st.cleared ? 'cleared' : 'open') + ' theme-' + g.theme;
     card.href = g.path;
     card.setAttribute('data-theme', g.theme);
+    card.setAttribute('data-title', g.title);
     const badgeTxt = st.cleared ? 'Réussi' : 'Disponible';
     const badgeCls = st.cleared ? 'cleared' : 'open';
     const pct = Math.round((st.ratio || 0) * 100);
@@ -99,14 +115,28 @@ function renderHub() {
     let hoverTimeout;
     
     card.addEventListener('mouseenter', () => {
+      // Annuler le timeout précédent
+      if (hoverTimeout) {
+        clearTimeout(hoverTimeout);
+      }
+      // Appliquer le thème après un petit délai pour éviter les changements trop rapides
       hoverTimeout = setTimeout(() => {
-        setTheme(g.theme);
+        setTheme(g.theme, g.title);
       }, HOVER_DELAY);
     });
     
     card.addEventListener('mouseleave', () => {
-      clearTimeout(hoverTimeout);
-      resetTheme();
+      if (hoverTimeout) {
+        clearTimeout(hoverTimeout);
+      }
+      // Réinitialiser après un délai pour permettre un changement rapide vers un autre jeu
+      setTimeout(() => {
+        // Vérifier si la souris est sur une autre carte
+        const isHoveringAnyCard = document.querySelectorAll('.card:hover').length > 0;
+        if (!isHoveringAnyCard) {
+          resetTheme();
+        }
+      }, HOVER_DELAY);
     });
     
     // Gérer le touch pour mobile
@@ -128,6 +158,15 @@ function renderHub() {
 // Réinitialiser le thème lorsque la souris quitte la liste
 const gameList = document.getElementById('gameList');
 gameList.addEventListener('mouseleave', () => {
+  // Vérifier si on est toujours sur une carte
+  const isStillHoveringCard = document.querySelectorAll('.card:hover').length > 0;
+  if (!isStillHoveringCard) {
+    resetTheme();
+  }
+});
+
+// Gérer le cas où la souris sort rapidement de la fenêtre
+document.addEventListener('mouseleave', () => {
   resetTheme();
 });
 
