@@ -1,0 +1,37 @@
+{
+  "seq": 16,
+  "received_at": "2026-11-29T15:27:12.866285+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HhhtXyv6J",
+    "tool_input": {
+      "command": "ls -la /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 16",
+        "drwxr-xr-x. 1 alexisgb alexisgb  114 29 nov.  16:21 .",
+        "drwxr-xr-x. 1 alexisgb alexisgb   48 29 nov.  16:21 ..",
+        "drwxr-xr-x. 1 alexisgb alexisgb   52 29 nov.  16:21 catch-bird",
+        "-rw-r--r--. 1 alexisgb alexisgb 4128 29 nov.  16:21 main.js",
+        "drwxr-xr-x. 1 alexisgb alexisgb  138 29 nov.  16:21 parking-panic",
+        "drwxr-xr-x. 1 alexisgb alexisgb   90 29 nov.  16:21 plan-de-table",
+        "-rw-r--r--. 1 alexisgb alexisgb 4339 29 nov.  16:21 progression.js",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 25,
+  "received_at": "2026-11-29T15:41:35.275518+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "1X4QLQpSU",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Supprimer le système de verrouillage dans progression.js (tous les jeux accessibles)",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Mettre à jour main.js pour refléter l'absence de verrouillage",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Mettre à jour index.html (texte, suppression bouton réinitialisation progression)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Créer les thèmes CSS pour chaque jeu (Catch Bird, Plan de Table, Parking Panic)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Implémenter les transitions et effets de survol sur la page d'accueil",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Nettoyer la documentation (README.md, etc.)",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "7",
+          "content": "Tester et finaliser",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

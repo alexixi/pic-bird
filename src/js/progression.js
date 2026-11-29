@@ -1,9 +1,9 @@
 'use strict';
 
 /* ============================================================
-   Pic'Bird — progression du parcours (hub)
-   - GAMES : les jeux du parcours, dans l'ordre
-   - un jeu est verrouillé tant que le précédent n'est pas réussi
+   Pic'Bird — progression des jeux
+   - GAMES : les jeux disponibles
+   - Tous les jeux sont accessibles dès le début
    - l'état de chaque jeu est lu dans sa propre clé localStorage,
      écrite par le jeu lui-même :
        catch-bird    -> picbird.catchBird    { best, photos }
@@ -12,7 +12,6 @@
    ============================================================ */
 
 const CATCH_BIRD_SEUIL = 100;  // record (pts) à battre pour réussir Catch Bird
-const PARKING_NEED_DONE = 5;   // niveaux à réussir pour réussir Parking Panic
 
 const GAMES = [
   {
@@ -21,7 +20,8 @@ const GAMES = [
     tagline: 'Safari photo dans la vallée',
     desc: 'Photographiez les oiseaux sans les effrayer. Cadrage, mise au point, flou, rareté, pose : chaque photo est notée.',
     path: 'js/catch-bird/index.html',
-    icon: 'bird'
+    icon: 'bird',
+    theme: 'bird'
   },
   {
     id: 'plan-de-table',
@@ -29,7 +29,8 @@ const GAMES = [
     tagline: 'Amis, ennemis et tables rondes',
     desc: 'Placez les invités autour des tables selon leurs relations pour maximiser l’ambiance du dîner.',
     path: 'js/plan-de-table/index.html',
-    icon: 'table'
+    icon: 'table',
+    theme: 'table'
   },
   {
     id: 'parking-panic',
@@ -37,7 +38,8 @@ const GAMES = [
     tagline: 'Se garer au clavier',
     desc: 'Garez-vous dans la place cible entre voitures mal garées et circulation, le plus vite possible.',
     path: 'js/parking-panic/index.html',
-    icon: 'car'
+    icon: 'car',
+    theme: 'car'
   }
 ];
 
@@ -54,7 +56,7 @@ function readGameSave(id) {
   } catch (e) { return null; }
 }
 
-// Progression interne d'un jeu -> { cleared: bool, detail: string }
+// Progression interne d'un jeu -> { cleared: bool, ratio: number, detail: string }
 function gameProgress(id) {
   const s = readGameSave(id);
   if (id === 'catch-bird') {
@@ -64,8 +66,8 @@ function gameProgress(id) {
       cleared: best >= CATCH_BIRD_SEUIL,
       ratio: Math.min(1, best / CATCH_BIRD_SEUIL),
       detail: best > 0
-        ? 'Record ' + best + ' pts · ' + photos + ' photo' + (photos > 1 ? 's' : '') + ' — objectif ' + CATCH_BIRD_SEUIL + ' pts'
-        : 'Aucune photo pour le moment — objectif : un record de ' + CATCH_BIRD_SEUIL + ' pts'
+        ? 'Record ' + best + ' pts · ' + photos + ' photo' + (photos > 1 ? 's' : '')
+        : 'Aucune photo pour le moment'
     };
   }
   if (id === 'plan-de-table') {
@@ -86,26 +88,23 @@ function gameProgress(id) {
     const n = Object.keys(done).length;
     const total = (typeof PARKING_LEVELS !== 'undefined') ? PARKING_LEVELS.length : 8;
     return {
-      cleared: !!(s && s.cleared) || n >= PARKING_NEED_DONE,
+      cleared: !!(s && s.cleared),
       ratio: n / total,
       detail: n > 0
-        ? 'Niveaux réussis ' + n + '/' + total + ' — objectif ' + PARKING_NEED_DONE
-        : 'Aucun niveau réussi sur ' + total + ' — objectif ' + PARKING_NEED_DONE
+        ? 'Niveaux réussis ' + n + '/' + total
+        : 'Aucun niveau réussi sur ' + total
     };
   }
   return { cleared: false, ratio: 0, detail: '' };
 }
 
-// Etats du parcours : [{ game, unlocked, cleared, detail }], dans l'ordre des jeux
+// Etats des jeux : [{ game, unlocked, cleared, detail }], dans l'ordre des jeux
+// Tous les jeux sont toujours accessibles
 function parcours() {
-  const out = [];
-  let prevCleared = true; // le premier jeu est toujours débloqué
-  for (const g of GAMES) {
+  return GAMES.map((g) => {
     const p = gameProgress(g.id);
-    out.push({ game: g, unlocked: prevCleared, cleared: p.cleared, ratio: p.ratio, detail: p.detail });
-    prevCleared = p.cleared;
-  }
-  return out;
+    return { game: g, unlocked: true, cleared: p.cleared, ratio: p.ratio, detail: p.detail };
+  });
 }
 
 function resetProgression() {
@@ -114,4 +113,4 @@ function resetProgression() {
   }
 }
 
-window.Progression = { GAMES, CATCH_BIRD_SEUIL, PARKING_NEED_DONE, parcours, resetProgression, readGameSave };
+window.Progression = { GAMES, CATCH_BIRD_SEUIL, parcours, resetProgression, readGameSave };

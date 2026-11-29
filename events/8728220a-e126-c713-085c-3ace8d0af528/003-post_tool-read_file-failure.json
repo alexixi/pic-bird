@@ -1,0 +1,22 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-29T15:26:36.795896+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "zsWqaJK3a",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/index.html"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "File not found at: /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/index.html",
+    "tool_error": "File not found at: /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/index.html",
+    "duration_ms": 0
+  }
+}

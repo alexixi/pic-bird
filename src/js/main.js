@@ -1,8 +1,8 @@
 'use strict';
 
 /* ============================================================
-   Pic'Bird — hub : liste les jeux du parcours avec leur état
-   (verrouillé / en cours / réussi) lu par Progression.parcours().
+   Pic'Bird — hub : liste les jeux avec leur état
+   Tous les jeux sont accessibles dès le début.
    ============================================================ */
 
 const ICONS = {
@@ -32,27 +32,20 @@ const ICONS = {
     '</svg>'
 };
 
-const LOCK_ICON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
-  '<rect x="5" y="11" width="14" height="9" rx="2"/>' +
-  '<path d="M8 11V8a4 4 0 0 1 8 0v3"/>' +
-  '</svg>';
-
 function renderHub() {
   const list = document.getElementById('gameList');
   list.innerHTML = '';
   const etats = Progression.parcours();
   etats.forEach((st, i) => {
     const g = st.game;
-    const card = document.createElement(st.unlocked ? 'a' : 'div');
-    card.className = 'card ' + (st.cleared ? 'cleared' : st.unlocked ? 'open' : 'locked');
-    if (st.unlocked) card.href = g.path;
-    const badgeTxt = st.cleared ? 'Réussi' : st.unlocked ? 'En cours' : 'Verrouillé';
-    const badgeCls = st.cleared ? 'cleared' : st.unlocked ? 'open' : 'locked';
+    const card = document.createElement('a');
+    card.className = 'card ' + (st.cleared ? 'cleared' : 'open') + ' theme-' + g.theme;
+    card.href = g.path;
+    card.setAttribute('data-theme', g.theme);
+    const badgeTxt = st.cleared ? 'Réussi' : 'Disponible';
+    const badgeCls = st.cleared ? 'cleared' : 'open';
     const pct = Math.round((st.ratio || 0) * 100);
-    const side = st.unlocked
-      ? '<span class="go">' + (st.cleared ? 'Rejouer' : 'Jouer') + ' <span class="arr">→</span></span>'
-      : '<span class="lockReason">' + LOCK_ICON + 'Réussis le jeu précédent pour débloquer</span>';
+    const side = '<span class="go">' + (st.cleared ? 'Rejouer' : 'Jouer') + ' <span class="arr">→</span></span>';
     card.innerHTML =
       '<div class="top">' +
         '<div class="icon ' + g.icon + '">' + (ICONS[g.icon] || '') + '</div>' +
@@ -67,15 +60,14 @@ function renderHub() {
       '<div class="side">' + side + '</div>';
     list.appendChild(card);
   });
-  // résumé du parcours dans la barre du haut
-  const unlocked = etats.filter((s) => s.unlocked).length;
+  // résumé dans la barre du haut
   const cleared = etats.filter((s) => s.cleared).length;
   document.getElementById('stats').innerHTML =
-    '<b>' + unlocked + '/' + etats.length + '</b> débloqués · <b>' + cleared + '</b> réussis';
+    '<b>' + etats.length + '</b> jeux disponibles · <b>' + cleared + '</b> réussis';
 }
 
 document.getElementById('resetProg').addEventListener('click', () => {
-  if (confirm('Effacer toute la progression (records, niveaux réussis, déblocages) ?')) {
+  if (confirm('Effacer toute la progression (records, niveaux réussis) ?')) {
     Progression.resetProgression();
     renderHub();
   }
