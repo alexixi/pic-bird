@@ -1,0 +1,29 @@
+{
+  "seq": 61,
+  "received_at": "2026-11-29T15:47:47.108763+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "2JcWekeaK",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "old_string": [
+        "Chaque jeu expose une petite interface commune (démarrer, score courant, seuil de",
+        "réussite, « réussi ? ») pour que le hub puisse :",
+        "",
+        "1. afficher l'état du parcours (verrouillé / en cours / réussi) ;",
+        "2. décider du déblocage du jeu suivant quand le seuil est atteint."
+      ],
+      "new_string": [
+        "Chaque jeu expose une interface pour que le hub puisse afficher son état",
+        "(en cours / réussi) et sa progression."
+      ],
+      "replace_all": false
+    }
+  }
+}

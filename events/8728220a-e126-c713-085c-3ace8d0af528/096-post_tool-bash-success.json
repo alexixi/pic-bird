@@ -1,0 +1,30 @@
+{
+  "seq": 96,
+  "received_at": "2026-11-29T15:49:19.118699+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PHy3m63JY",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"débloquer\\|verrouillé\\|précédent\" .vibe/skills/picbird/SKILL.md"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"débloquer\\|verrouillé\\|précédent\" .vibe/skills/picbird/SKILL.md",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "58:Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts),",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

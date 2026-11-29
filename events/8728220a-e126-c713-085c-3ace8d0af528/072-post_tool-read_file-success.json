@@ -1,0 +1,53 @@
+{
+  "seq": 72,
+  "received_at": "2026-11-29T15:48:14.510189+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "IythVn74D",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "limit": 20,
+      "offset": 190
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "├── README.md            ← ce fichier",
+        "├── index.html           ← page d'accueil / hub des jeux",
+        "├── css/",
+        "│   └── style.css        ← styles communs (hub + jeux)",
+        "└── js/",
+        "    ├── main.js          ← routeur : hub, progression, sauvegarde localStorage",
+        "    ├── progression.js   ← seuils de déblocage, jeux verrouillés/débloqués",
+        "    ├── catch-bird/      ← un sous-dossier par jeu",
+        "    │   ├── index.html",
+        "    │   ├── game.js",
+        "    │   └── style.css",
+        "    ├── plan-de-table/",
+        "    │   ├── index.html",
+        "    │   ├── style.css",
+        "    │   ├── levels.js",
+        "    │   ├── scoring.js     ← scoring pur, partagé web/CLI",
+        "    │   └── game.js",
+        "    └── parking-panic/",
+        "        ├── index.html",
+        "        ├── style.css",
+        ""
+      ],
+      "file_size_bytes": 14971,
+      "lines_read": 20,
+      "offset": 190,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "returned_bytes": 830,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

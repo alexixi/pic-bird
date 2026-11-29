@@ -1,0 +1,62 @@
+{
+  "seq": 168,
+  "received_at": "2026-11-29T16:22:51.678688+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "WR70jc6YW",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/main.js",
+      "old_string": [
+        "    // Ajouter les événements de survol",
+        "    let hoverTimeout;",
+        "    ",
+        "    card.addEventListener('mouseenter', () => {",
+        "      hoverTimeout = setTimeout(() => {",
+        "        setTheme(g.theme, g.title);",
+        "      }, HOVER_DELAY);",
+        "    });",
+        "    ",
+        "    card.addEventListener('mouseleave', () => {",
+        "      clearTimeout(hoverTimeout);",
+        "      resetTheme();",
+        "    });"
+      ],
+      "new_string": [
+        "    // Ajouter les événements de survol",
+        "    let hoverTimeout;",
+        "    ",
+        "    card.addEventListener('mouseenter', () => {",
+        "      // Annuler le timeout précédent",
+        "      if (hoverTimeout) {",
+        "        clearTimeout(hoverTimeout);",
+        "      }",
+        "      // Appliquer le thème après un petit délai pour éviter les changements trop rapides",
+        "      hoverTimeout = setTimeout(() => {",
+        "        setTheme(g.theme, g.title);",
+        "      }, HOVER_DELAY);",
+        "    });",
+        "    ",
+        "    card.addEventListener('mouseleave', () => {",
+        "      if (hoverTimeout) {",
+        "        clearTimeout(hoverTimeout);",
+        "      }",
+        "      // Réinitialiser après un délai pour permettre un changement rapide vers un autre jeu",
+        "      setTimeout(() => {",
+        "        // Vérifier si la souris est sur une autre carte",
+        "        const isHoveringAnyCard = document.querySelectorAll('.card:hover').length > 0;",
+        "        if (!isHoveringAnyCard) {",
+        "          resetTheme();",
+        "        }",
+        "      }, HOVER_DELAY);",
+        "    });"
+      ],
+      "replace_all": false
+    }
+  }
+}

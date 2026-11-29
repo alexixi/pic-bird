@@ -1,0 +1,17 @@
+{
+  "seq": 131,
+  "received_at": "2026-11-29T15:51:03.730178+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9gCXlLIDI",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git reset HEAD && git add AGENT.md .vibe/skills/picbird/SKILL.md src/README.md src/js/parking-panic/game.js src/js/parking-panic/index.html src/js/plan-de-table/index.html && git status"
+    }
+  }
+}

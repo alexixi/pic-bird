@@ -1,0 +1,64 @@
+{
+  "seq": 163,
+  "received_at": "2026-11-29T16:22:24.184426+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "NSEyJxRro",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "old_string": [
+        "@keyframes drift {",
+        "  from { transform: translate(0, 0) scale(1); }",
+        "  to { transform: translate(60px, 40px) scale(1.15); }",
+        "}",
+        "",
+        ".bg .b1 { animation: drift 16s ease-in-out infinite alternate; }",
+        ".bg .b2 { animation: drift 20s ease-in-out infinite alternate-reverse; }",
+        ".bg .b3 { animation: drift 24s ease-in-out infinite alternate; }"
+      ],
+      "new_string": [
+        "@keyframes drift {",
+        "  from { transform: translate(0, 0) scale(1); }",
+        "  to { transform: translate(60px, 40px) scale(1.15); }",
+        "}",
+        "",
+        "@keyframes float {",
+        "  0%, 100% { transform: translateY(0) scale(1); }",
+        "  50% { transform: translateY(-20px) scale(1.05); }",
+        "}",
+        "",
+        ".bg .b1 { animation: drift 16s ease-in-out infinite alternate, float 18s ease-in-out infinite; }",
+        ".bg .b2 { animation: drift 20s ease-in-out infinite alternate-reverse, float 22s ease-in-out infinite; }",
+        ".bg .b3 { animation: drift 24s ease-in-out infinite alternate, float 26s ease-in-out infinite; }",
+        "",
+        "/* Formes des blobs selon le thème */",
+        ".bg.theme-bird .b1 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }",
+        ".bg.theme-bird .b2 { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }",
+        ".bg.theme-bird .b3 { border-radius: 70% 30% 40% 60% / 30% 60% 40% 70%; }",
+        "",
+        ".bg.theme-table .b1 { border-radius: 50%; }",
+        ".bg.theme-table .b2 { border-radius: 50%; }",
+        ".bg.theme-table .b3 { border-radius: 50%; }",
+        "",
+        ".bg.theme-car .b1 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }",
+        ".bg.theme-car .b2 { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }",
+        ".bg.theme-car .b3 { border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%; }"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "lines_changed": 26,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

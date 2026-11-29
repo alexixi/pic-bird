@@ -1,0 +1,60 @@
+{
+  "seq": 152,
+  "received_at": "2026-11-29T16:21:25.378871+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "OGM2fkWht",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+      "old_string": [
+        ".hero h1 {",
+        "  font-family: 'Sora', sans-serif;",
+        "  font-size: clamp(38px, 6vw, 60px);",
+        "  font-weight: 800;",
+        "  letter-spacing: -1.5px;",
+        "  line-height: 1.05;",
+        "  transition: color var(--transition-medium);",
+        "}",
+        "",
+        ".hero h1 em {",
+        "  font-style: normal;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "}"
+      ],
+      "new_string": [
+        ".hero h1 {",
+        "  font-family: 'Sora', sans-serif;",
+        "  font-size: clamp(38px, 6vw, 60px);",
+        "  font-weight: 800;",
+        "  letter-spacing: -1.5px;",
+        "  line-height: 1.05;",
+        "  transition: all var(--transition-medium);",
+        "}",
+        "",
+        "#heroTitle {",
+        "  color: var(--text);",
+        "  transition: color var(--transition-medium);",
+        "}",
+        "",
+        "#heroGameName {",
+        "  font-style: normal;",
+        "  background: var(--grad);",
+        "  -webkit-background-clip: text;",
+        "  background-clip: text;",
+        "  color: transparent;",
+        "  transition: all var(--transition-medium);",
+        "}"
+      ],
+      "replace_all": false
+    }
+  }
+}

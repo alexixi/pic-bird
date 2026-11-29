@@ -1,0 +1,42 @@
+{
+  "seq": 115,
+  "received_at": "2026-11-29T15:50:19.860114+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "t0zPPzEow",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "old_string": [
+        "  const n = doneCount();",
+        "  const newlyCleared = !save.cleared && n >= NEED_DONE;",
+        "  if (newlyCleared) save.cleared = true;",
+        "  storeSave();",
+        "  el.winTitle.textContent = newlyCleared ? 'Jeu réussi !' : 'Niveau réussi !';",
+        "  el.winText.textContent = 'Niveau ' + (levelIdx + 1) + ' garé en ' + score.toFixed(1) + ' s (' +",
+        "    shocks + ' choc' + (shocks > 1 ? 's' : '') + '). ' + n + '/' + PARKING_LEVELS.length +",
+        "    ' niveaux réussis' + (newlyCleared",
+        "      ? ' : le jeu est réussi, la suite du parcours est débloquée !'",
+        "      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu et débloquer la suite.');"
+      ],
+      "new_string": [
+        "  const n = doneCount();",
+        "  const newlyCleared = !save.cleared && n >= NEED_DONE;",
+        "  if (newlyCleared) save.cleared = true;",
+        "  storeSave();",
+        "  el.winTitle.textContent = newlyCleared ? 'Jeu réussi !' : 'Niveau réussi !';",
+        "  el.winText.textContent = 'Niveau ' + (levelIdx + 1) + ' garé en ' + score.toFixed(1) + ' s (' +",
+        "    shocks + ' choc' + (shocks > 1 ? 's' : '') + '). ' + n + '/' + PARKING_LEVELS.length +",
+        "    ' niveaux réussis' + (newlyCleared",
+        "      ? ' : le jeu est réussi !'",
+        "      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu.');"
+      ],
+      "replace_all": false
+    }
+  }
+}

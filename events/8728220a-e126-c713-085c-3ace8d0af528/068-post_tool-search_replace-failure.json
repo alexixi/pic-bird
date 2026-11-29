@@ -1,0 +1,25 @@
+{
+  "seq": 68,
+  "received_at": "2026-11-29T15:48:02.889359+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "HbmNUcKRE",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "old_string": "  5/8 niveaux) et règle de déblocage (un jeu se débloque quand le précédent est",
+      "new_string": "",
+      "replace_all": false
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "block 0: old_str not found in /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+    "tool_error": "block 0: old_str not found in /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 148,
+  "received_at": "2026-11-29T16:21:11.129843+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "nKLv6yvkk",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Corriger les bugs de transition rapide entre les thèmes",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Personnaliser les fonds avec des images thématiques (oiseaux, tables, voitures)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Corriger le bug d'affichage du dégradé sur le mot 'jeu'",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Faire changer le titre pour afficher le nom du jeu survolé",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Tester et finaliser",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

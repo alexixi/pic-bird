@@ -1,0 +1,28 @@
+{
+  "seq": 85,
+  "received_at": "2026-11-29T15:48:49.515085+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "lpkHPxZ1c",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/index.html",
+      "old_string": [
+        "      <li>Chaque <b>choc</b> coûte <b>+2 s</b> sur le chrono.</li>",
+        "      <li>Les autres voitures circulent et freinent devant vous : elles peuvent vous gêner, voire vous rentrer dedans.</li>",
+        "      <li>Réussissez <b>5 niveaux sur 8</b> pour réussir le jeu et débloquer la suite du parcours.</li>"
+      ],
+      "new_string": [
+        "      <li>Chaque <b>choc</b> coûte <b>+2 s</b> sur le chrono.</li>",
+        "      <li>Les autres voitures circulent et freinent devant vous : elles peuvent vous gêner, voire vous rentrer dedans.</li>",
+        "      <li>8 niveaux à réussir pour améliorer votre score.</li>"
+      ],
+      "replace_all": false
+    }
+  }
+}

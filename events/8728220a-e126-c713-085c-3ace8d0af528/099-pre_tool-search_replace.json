@@ -1,0 +1,31 @@
+{
+  "seq": 99,
+  "received_at": "2026-11-29T15:49:31.158068+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "pOTuVhpjg",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.vibe/skills/picbird/SKILL.md",
+      "old_string": [
+        "## Règle du parcours",
+        "",
+        "Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts),",
+        "Plan de Table (3/3 niveaux), Parking Panic (5/8 niveaux, `cleared`). Voir",
+        "`status` pour l'état courant."
+      ],
+      "new_string": [
+        "## Progression",
+        "",
+        "Tous les jeux sont accessibles dès le début. Chaque jeu conserve sa propre progression",
+        "indépendamment des autres. Voir `status` pour l'état courant."
+      ],
+      "replace_all": false
+    }
+  }
+}

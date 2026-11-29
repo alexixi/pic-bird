@@ -1,0 +1,34 @@
+{
+  "seq": 102,
+  "received_at": "2026-11-29T15:49:36.790926+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4mCSqZfVM",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -r \"débloquer\\|verrouillé\\|précédent\" --include=\"*.md\" --include=\"*.html\" --include=\"*.js\" . 2>/dev/null | grep -v \".lock\" | grep -v \"node_modules\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -r \"débloquer\\|verrouillé\\|précédent\" --include=\"*.md\" --include=\"*.html\" --include=\"*.js\" . 2>/dev/null | grep -v \".lock\" | grep -v \"node_modules\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./src/js/parking-panic/game.js:   - verrouillé tant que Plan de Table n'a pas NEED_PDT_DONE",
+        "./src/js/parking-panic/game.js:     ce qui débloquera le jeu suivant du parcours",
+        "./src/js/parking-panic/game.js:const NEED_PDT_DONE = 2;  // niveaux de Plan de Table à réussir pour débloquer Parking Panic",
+        "./src/js/parking-panic/game.js:      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu et débloquer la suite.');",
+        "./src/js/parking-panic/game.js:      'pour débloquer Parking Panic (' + done + '/' + NEED_PDT_DONE + ' réussi' + (done > 1 ? 's' : '') + ').';",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

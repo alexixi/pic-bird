@@ -1,0 +1,89 @@
+{
+  "seq": 189,
+  "received_at": "2026-11-29T16:43:20.465720+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "676uN9FV9",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Corriger les bugs de transition rapide entre les thèmes",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Personnaliser les fonds avec des images thématiques (oiseaux, tables, voitures)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger le bug d'affichage du dégradé sur le mot 'jeu'",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Faire changer le titre pour afficher le nom du jeu survolé",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester et finaliser",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Corriger les bugs de transition rapide entre les thèmes",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Personnaliser les fonds avec des images thématiques (oiseaux, tables, voitures)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger le bug d'affichage du dégradé sur le mot 'jeu'",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Faire changer le titre pour afficher le nom du jeu survolé",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester et finaliser",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

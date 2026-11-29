@@ -1,0 +1,41 @@
+{
+  "seq": 51,
+  "received_at": "2026-11-29T15:47:29.206175+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "MN60bhcko",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "old_string": [
+        "# Pic'Bird — plateforme de mini-jeux web",
+        "",
+        "Pic'Bird est un site web regroupant plusieurs petits jeux dans un même « parcours » :",
+        "le joueur progresse de jeu en jeu. Pour débloquer le jeu suivant, il faut réussir",
+        "suffisamment bien le jeu en cours (score à atteindre). Le premier jeu livé est",
+        "**Catch Bird**, un safari photo d'oiseaux ; d'autres jeux viendront s'ajouter au fur",
+        "et à mesure.",
+        "",
+        "Ce document décrit le projet, son organisation et les étapes prévues. Il vit dans",
+        "`src/`, le dossier qui contiendra le code de la plateforme."
+      ],
+      "new_string": [
+        "# Pic'Bird — plateforme de mini-jeux web",
+        "",
+        "Pic'Bird est un site web regroupant plusieurs petits jeux. Tous les jeux sont",
+        "accessibles dès le début, et chaque jeu conserve sa propre progression (scores, niveaux",
+        "réussis). Le premier jeu livé est **Catch Bird**, un safari photo d'oiseaux ; d'autres",
+        "jeux ont été ajoutés depuis.",
+        "",
+        "Ce document décrit le projet, son organisation et les étapes prévues. Il vit dans",
+        "`src/`, le dossier qui contient le code de la plateforme."
+      ],
+      "replace_all": false
+    }
+  }
+}

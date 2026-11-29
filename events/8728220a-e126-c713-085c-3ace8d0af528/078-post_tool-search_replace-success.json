@@ -1,0 +1,34 @@
+{
+  "seq": 78,
+  "received_at": "2026-11-29T15:48:26.907529+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "BbaGUK0rd",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "old_string": [
+        "- Page d'accueil `src/index.html` listant les jeux avec leur état",
+        "  (verrouillé / en cours / réussi), servie depuis la racine de `src/`."
+      ],
+      "new_string": [
+        "- Page d'accueil `src/index.html` listant les jeux avec leur état",
+        "  (en cours / réussi), servie depuis la racine de `src/`."
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "lines_changed": 2,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

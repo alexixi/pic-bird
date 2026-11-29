@@ -1,0 +1,43 @@
+{
+  "seq": 98,
+  "received_at": "2026-11-29T15:49:23.422580+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "rNGYISMwD",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.vibe/skills/picbird/SKILL.md",
+      "limit": 20,
+      "offset": 50
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    — lire l'état (position/cap/vitesse), décider du prochain segment, répéter.",
+        "  - `solve <n>` : beam search, utile comme point de départ.",
+        "  - `state <n>` : état initial du niveau (départ, place cible, obstacles).",
+        "- `parking drive` est déterministe avec `--seed N` (trafic reproductible).",
+        "",
+        "## Règle du parcours",
+        "",
+        "Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts),",
+        "Plan de Table (3/3 niveaux), Parking Panic (5/8 niveaux, `cleared`). Voir",
+        "`status` pour l'état courant.",
+        ""
+      ],
+      "file_size_bytes": 3406,
+      "lines_read": 10,
+      "offset": 50,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.vibe/skills/picbird/SKILL.md",
+      "returned_bytes": 517,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

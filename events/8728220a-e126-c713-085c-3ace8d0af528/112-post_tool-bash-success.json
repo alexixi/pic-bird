@@ -1,0 +1,36 @@
+{
+  "seq": 112,
+  "received_at": "2026-11-29T15:50:09.828455+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HtvU4s7lG",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"NEED_PDT_DONE\\|NEED_DONE\\|débloquer\\|verrouillé\\|précédent\" src/js/parking-panic/game.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"NEED_PDT_DONE\\|NEED_DONE\\|débloquer\\|verrouillé\\|précédent\" src/js/parking-panic/game.js",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "9:   - le jeu est \"réussi\" (cleared) avec NEED_DONE niveaux réussis",
+        "14:const NEED_DONE = 5;      // niveaux à réussir sur PARKING_LEVELS.length pour réussir le jeu",
+        "112:  const newlyCleared = !save.cleared && n >= NEED_DONE;",
+        "120:      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu et débloquer la suite.');",
+        "174:  const locked = done < NEED_PDT_DONE;",
+        "178:    el.lockText.textContent = 'Réussissez au moins ' + NEED_PDT_DONE + ' niveaux du Plan de Table ' +",
+        "179:      'pour débloquer Parking Panic (' + done + '/' + NEED_PDT_DONE + ' réussi' + (done > 1 ? 's' : '') + ').';",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

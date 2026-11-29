@@ -1,0 +1,37 @@
+{
+  "seq": 66,
+  "received_at": "2026-11-29T15:47:59.779284+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "BOZVWus1Q",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "old_string": [
+        "- Parking Panic implémenté dans `src/js/parking-panic/` : 8 niveaux, 4 voitures",
+        "  de tailles/maniabilités différentes, voitures mal garées et circulation",
+        "  perturbatrice, déblocage après 2 niveaux réussis du Plan de Table, jeu",
+        "  « réussi » à 5 niveaux pour débloquer la suite."
+      ],
+      "new_string": [
+        "- Parking Panic implémenté dans `src/js/parking-panic/` : 8 niveaux, 4 voitures",
+        "  de tailles/maniabilités différentes, voitures mal garées et circulation",
+        "  perturbatrice."
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

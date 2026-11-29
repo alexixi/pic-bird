@@ -1,0 +1,45 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-29T15:47:13.953059+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gbTuXsawf",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -r \"débloquer\\|verrouillé\\|précédent\" --include=\"*.md\" --include=\"*.txt\" --include=\"*.html\" ."
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -r \"débloquer\\|verrouillé\\|précédent\" --include=\"*.md\" --include=\"*.txt\" --include=\"*.html\" .",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./.vibe/skills/picbird/SKILL.md:Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts),",
+        "./AGENT.md:Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts)",
+        "./src/README.md:le joueur progresse de jeu en jeu. Pour débloquer le jeu suivant, il faut réussir",
+        "./src/README.md:  parcours. Chaque jeu est verrouillé ou débloqué selon la progression du joueur.",
+        "./src/README.md:  Tant que le joueur n'atteint pas le seuil, le jeu suivant reste verrouillé.",
+        "./src/README.md:liste des jeux pour que le hub la gère (verrouillée tant que le précédent n'est pas",
+        "./src/README.md:- **Progression** : le jeu est verrouillé tant que moins de 2 niveaux du Plan",
+        "./src/README.md:  ce qui débloquera le jeu suivant du parcours.",
+        "./src/README.md:    ├── progression.js   ← seuils de déblocage, jeux verrouillés/débloqués",
+        "./src/README.md:1. afficher l'état du parcours (verrouillé / en cours / réussi) ;",
+        "./src/README.md:  (verrouillé / en cours / réussi), servie depuis la racine de `src/`.",
+        "./src/README.md:  5/8 niveaux) et règle de déblocage (un jeu se débloque quand le précédent est",
+        "./src/README.md:  « réussi » à 5 niveaux pour débloquer la suite.",
+        "./src/js/parking-panic/index.html:    <h2>Jeu verrouillé</h2>",
+        "./src/js/parking-panic/index.html:      <li>Réussissez <b>5 niveaux sur 8</b> pour réussir le jeu et débloquer la suite du parcours.</li>",
+        "./src/js/plan-de-table/index.html:      <li>Atteignez l'<b>objectif d'ambiance</b> (trait noir sur la jauge) pour réussir le niveau et débloquer le suivant.</li>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

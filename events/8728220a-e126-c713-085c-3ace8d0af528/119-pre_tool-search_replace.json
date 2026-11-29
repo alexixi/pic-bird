@@ -1,0 +1,35 @@
+{
+  "seq": 119,
+  "received_at": "2026-11-29T15:50:31.066206+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "1hH1ukwzU",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "old_string": [
+        "// ---------- Verrou ----------",
+        "function refreshLock() {",
+        "  const done = planDeTableDoneCount();",
+        "  const locked = done < NEED_PDT_DONE;",
+        "  el.lockOverlay.classList.toggle('hidden', !locked);",
+        "  el.start.classList.toggle('hidden', locked);",
+        "  if (locked) {",
+        "    el.lockText.textContent = 'Réussissez au moins ' + NEED_PDT_DONE + ' niveaux du Plan de Table ' +",
+        "      'pour débloquer Parking Panic (' + done + '/' + NEED_PDT_DONE + ' réussi' + (done > 1 ? 's' : '') + ').';",
+        "  }",
+        "  return !locked;",
+        "}",
+        "",
+        "// ---------- Liste des niveaux ----------"
+      ],
+      "new_string": "// ---------- Liste des niveaux ----------",
+      "replace_all": false
+    }
+  }
+}

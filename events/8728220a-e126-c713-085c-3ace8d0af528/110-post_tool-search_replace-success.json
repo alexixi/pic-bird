@@ -1,0 +1,59 @@
+{
+  "seq": 110,
+  "received_at": "2026-11-29T15:50:03.875589+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "dAXwNozKr",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "old_string": [
+        "// ---------- Éléments ----------",
+        "const $ = (id) => document.getElementById(id);",
+        "const el = {",
+        "  hLevel: $('hLevel'), hTime: $('hTime'), hShocks: $('hShocks'), hGear: $('hGear'),",
+        "  pAcc: $('pAcc'), pBrake: $('pBrake'), pHand: $('pHand'),",
+        "  parkWrap: $('parkWrap'), parkFill: $('parkFill'),",
+        "  toast: $('toast'),",
+        "  lockOverlay: $('lockOverlay'), lockText: $('lockText'), lockRefresh: $('lockRefresh'),",
+        "  start: $('start'), startBtn: $('startBtn'),",
+        "  levelsOverlay: $('levelsOverlay'), levelList: $('levelList'), levelsClose: $('levelsClose'),",
+        "  clearedBanner: $('clearedBanner'),",
+        "  winOverlay: $('winOverlay'), winTitle: $('winTitle'), winText: $('winText'),",
+        "  winNext: $('winNext'), winRetry: $('winRetry'), winLevels: $('winLevels'),",
+        "  btnReset: $('btnReset'), btnLevels: $('btnLevels')",
+        "};"
+      ],
+      "new_string": [
+        "// ---------- Éléments ----------",
+        "const $ = (id) => document.getElementById(id);",
+        "const el = {",
+        "  hLevel: $('hLevel'), hTime: $('hTime'), hShocks: $('hShocks'), hGear: $('hGear'),",
+        "  pAcc: $('pAcc'), pBrake: $('pBrake'), pHand: $('pHand'),",
+        "  parkWrap: $('parkWrap'), parkFill: $('parkFill'),",
+        "  toast: $('toast'),",
+        "  start: $('start'), startBtn: $('startBtn'),",
+        "  levelsOverlay: $('levelsOverlay'), levelList: $('levelList'), levelsClose: $('levelsClose'),",
+        "  clearedBanner: $('clearedBanner'),",
+        "  winOverlay: $('winOverlay'), winTitle: $('winTitle'), winText: $('winText'),",
+        "  winNext: $('winNext'), winRetry: $('winRetry'), winLevels: $('winLevels'),",
+        "  btnReset: $('btnReset'), btnLevels: $('btnLevels')",
+        "};"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "lines_changed": 15,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

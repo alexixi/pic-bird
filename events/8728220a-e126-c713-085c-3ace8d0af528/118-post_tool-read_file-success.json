@@ -1,0 +1,58 @@
+{
+  "seq": 118,
+  "received_at": "2026-11-29T15:50:25.397525+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "SQfSVGxMD",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "limit": 25,
+      "offset": 165
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "  el.toast.classList.add('show');",
+        "  clearTimeout(toast._t);",
+        "  toast._t = setTimeout(() => el.toast.classList.remove('show'), 2600);",
+        "}",
+        "",
+        "// ---------- Verrou ----------",
+        "function refreshLock() {",
+        "  const done = planDeTableDoneCount();",
+        "  const locked = done < NEED_PDT_DONE;",
+        "  el.lockOverlay.classList.toggle('hidden', !locked);",
+        "  el.start.classList.toggle('hidden', locked);",
+        "  if (locked) {",
+        "    el.lockText.textContent = 'Réussissez au moins ' + NEED_PDT_DONE + ' niveaux du Plan de Table ' +",
+        "      'pour débloquer Parking Panic (' + done + '/' + NEED_PDT_DONE + ' réussi' + (done > 1 ? 's' : '') + ').';",
+        "  }",
+        "  return !locked;",
+        "}",
+        "",
+        "// ---------- Liste des niveaux ----------",
+        "function doneCount() { return Object.keys(save.done).length; }",
+        "",
+        "function renderLevelList() {",
+        "  el.levelList.innerHTML = '';",
+        "  PARKING_LEVELS.forEach((lv, i) => {",
+        "    const b = document.createElement('button');",
+        ""
+      ],
+      "file_size_bytes": 9055,
+      "lines_read": 25,
+      "offset": 165,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "returned_bytes": 882,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seq": 127,
+  "received_at": "2026-11-29T15:50:50.429613+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8728220a-e126-c713-085c-3ace8d0af528",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/8728220a-e126-c713-085c-3ace8d0af528",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OCuCxo3PG",
+    "tool_input": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -r \"débloquer\\|verrouillé\\|précédent\\|NEED_PDT_DONE\\|need.*done\" --include=\"*.md\" --include=\"*.html\" --include=\"*.js\" . 2>/dev/null | grep -v \".lock\" | grep -v \"node_modules\" | grep -v \"events/\""
+    }
+  }
+}
