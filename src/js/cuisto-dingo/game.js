@@ -72,23 +72,20 @@ function buildKitchen() {
       el.kitchen.appendChild(cell);
     }
   }
-  // joueur
+  // joueur (placé dans sa case de départ)
   const p = document.createElement('div');
   p.id = 'player';
   p.innerHTML = '🧑‍🍳<span class="carry"></span>';
-  el.kitchen.appendChild(p);
+  const startCell = el.kitchen.querySelector('[data-x="' + game.state.player.x + '"][data-y="' + game.state.player.y + '"]');
+  (startCell || el.kitchen).appendChild(p);
 }
 
 function renderKitchen() {
   const p = game.state.player;
   const pEl = $('player');
-  const cellW = el.kitchen.children[0].offsetWidth + 3;
-  const cellH = el.kitchen.children[0].offsetHeight + 3;
-  pEl.style.position = 'absolute';
-  pEl.style.left = (10 + p.x * cellW) + 'px';
-  pEl.style.top = (10 + p.y * cellH) + 'px';
-  pEl.style.width = 'var(--cell)'; pEl.style.height = 'var(--cell)';
-  pEl.style.display = 'flex'; pEl.style.alignItems = 'center'; pEl.style.justifyContent = 'center';
+  // déplace le cuistot dans sa cellule courante
+  const cell = el.kitchen.querySelector('[data-x="' + p.x + '"][data-y="' + p.y + '"]');
+  if (cell && pEl.parentElement !== cell) cell.appendChild(pEl);
   pEl.querySelector('.carry').textContent = itemEmoji(p.carrying);
 
   // postes
