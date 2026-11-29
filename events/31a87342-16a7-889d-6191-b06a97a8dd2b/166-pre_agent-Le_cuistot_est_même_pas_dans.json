@@ -1,0 +1,15 @@
+{
+  "seq": 166,
+  "received_at": "2026-11-29T21:43:04.485971+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-5d43b1ac32293c20ed71efa0c64c2a83",
+    "prompt": "Le cuistot est même pas dans la bonne zone au début"
+  }
+}

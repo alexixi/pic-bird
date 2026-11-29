@@ -1,0 +1,54 @@
+{
+  "seq": 180,
+  "received_at": "2026-11-29T21:53:26.346493+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "E9JNrHLCs",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js",
+      "old_string": [
+        "// Ingrédients crus disponibles à la réserve (émojis pour le rendu)",
+        "const CUISTO_INGREDIENTS = {",
+        "  salade:  { nom: 'Salade',  emoji: '🥬' },",
+        "  tomate:  { nom: 'Tomate',  emoji: '🍅' },",
+        "  oignon:  { nom: 'Oignon',  emoji: '🧅' },",
+        "  pain:    { nom: 'Pain',    emoji: '🍞' },",
+        "  steak:   { nom: 'Steak',   emoji: '🥩' },",
+        "  poulet:  { nom: 'Poulet',  emoji: '🍗' },",
+        "  fromage: { nom: 'Fromage', emoji: '🧀' },",
+        "  pate:    { nom: 'Pâtes',   emoji: '🍝' },",
+        "  creme:   { nom: 'Crème',   emoji: '🥛' },",
+        "  oeuf:    { nom: 'Œuf',     emoji: '🍳' },",
+        "  riz:     { nom: 'Riz',     emoji: '🍚' }",
+        "};"
+      ],
+      "new_string": [
+        "// Ingrédients crus disponibles à la réserve (émojis pour le rendu).",
+        "// L'ordre définit la touche associée : 1..9, 0, a (affiché dans le panneau latéral).",
+        "const CUISTO_INGREDIENTS = {",
+        "  salade:  { nom: 'Salade',  emoji: '🥬', touche: '1' },",
+        "  tomate:  { nom: 'Tomate',  emoji: '🍅', touche: '2' },",
+        "  oeuf:    { nom: 'Œuf',     emoji: '🍳', touche: '3' },",
+        "  fromage: { nom: 'Fromage', emoji: '🧀', touche: '4' },",
+        "  oignon:  { nom: 'Oignon',  emoji: '🧅', touche: '5' },",
+        "  pain:    { nom: 'Pain',    emoji: '🍞', touche: '6' },",
+        "  steak:   { nom: 'Steak',   emoji: '🥩', touche: '7' },",
+        "  poulet:  { nom: 'Poulet',  emoji: '🍗', touche: '8' },",
+        "  creme:   { nom: 'Crème',   emoji: '🥛', touche: '9' },",
+        "  pate:    { nom: 'Pâtes',   emoji: '🍝', touche: '0' },",
+        "  riz:     { nom: 'Riz',     emoji: '🍚', touche: 'a' }",
+        "};",
+        "",
+        "// Touche -> id d'ingrédient",
+        "const CUISTO_KEYMAP = {};",
+        "Object.keys(CUISTO_INGREDIENTS).forEach((id) => { CUISTO_KEYMAP[CUISTO_INGREDIENTS[id].touche] = id; });"
+      ]
+    }
+  }
+}

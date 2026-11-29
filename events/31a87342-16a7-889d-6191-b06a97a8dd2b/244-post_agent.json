@@ -1,0 +1,30 @@
+{
+  "seq": 244,
+  "received_at": "2026-11-29T22:01:59.149969+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-33065868b3741e62ea956a248f515899",
+    "response_text": [
+      "Commité (`5759866`). L'écran est maintenant organisé pour tout voir d'un coup :",
+      "",
+      "```",
+      "┌ HUD : score · servis · perdus · niveau · record ────────────┐",
+      "│ Clients          │  Cuisine 10×7        │ Postes            │",
+      "│ (commandes +     │  🧑‍🍳 dans sa case   │ (état compact)    │",
+      "│  barres patience)│  ┌──────────────┐    │ Recettes          │",
+      "│                  │  │ chips réserve│    │ (1 ligne chacune) │",
+      "│                  │  │ 1🥬 2🍅 3🍳…  │    │                   │",
+      "│                  │  └──────────────┘    │                   │",
+      "└──────────────────┴──────────────────────┴───────────────────┘",
+      "```",
+      "",
+      "Plus de scroll : la réserve est une bande horizontale de chips sous la cuisine, les postes et recettes sont des lignes compactes dans le panneau de droite, et les cases passent à 52 px."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seq": 210,
+  "received_at": "2026-11-29T21:54:55.057063+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cGrUOccRF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/game.js && node --check src/js/cuisto-dingo/levels.js && node --check src/js/cuisto-dingo/engine.js && node --check cli/core.js && node cli/picbird.js cuisto play --script \"wait:160\" --json --save /tmp/test-save.json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('t=',d['time'],'clients:',[(c['id'],c['orderDetail'],c['patience']) for c in d['customers']])\" && timeout 120 node cli/picbird.js cuisto auto --seed 1 --max-time 240 --save /tmp/test-save.json 2>&1 | head -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/game.js && node --check src/js/cuisto-dingo/levels.js && node --check src/js/cuisto-dingo/engine.js && node --check cli/core.js && node cli/picbird.js cuisto play --script \"wait:160\" --json --save /tmp/test-save.json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('t=',d['time'],'clients:',[(c['id'],c['orderDetail'],c['patience']) for c in d['customers']])\" && timeout 120 node cli/picbird.js cuisto auto --seed 1 --max-time 240 --save /tmp/test-save.json 2>&1 | head -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "t= 16 clients: [(1, ['🍳 Omelette'], 59.1)]",
+        "Cuisto Dingo — PARTIE TERMINÉE — score 28, servis 1, perdus 5/5, niveau 5, t=139.4 s",
+        "  joueur : x=6 y=1 porte raw_tomate",
+        "  poste F0 (fire) : burnt burnt_oeuf 102%",
+        "  poste P (prep) : idle bol=[cut_salade,raw_creme]",
+        "  poste F1 (fire) : burnt burnt_tomate 102%",
+        "  client 7 : 🥗 Salade — patience 8/51 s",
+        "  client 8 : 🥗 Salade — patience 19.8/51 s",
+        "  client 9 : 🍳 Omelette, 🍳 Omelette — patience 28.2/51 s",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22060
+  }
+}

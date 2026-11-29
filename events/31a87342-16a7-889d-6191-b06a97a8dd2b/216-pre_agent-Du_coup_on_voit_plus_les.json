@@ -1,0 +1,15 @@
+{
+  "seq": 216,
+  "received_at": "2026-11-29T21:56:41.472204+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-031ffcb0dd1a0cf085b41e2471e81ab0",
+    "prompt": "Du coup on voit plus les recettes"
+  }
+}
