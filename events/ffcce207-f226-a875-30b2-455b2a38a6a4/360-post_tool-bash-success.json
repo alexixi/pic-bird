@@ -1,0 +1,37 @@
+{
+  "seq": 360,
+  "received_at": "2026-11-29T15:03:37.095517+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/ffcce207-f226-a875-30b2-455b2a38a6a4",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5BnBLgsCe",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && git status --short | head -10 && git status --short | wc -l"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && git status --short | head -10 && git status --short | wc -l",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "?? events/ffcce207-f226-a875-30b2-455b2a38a6a4/355-post_tool-bash-success.json",
+        "?? events/ffcce207-f226-a875-30b2-455b2a38a6a4/356-pre_tool-bash.json",
+        "?? events/ffcce207-f226-a875-30b2-455b2a38a6a4/357-post_tool-bash-success.json",
+        "?? events/ffcce207-f226-a875-30b2-455b2a38a6a4/358-post_agent.json",
+        "?? events/ffcce207-f226-a875-30b2-455b2a38a6a4/359-pre_tool-bash.json",
+        "5",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
