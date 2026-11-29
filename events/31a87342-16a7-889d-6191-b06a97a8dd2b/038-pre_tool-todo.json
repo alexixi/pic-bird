@@ -1,0 +1,55 @@
+{
+  "seq": 38,
+  "received_at": "2026-11-29T21:10:28.120816+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "LGjVQLJLY",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Créer le moteur pur du jeu (engine.js + levels.js) partagé web/CLI",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer l'interface web (index.html, game.js, style.css) avec rendu cartoon",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Intégrer dans le hub (progression.js, main.js, style.css thème, index.html)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Exposer dans la CLI (core.js, picbird.js) et MCP (mcp.js)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Mettre à jour agent-demo.js et README CLI",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "6",
+          "content": "Tester le jeu via CLI (démarrage, actions, auto, sauvegarde)",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

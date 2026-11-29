@@ -1,0 +1,34 @@
+{
+  "seq": 115,
+  "received_at": "2026-11-29T21:26:46.455507+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lGyASOUB3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --script \"wait:50; wait:50; wait:20\" --save /tmp/test-save.json 2>&1 | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --script \"wait:50; wait:50; wait:20\" --save /tmp/test-save.json 2>&1 | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Niveau undefined (undefined) — pas garé — t=12 s, chocs=undefined, parkT=undefined",
+        "  voiture : x=2 y=1 cap=undefined vit=undefined mode=AR",
+        "  script : wait:50; wait:50; wait:20",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9730
+  }
+}

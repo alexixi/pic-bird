@@ -1,0 +1,49 @@
+{
+  "seq": 111,
+  "received_at": "2026-11-29T21:25:58.046564+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "75PCmdnIy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto info 2>&1 | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto info 2>&1 | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Cuisto Dingo — la cuisine (10x7)",
+        "  ##########",
+        "  #R..C..F.#",
+        "  #........#",
+        "  #..P..F..#",
+        "  #........#",
+        "  #T....S..#",
+        "  ##########",
+        "  postes : R=réserve (ingrédients crus), C=planche (découpe), F=feu (cuisson), P=plan de travail (assemblage), T=poubelle, S=comptoir (service), #=mur, .=sol",
+        "  recettes :",
+        "    🥗 Salade (10 pts) : cut:salade + cut:tomate",
+        "    🍳 Omelette (20 pts) : cook:oeuf + cut:fromage",
+        "    🍲 Soupe tomate (15 pts) : cook:tomate + raw:creme",
+        "    🍔 Burger (25 pts) : raw:pain + cook:steak + cut:salade + cut:tomate",
+        "    🍗 Poulet rôti (30 pts) : cook:poulet + cut:oignon",
+        "    🍝 Pâtes bolognaise (30 pts) : cook:pate + cook:steak + cut:tomate",
+        "    🍚 Riz cantonais (35 pts) : cook:riz + cook:oeuf + cut:oignon + cut:salade",
+        "  commandes : move:up|down|left|right (déplace d'une case) ; take:<ingrédient> (à la réserve) ; interact (action contextuelle au poste adjacent) ; wait:<n> (attend n ticks de 0.1 s)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3296
+  }
+}

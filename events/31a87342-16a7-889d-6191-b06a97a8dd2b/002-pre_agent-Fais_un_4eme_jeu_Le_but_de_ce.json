@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-29T21:05:15.963068+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-aeff92e9016a7f869e3a7c157308a98b",
+    "prompt": "Fais un 4eme jeu. Le but de ce jeu est de gérer une cuisine en réalisant les commandes des clients qui arrivent. Inspire toi des jeux existants dans ce style. Le nom du jeu est cuisto dingo. Pose moi des question pour avoir des détails si besoin."
+  }
+}

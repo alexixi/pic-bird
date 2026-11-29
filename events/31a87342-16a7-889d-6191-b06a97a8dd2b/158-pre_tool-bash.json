@@ -1,0 +1,35 @@
+{
+  "seq": 158,
+  "received_at": "2026-11-29T21:35:20.703177+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OlBy2zyGz",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && \\",
+        "git add src/js/progression.js src/js/main.js src/css/style.css && \\",
+        "git commit -m \"feat(hub): intègre Cuisto Dingo au hub",
+        "",
+        "4ème carte dans le parcours (record sauvegardé, objectif 150 pts),",
+        "icône chef SVG, thème chef (palette chaude) dynamique au survol.\" && \\",
+        "git add cli/core.js cli/picbird.js cli/mcp.js && \\",
+        "git commit -m \"feat(cli): expose Cuisto Dingo dans la CLI et le MCP",
+        "",
+        "Commandes cuisto info/status/score/play/auto, pilotage itératif",
+        "par chaînage d'état (--state-in/--state-out), bot automatique",
+        "déterministe, enregistrement du record à la fin de partie.",
+        "5 outils MCP picbird_cuisto_* équivalents.\" && \\",
+        "git add events/ && \\",
+        "git commit -m \"chore(events): push events\" && \\",
+        "git log --oneline -6 && git status --short"
+      ]
+    }
+  }
+}

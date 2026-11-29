@@ -1,0 +1,37 @@
+{
+  "seq": 112,
+  "received_at": "2026-11-29T21:26:29.762763+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DQQEz2xZE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto status --save /tmp/test-save.json && node cli/picbird.js status --save /tmp/test-save.json 2>&1 | head -12"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto status --save /tmp/test-save.json && node cli/picbird.js status --save /tmp/test-save.json 2>&1 | head -12",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Cuisto Dingo — record 0 pts (0 partie(s)), objectif 150 pts => à faire",
+        "Parcours Pic'Bird (sauvegarde : /tmp/test-save.json)",
+        "  1. Catch Bird — débloqué — Aucune photo pour le moment",
+        "  2. Plan de Table — débloqué — Aucun niveau réussi sur 3",
+        "  3. Parking Panic — débloqué — Aucun niveau réussi sur 8",
+        "  4. Cuisto Dingo — débloqué — Aucune partie pour le moment (objectif 150 pts)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 34966
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "seq": 9,
+  "received_at": "2026-11-29T21:05:28.056277+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "wC7VBAfwf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird -type f -not -path \"*/node_modules/*\" -not -path \"*/events/*\" -not -path \"*/.git/*\" -not -path \"*/.vibe/*\" | sort"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird -type f -not -path \"*/node_modules/*\" -not -path \"*/events/*\" -not -path \"*/.git/*\" -not -path \"*/.vibe/*\" | sort",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/AGENT.md",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/AGENTS.md",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/agent-demo.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/core.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/README.md",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/solve-in-context.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.gitignore",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/README.md",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/report.md",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/css/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/game.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/catch-bird/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/main.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/engine.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/levels.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/render.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/sim.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/traffic.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/game.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/index.html",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/levels.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/scoring.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/plan-de-table/style.css",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/progression.js",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/README.md",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 75
+  }
+}

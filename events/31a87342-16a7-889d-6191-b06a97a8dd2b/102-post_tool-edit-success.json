@@ -1,0 +1,41 @@
+{
+  "seq": 102,
+  "received_at": "2026-11-29T21:25:06.111506+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "CBnwp8hqO",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "new_string": [
+        "  tool('picbird_catchbird_status', 'Record et nombre de photos de Catch Bird (objectif 100 pts).', SAVE_PROP),",
+        "  tool('picbird_catchbird_photo', 'Enregistre une photo (score en points) dans la sauvegarde Catch Bird.', Object.assign({ score: { type: 'number', description: 'Score de la photo en points' } }, SAVE_PROP), ['score']),",
+        "",
+        "  tool('picbird_cuisto_info', 'Configuration de Cuisto Dingo : grille de la cuisine, recettes (étapes enchaînées), timing, commandes du script.', SAVE_PROP),",
+        "  tool('picbird_cuisto_play', 'Joue un script d\\'actions sur Cuisto Dingo et renvoie l\\'état final. script = \"move:right; take:tomate; wait:20; interact\" (move:up|down|left|right, take:<ingrédient>, interact, wait:<n>). stateIn/stateOut permettent le pilotage itératif (fichiers JSON d\\'état).', Object.assign({ script: { type: 'string', description: 'Script d\\'actions séparées par ;' }, seed: { type: 'integer' }, stateIn: { type: 'string', description: 'Fichier JSON d\\'état en entrée' }, stateOut: { type: 'string', description: 'Fichier JSON où écrire l\\'état final' } }, SAVE_PROP), ['script']),",
+        "  tool('picbird_cuisto_auto', 'Pilote automatique (bot) de Cuisto Dingo : joue jusqu\\'au game over et enregistre le score. Déterministe avec seed.', Object.assign({ seed: { type: 'integer' }, maxTime: { type: 'number', description: 'Durée max simulée en s (défaut 300)' } }, SAVE_PROP)),",
+        "  tool('picbird_cuisto_score', 'Enregistre un score de partie Cuisto Dingo terminée (record, objectif 150 pts).', Object.assign({ score: { type: 'number', description: 'Score de la partie en points' } }, SAVE_PROP), ['score']),",
+        "  tool('picbird_cuisto_status', 'Record et nombre de parties de Cuisto Dingo (objectif 150 pts).', SAVE_PROP)",
+        "];"
+      ],
+      "old_string": [
+        "  tool('picbird_catchbird_status', 'Record et nombre de photos de Catch Bird (objectif 100 pts).', SAVE_PROP),",
+        "  tool('picbird_catchbird_photo', 'Enregistre une photo (score en points) dans la sauvegarde Catch Bird.', Object.assign({ score: { type: 'number', description: 'Score de la photo en points' } }, SAVE_PROP), ['score'])",
+        "];"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 71
+  }
+}

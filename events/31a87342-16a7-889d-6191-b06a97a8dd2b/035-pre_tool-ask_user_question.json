@@ -1,0 +1,108 @@
+{
+  "seq": 35,
+  "received_at": "2026-11-29T21:06:08.864162+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "ui.ask_user_question",
+    "tool_call_id": "fEXLRwxNx",
+    "tool_input": {
+      "questions": [
+        {
+          "header": "Gameplay",
+          "question": "Quel type de gameplay pour Cuisto Dingo ? (type \"Overcooked\" : plusieurs postes de cuisine en temps réel, ou plus stratégique au tour par tour ?)",
+          "options": [
+            {
+              "label": "Temps réel arcade",
+              "description": "Style Overcooked : le joueur court entre les postes (découpe, cuisson, dressage) en gérant plusieurs commandes simultanément. Rapide et chaotique."
+            },
+            {
+              "label": "Tour par tour",
+              "description": "Le joueur choisit quelle commande traiter à chaque tick, planifie les priorités. Plus stratégique, moins de réflexes."
+            },
+            {
+              "label": "Hybride",
+              "description": "Temps réel mais avec pause possible pour planifier, ou niveaux plus calmes au début."
+            }
+          ]
+        },
+        {
+          "header": "Commandes",
+          "question": "Comment fonctionnent les commandes des clients ? Quelles mécaniques de préparation ?",
+          "options": [
+            {
+              "label": "Recettes simples",
+              "description": "Chaque plat = liste d'ingrédients à découper puis cuire (ex: Burger = pain + steak cuit + salade). Barre de progression par étape."
+            },
+            {
+              "label": "Recettes enchaînées",
+              "description": "Plats avec plusieurs étapes ordonnées (couper → faire revenir → assaisonner → dresser), le mauvais ordre pénalise."
+            },
+            {
+              "label": " comandier à choix",
+              "description": "Le joueur choisit quels plats sont au menu du jour parmi une liste, puis gère les commandes."
+            }
+          ]
+        },
+        {
+          "header": "Niveaux",
+          "question": "Structure des niveaux de difficulté ?",
+          "options": [
+            {
+              "label": "3 niveaux",
+              "description": "Comme Plan de Table : 3 niveaux de difficulté croissante (plus de clients, recettes plus complexes, patience qui baisse)."
+            },
+            {
+              "label": "5 niveaux",
+              "description": "5 niveaux pour plus de progression, comme Parking Panic."
+            },
+            {
+              "label": "Mode infini",
+              "description": "Un seul mode sans fin avec un score (nombre de clients servis), le record est sauvegardé."
+            }
+          ]
+        },
+        {
+          "header": "CLI/Agent",
+          "question": "Faut-il exposer Cuisto Dingo dans la CLI/MCP comme les autres jeux (pour qu'un agent puisse y jouer) ?",
+          "options": [
+            {
+              "label": "Oui, CLI complète",
+              "description": "Ajouter les commandes cuisto dans cli/picbird.js et cli/mcp.js (ex: cuisto state, cuisto action, cuisto solve)."
+            },
+            {
+              "label": "Oui, minimal",
+              "description": "Juste de quoi lire l'état et soumettre un score (comme catchbird photo)."
+            },
+            {
+              "label": "Non, web seulement",
+              "description": "Le jeu reste jouable uniquement dans le navigateur, pas d'interface agent cette fois."
+            }
+          ]
+        },
+        {
+          "header": "Esthétique",
+          "question": "Quel univers visuel pour Cuisto Dingo ?",
+          "options": [
+            {
+              "label": "Cuisine cartoon",
+              "description": "Style cartoon coloré, chef avec toque, ustensiles, clients express. Ambiance fun et décalée (le \"dingo\")."
+            },
+            {
+              "label": "Cuisine réaliste stylisée",
+              "description": "Plus sobre, ambiance bistrot, focus sur le gameplay."
+            },
+            {
+              "label": "Rétro arcade",
+              "description": "Style pixel art / arcade, comme un vieux jeu de gestion."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

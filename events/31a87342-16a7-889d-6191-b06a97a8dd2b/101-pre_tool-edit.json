@@ -1,0 +1,35 @@
+{
+  "seq": 101,
+  "received_at": "2026-11-29T21:25:05.900143+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "sRwD0XmIJ",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "old_string": [
+        "    case 'picbird_catchbird_status': return A.catchbirdStatus(opts);",
+        "    case 'picbird_catchbird_photo': return A.catchbirdPhoto(opts, args.score);",
+        "    default: throw new Error('Outil inconnu: ' + name);"
+      ],
+      "new_string": [
+        "    case 'picbird_catchbird_status': return A.catchbirdStatus(opts);",
+        "    case 'picbird_catchbird_photo': return A.catchbirdPhoto(opts, args.score);",
+        "    case 'picbird_cuisto_info': return A.cuistoInfo(opts);",
+        "    case 'picbird_cuisto_play':",
+        "      if (args.stateIn) opts.stateIn = args.stateIn;",
+        "      if (args.stateOut) opts.stateOut = args.stateOut;",
+        "      return A.cuistoPlay(opts, args.script, seed);",
+        "    case 'picbird_cuisto_auto': return A.cuistoAuto(opts, seed, args.maxTime);",
+        "    case 'picbird_cuisto_score': return A.cuistoRecordScore(opts, args.score);",
+        "    case 'picbird_cuisto_status': return A.cuistoStatus(opts);",
+        "    default: throw new Error('Outil inconnu: ' + name);"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "seq": 58,
+  "received_at": "2026-11-29T21:15:10.394065+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "j2b2ma9lw",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/progression.js",
+      "old_string": "window.Progression = { GAMES, CATCH_BIRD_SEUIL, parcours, resetProgression, readGameSave };",
+      "new_string": "window.Progression = { GAMES, CATCH_BIRD_SEUIL, CUISTO_SEUIL, parcours, resetProgression, readGameSave };"
+    }
+  }
+}

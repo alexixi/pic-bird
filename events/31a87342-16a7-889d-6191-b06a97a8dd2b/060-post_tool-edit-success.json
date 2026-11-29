@@ -1,0 +1,58 @@
+{
+  "seq": 60,
+  "received_at": "2026-11-29T21:15:10.739495+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "0w0sDTLbQ",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/progression.js",
+      "new_string": [
+        "  {",
+        "    id: 'parking-panic',",
+        "    title: 'Parking Panic',",
+        "    tagline: 'Se garer au clavier',",
+        "    desc: 'Garez-vous dans la place cible entre voitures mal garées et circulation, le plus vite possible.',",
+        "    path: 'js/parking-panic/index.html',",
+        "    icon: 'car',",
+        "    theme: 'car'",
+        "  },",
+        "  {",
+        "    id: 'cuisto-dingo',",
+        "    title: 'Cuisto Dingo',",
+        "    tagline: 'La cuisine en folie',",
+        "    desc: 'Gérez une cuisine dingue : prenez les commandes, enchaînez découpe, cuisson et dressage, servez avant que les clients ne perdent patience !',",
+        "    path: 'js/cuisto-dingo/index.html',",
+        "    icon: 'chef',",
+        "    theme: 'chef'",
+        "  }",
+        "];"
+      ],
+      "old_string": [
+        "  {",
+        "    id: 'parking-panic',",
+        "    title: 'Parking Panic',",
+        "    tagline: 'Se garer au clavier',",
+        "    desc: 'Garez-vous dans la place cible entre voitures mal garées et circulation, le plus vite possible.',",
+        "    path: 'js/parking-panic/index.html',",
+        "    icon: 'car',",
+        "    theme: 'car'",
+        "  }",
+        "];"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/progression.js",
+      "lines_changed": 19,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 150
+  }
+}

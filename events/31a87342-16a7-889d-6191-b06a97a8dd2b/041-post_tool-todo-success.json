@@ -1,0 +1,101 @@
+{
+  "seq": 41,
+  "received_at": "2026-11-29T21:10:28.361273+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "LGjVQLJLY",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Créer le moteur pur du jeu (engine.js + levels.js) partagé web/CLI",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Créer l'interface web (index.html, game.js, style.css) avec rendu cartoon",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Intégrer dans le hub (progression.js, main.js, style.css thème, index.html)",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Exposer dans la CLI (core.js, picbird.js) et MCP (mcp.js)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Mettre à jour agent-demo.js et README CLI",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tester le jeu via CLI (démarrage, actions, auto, sauvegarde)",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "Créer le moteur pur du jeu (engine.js + levels.js) partagé web/CLI",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Créer l'interface web (index.html, game.js, style.css) avec rendu cartoon",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Intégrer dans le hub (progression.js, main.js, style.css thème, index.html)",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Exposer dans la CLI (core.js, picbird.js) et MCP (mcp.js)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Mettre à jour agent-demo.js et README CLI",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tester le jeu via CLI (démarrage, actions, auto, sauvegarde)",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 78
+  }
+}

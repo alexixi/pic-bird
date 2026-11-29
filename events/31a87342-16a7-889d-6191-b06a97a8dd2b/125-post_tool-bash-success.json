@@ -1,0 +1,34 @@
+{
+  "seq": 125,
+  "received_at": "2026-11-29T21:27:41.024133+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "wRWWwS52o",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --script \"move:left; take:salade; move:right; move:right; interact; wait:25; interact; wait:100\" --save /tmp/test-save.json --json 2>&1 | python3 -c \"import json,sys; d=json.load(sys.stdin); print('score:',d['score'],'lost:',d['lost'],'carrying:',d['player']['carrying']); print('stations:'); [print(' ',s['id'],s['type'],s['state'],s['item'],s['progress']) for s in d['stations'] if s['state']!='idle']; print('events:', [e['type'] for e in d['actions']][:20])\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --script \"move:left; take:salade; move:right; move:right; interact; wait:25; interact; wait:100\" --save /tmp/test-save.json --json 2>&1 | python3 -c \"import json,sys; d=json.load(sys.stdin); print('score:',d['score'],'lost:',d['lost'],'carrying:',d['player']['carrying']); print('stations:'); [print(' ',s['id'],s['type'],s['state'],s['item'],s['progress']) for s in d['stations'] if s['state']!='idle']; print('events:', [e['type'] for e in d['actions']][:20])\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "score: 0 lost: 0 carrying: cut_salade",
+        "stations:",
+        "events: ['bump', 'take', 'move', 'bump', 'start', 'done', 'pickup', 'spawn']",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4686
+  }
+}
