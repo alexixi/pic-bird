@@ -6,33 +6,21 @@
    dans la place cible de chaque niveau, entre voitures mal
    garées et circulation.
    - sauvegarde locale (localStorage), clé picbird.parkingPanic
-   - verrouillé tant que Plan de Table n'a pas NEED_PDT_DONE
-     niveaux de réussis (progression lue dans sa sauvegarde)
-   - le jeu est "réussi" (cleared) avec NEED_DONE niveaux réussis,
-     ce qui débloquera le jeu suivant du parcours
+   - le jeu est "réussi" (cleared) avec NEED_DONE niveaux réussis
    ============================================================ */
 
 // ---------- Constantes de progression ----------
 const SAVE_KEY = 'picbird.parkingPanic';
-const NEED_PDT_DONE = 2;  // niveaux de Plan de Table à réussir pour débloquer Parking Panic
 const NEED_DONE = 5;      // niveaux à réussir sur PARKING_LEVELS.length pour réussir le jeu
 // SHOCK_PENALTY est défini dans engine.js (partagé avec la simulation sim.js)
 
 // ---------- Sauvegarde ----------
 function loadSave() {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || { unlocked: 0, done: {}, cleared: false }; }
-  catch (e) { return { unlocked: 0, done: {}, cleared: false }; }
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || { done: {}, cleared: false }; }
+  catch (e) { return { done: {}, cleared: false }; }
 }
 function storeSave() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
 let save = loadSave();
-
-// ---------- Verrou inter-jeux : Plan de Table ----------
-function planDeTableDoneCount() {
-  try {
-    const s = JSON.parse(localStorage.getItem('picbird.planDeTable'));
-    return s && s.done ? Object.keys(s.done).length : 0;
-  } catch (e) { return 0; }
-}
 
 // ---------- Éléments ----------
 const $ = (id) => document.getElementById(id);
@@ -41,7 +29,6 @@ const el = {
   pAcc: $('pAcc'), pBrake: $('pBrake'), pHand: $('pHand'),
   parkWrap: $('parkWrap'), parkFill: $('parkFill'),
   toast: $('toast'),
-  lockOverlay: $('lockOverlay'), lockText: $('lockText'), lockRefresh: $('lockRefresh'),
   start: $('start'), startBtn: $('startBtn'),
   levelsOverlay: $('levelsOverlay'), levelList: $('levelList'), levelsClose: $('levelsClose'),
   clearedBanner: $('clearedBanner'),
@@ -129,8 +116,8 @@ function levelSuccess() {
   el.winText.textContent = 'Niveau ' + (levelIdx + 1) + ' garé en ' + score.toFixed(1) + ' s (' +
     shocks + ' choc' + (shocks > 1 ? 's' : '') + '). ' + n + '/' + PARKING_LEVELS.length +
     ' niveaux réussis' + (newlyCleared
-      ? ' : le jeu est réussi, la suite du parcours est débloquée !'
-      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu et débloquer la suite.');
+      ? ' : le jeu est réussi !'
+      : ' — il en faut ' + NEED_DONE + ' pour réussir le jeu.');
   el.winNext.style.display = levelIdx + 1 < PARKING_LEVELS.length ? '' : 'none';
   el.winOverlay.classList.remove('hidden');
 }
@@ -181,19 +168,6 @@ function toast(msg) {
   toast._t = setTimeout(() => el.toast.classList.remove('show'), 2600);
 }
 
-// ---------- Verrou ----------
-function refreshLock() {
-  const done = planDeTableDoneCount();
-  const locked = done < NEED_PDT_DONE;
-  el.lockOverlay.classList.toggle('hidden', !locked);
-  el.start.classList.toggle('hidden', locked);
-  if (locked) {
-    el.lockText.textContent = 'Réussissez au moins ' + NEED_PDT_DONE + ' niveaux du Plan de Table ' +
-      'pour débloquer Parking Panic (' + done + '/' + NEED_PDT_DONE + ' réussi' + (done > 1 ? 's' : '') + ').';
-  }
-  return !locked;
-}
-
 // ---------- Liste des niveaux ----------
 function doneCount() { return Object.keys(save.done).length; }
 
@@ -227,7 +201,6 @@ el.winLevels.addEventListener('click', () => { el.winOverlay.classList.add('hidd
 
 // ---------- Démarrage ----------
 resize();
-refreshLock();
 renderLevelList();
 requestAnimationFrame(frame);
 

@@ -1,13 +1,12 @@
 # Pic'Bird — plateforme de mini-jeux web
 
-Pic'Bird est un site web regroupant plusieurs petits jeux dans un même « parcours » :
-le joueur progresse de jeu en jeu. Pour débloquer le jeu suivant, il faut réussir
-suffisamment bien le jeu en cours (score à atteindre). Le premier jeu livé est
-**Catch Bird**, un safari photo d'oiseaux ; d'autres jeux viendront s'ajouter au fur
-et à mesure.
+Pic'Bird est un site web regroupant plusieurs petits jeux. Tous les jeux sont
+accessibles dès le début, et chaque jeu conserve sa propre progression (scores, niveaux
+réussis). Le premier jeu livé est **Catch Bird**, un safari photo d'oiseaux ; d'autres
+jeux ont été ajoutés depuis.
 
 Ce document décrit le projet, son organisation et les étapes prévues. Il vit dans
-`src/`, le dossier qui contiendra le code de la plateforme.
+`src/`, le dossier qui contient le code de la plateforme.
 
 ## Lancer le site en local
 
@@ -28,11 +27,10 @@ CLI `cli/picbird.js`, serveur MCP `cli/mcp.js`, démo `node cli/agent-demo.js`.
 
 ## 1. Concept général
 
-- **Un hub, plusieurs jeux.** Le site ouvre sur un menu (hub) listant les jeux du
-  parcours. Chaque jeu est verrouillé ou débloqué selon la progression du joueur.
-- **Progression par paliers.** Chaque jeu définit un seuil de réussite (score cible).
-  Tant que le joueur n'atteint pas le seuil, le jeu suivant reste verrouillé.
-  Réussir un jeu débloque le suivant et enregistre la progression.
+- **Un hub, plusieurs jeux.** Le site ouvre sur un menu (hub) listant les jeux.
+  Tous les jeux sont accessibles dès le début.
+- **Progression individuelle.** Chaque jeu conserve sa propre progression (meilleurs
+  scores, niveaux réussis) qui est affichée dans le hub.
 - **Sauvegarde locale.** La progression (jeux débloqués, meilleurs scores, photos
   prises) est persistée dans le navigateur (`localStorage`) pour reprendre la partie
   plus tard.
@@ -49,9 +47,7 @@ CLI `cli/picbird.js`, serveur MCP `cli/mcp.js`, démo `node cli/agent-demo.js`.
 | 3 | Parking Panic | fait | Se garer au clavier, entre voitures mal garées et circulation |
 | … | … | … | D'autres jeux s'ajoutent au fil du projet |
 
-Le mécanisme de déblocage est générique : il suffit d'ajouter une entrée dans la
-liste des jeux pour que le hub la gère (verrouillée tant que le précédent n'est pas
-réussi).
+Chaque jeu peut être ajouté à la plateforme et sera automatiquement listé dans le hub.
 
 ---
 
@@ -119,9 +115,8 @@ score d'**ambiance**.
     car les voisins se parlent plus ;
   - le tout est normalisé entre le pire et le meilleur cas théorique du niveau.
 - **3 niveaux** (`levels.js`) : 8 invités / 2 tables (objectif 70 %), 12 / 3
-  (75 %), 16 / 4 (80 %). Les niveaux se débloquent les uns après les autres quand
-  l'objectif d'ambiance est atteint ; la progression est sauvegardée en
-  `localStorage`.
+  (75 %), 16 / 4 (80 %). Les niveaux peuvent être joués dans n'importe quel ordre ;
+  la progression est sauvegardée en `localStorage`.
 - **Aide au placement** : la liste sous le schéma signale les conflits en cours et
   les amitiés fortes encore séparées.
 
@@ -171,11 +166,8 @@ haut de l'écran ; les touches de chaque action sont affichées en bas.
   droite (±16°, nez ou cul indifférent), à l'arrêt, maintenue 1 seconde.
 - **Chocs** (murs, voitures garées ou en circulation) : +2 s de pénalité sur
   le chrono, avec compteur de chocs affiché.
-- **Progression** : le jeu est verrouillé tant que moins de 2 niveaux du Plan
-  de Table ne sont réussis (progression lue dans `localStorage`). Chaque
-  niveau réussi débloque le suivant et est sauvegardé avec son meilleur
-  chrono ; **5 niveaux réussis sur 8** marquent le jeu « réussi » (`cleared`),
-  ce qui débloquera le jeu suivant du parcours.
+- **Progression** : chaque niveau réussi est sauvegardé avec son meilleur
+  chrono. Réussir un niveau enregistre la progression dans `localStorage`.
 
 ### Fichiers
 
@@ -202,7 +194,7 @@ src/
 │   └── style.css        ← styles communs (hub + jeux)
 └── js/
     ├── main.js          ← routeur : hub, progression, sauvegarde localStorage
-    ├── progression.js   ← seuils de déblocage, jeux verrouillés/débloqués
+    ├── progression.js   ← progression des jeux
     ├── catch-bird/      ← un sous-dossier par jeu
     │   ├── index.html
     │   ├── game.js
@@ -235,11 +227,8 @@ cli/
 └── solve-in-context.js   ← recherche de trajectoire exécutée dans le vm
 ```
 
-Chaque jeu expose une petite interface commune (démarrer, score courant, seuil de
-réussite, « réussi ? ») pour que le hub puisse :
-
-1. afficher l'état du parcours (verrouillé / en cours / réussi) ;
-2. décider du déblocage du jeu suivant quand le seuil est atteint.
+Chaque jeu expose une interface pour que le hub puisse afficher son état
+(en cours / réussi) et sa progression.
 
 ---
 
@@ -258,11 +247,9 @@ réussite, « réussi ? ») pour que le hub puisse :
 
 ### Étape 4 — Hub et système de progression global (fait)
 - Page d'accueil `src/index.html` listant les jeux avec leur état
-  (verrouillé / en cours / réussi), servie depuis la racine de `src/`.
-- `src/js/progression.js` : liste des jeux du parcours, seuils de réussite
-  (Catch Bird : record ≥ 100 pts ; Plan de Table : 3/3 niveaux ; Parking Panic :
-  5/8 niveaux) et règle de déblocage (un jeu se débloque quand le précédent est
-  réussi) ; chaque jeu lit sa progression dans sa propre clé `localStorage`.
+  (en cours / réussi), servie depuis la racine de `src/`.
+- `src/js/progression.js` : liste des jeux, seuils de réussite pour chaque jeu ;
+  chaque jeu lit sa progression dans sa propre clé `localStorage`.
 - `src/js/main.js` + `src/css/style.css` : rendu du hub — thème sombre moderne
   (fond animé, cartes en verre, barre de progression par jeu, badges d'état,
   résumé du parcours dans le header, réinitialisation de la progression).
@@ -272,8 +259,7 @@ réussite, « réussi ? ») pour que le hub puisse :
 ### Étape 5 — Troisième jeu (fait)
 - Parking Panic implémenté dans `src/js/parking-panic/` : 8 niveaux, 4 voitures
   de tailles/maniabilités différentes, voitures mal garées et circulation
-  perturbatrice, déblocage après 2 niveaux réussis du Plan de Table, jeu
-  « réussi » à 5 niveaux pour débloquer la suite.
+  perturbatrice.
 
 ### Étape 6 — Jeux suivants et polish
 - Ajouter d'autres jeux au parcours.

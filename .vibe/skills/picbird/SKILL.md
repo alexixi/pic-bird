@@ -53,8 +53,7 @@ node cli/picbird.js parking drive 0 --script "$S"      # rejoue le script, enreg
   - `state <n>` : état initial du niveau (départ, place cible, obstacles).
 - `parking drive` est déterministe avec `--seed N` (trafic reproductible).
 
-## Règle du parcours
+## Progression
 
-Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts),
-Plan de Table (3/3 niveaux), Parking Panic (5/8 niveaux, `cleared`). Voir
-`status` pour l'état courant.
+Tous les jeux sont accessibles dès le début. Chaque jeu conserve sa propre progression
+indépendamment des autres. Voir `status` pour l'état courant.

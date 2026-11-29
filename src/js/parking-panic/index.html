@@ -42,18 +42,6 @@
 
 <div id="toast"></div>
 
-<div id="lockOverlay" class="overlay hidden">
-  <div class="box">
-    <h2>Jeu verrouillé</h2>
-    <p id="lockText">—</p>
-    <div class="row">
-      <a id="lockBack" class="btn" href="../plan-de-table/index.html">Aller au Plan de Table</a>
-      <button id="lockRefresh" type="button">Rafraîchir</button>
-      <a class="btn secondary" href="../../index.html">← Hub</a>
-    </div>
-  </div>
-</div>
-
 <div id="start" class="overlay">
   <div class="box">
     <svg width="46" height="26" viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="6" width="32" height="10" rx="4" fill="#e8a13a" stroke="#7a5a14" stroke-width="1.5"/><rect x="8" y="2" width="16" height="8" rx="3" fill="#bcd8ea" stroke="#7a5a14" stroke-width="1.5"/><circle cx="8" cy="17" r="3" fill="#2b2b30"/><circle cx="26" cy="17" r="3" fill="#2b2b30"/></svg>
@@ -65,7 +53,7 @@
       <li>Placez la voiture <b>entièrement dans la place verte</b>, bien droite et à l'arrêt : maintenez 1 seconde.</li>
       <li>Chaque <b>choc</b> coûte <b>+2 s</b> sur le chrono.</li>
       <li>Les autres voitures circulent et freinent devant vous : elles peuvent vous gêner, voire vous rentrer dedans.</li>
-      <li>Réussissez <b>5 niveaux sur 8</b> pour réussir le jeu et débloquer la suite du parcours.</li>
+      <li>8 niveaux à réussir pour améliorer votre score.</li>
     </ul>
     <div class="row">
       <button id="startBtn" type="button">Jouer</button>
@@ -77,7 +65,7 @@
 <div id="levelsOverlay" class="overlay hidden">
   <div class="box">
     <h2>Niveaux</h2>
-    <p id="clearedBanner" class="cleared hidden">Jeu réussi : 5 niveaux ou plus en poche, la suite du parcours est débloquée !</p>
+    <p id="clearedBanner" class="cleared hidden">Jeu réussi : tous les niveaux réussis !</p>
     <div id="levelList"></div>
     <button id="levelsClose" type="button">Fermer</button>
   </div>

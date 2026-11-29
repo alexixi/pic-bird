@@ -84,11 +84,10 @@ node cli/picbird.js save import save.json    # fichier -> CLI
 (côté navigateur, exporter le `localStorage` :
 `copy(JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('picbird.')).map(k=>[k,localStorage.getItem(k)]))))`)
 
-## Règles du parcours (débloquages)
+## Progression des jeux
 
-Un jeu se débloque quand le précédent est réussi : Catch Bird (record ≥ 100 pts)
-→ Plan de Table (3/3 niveaux, ambiance ≥ seuil) → Parking Panic (5/8 niveaux,
-`cleared`). `status` affiche l'état courant.
+Tous les jeux sont accessibles dès le début. Chaque jeu conserve sa propre progression
+(records, niveaux réussis) qui est affichée dans le hub. `status` affiche l'état courant.
 
 ## Outils MCP exposés
 
