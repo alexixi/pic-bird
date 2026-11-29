@@ -71,6 +71,19 @@ body {
   border-radius: 16px;
   padding: 14px;
 }
+#stationsPanel {
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  position: sticky;
+  top: 70px;
+}
+#reserveList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+#reserveList .stationRow { padding: 4px 8px; font-size: 12px; gap: 6px; }
 #customers { display: flex; flex-direction: column; gap: 10px; }
 .customer {
   background: #fff;
