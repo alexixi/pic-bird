@@ -19,10 +19,12 @@ const SRC = path.join(ROOT, 'src', 'js');
 const SAVE_KEYS = {
   'catch-bird': 'picbird.catchBird',
   'plan-de-table': 'picbird.planDeTable',
-  'parking-panic': 'picbird.parkingPanic'
+  'parking-panic': 'picbird.parkingPanic',
+  'cuisto-dingo': 'picbird.cuistoDingo'
 };
 const CATCH_BIRD_SEUIL = 100;
 const PARKING_NEED_DONE = 5;
+const CUISTO_SEUIL = 150; // score à battre en mode infini pour réussir Cuisto Dingo
 
 // ---------- Sauvegarde fichier (équivalent du localStorage web) ----------
 function defaultSavePath() {
@@ -96,6 +98,7 @@ function loadContext(files, opts) {
 const loadPlan = (opts) => loadContext(['plan-de-table/levels.js', 'plan-de-table/scoring.js'], Object.assign({ expose: ['PLAN_LEVELS', 'planComputeScore', 'planValidatePlacement'] }, opts));
 const loadParking = (opts) => loadContext(['parking-panic/levels.js', 'parking-panic/engine.js', 'parking-panic/traffic.js', 'parking-panic/sim.js', path.join(__dirname, 'solve-in-context.js')], Object.assign({ expose: ['PARKING_LEVELS', 'CAR_SPECS', 'createSim'] }, opts));
 const loadProgression = (opts) => loadContext(['plan-de-table/levels.js', 'parking-panic/levels.js', 'progression.js'], opts);
+const loadCuisto = (opts) => loadContext(['cuisto-dingo/levels.js', 'cuisto-dingo/engine.js'], Object.assign({ expose: ['CUISTO_GRID', 'CUISTO_RECIPES', 'CUISTO_INGREDIENTS', 'CUISTO_TIMING', 'createCuisto', 'cuistoBotAction', 'cuistoItemName', 'cuistoLevelAt', 'cuistoRecipesAt', 'cuistoSpawnAt', 'cuistoPatienceAt', 'cuistoOrderSizeAt'] }, opts));
 
 // ---------- Progression du parcours (hub) ----------
 function status(opts) {
@@ -565,17 +568,186 @@ function catchbirdPhoto(opts, score) {
   return { best: s.best, photos: s.photos, seuil: CATCH_BIRD_SEUIL, reussi: s.best >= CATCH_BIRD_SEUIL, parcours: status(opts) };
 }
 
+// ---------- Cuisto Dingo ----------
+function cuistoInfo(opts) {
+  const ctx = loadCuisto(opts);
+  return {
+    grille: ctx.CUISTO_GRID,
+    legende: { R: 'réserve (ingrédients crus)', C: 'planche (découpe)', F: 'feu (cuisson)', P: 'plan de travail (assemblage)', T: 'poubelle', S: 'comptoir (service)', '#': 'mur', '.': 'sol' },
+    ingredients: Object.fromEntries(Object.entries(ctx.CUISTO_INGREDIENTS).map(([k, v]) => [k, v.nom + ' ' + v.emoji])),
+    recettes: ctx.CUISTO_RECIPES.map((r) => ({
+      id: r.id, nom: r.nom, emoji: r.emoji, prix: r.prix,
+      parts: r.parts.map((p) => p.type + ':' + p.item)
+    })),
+    timing: ctx.CUISTO_TIMING,
+    seuil: CUISTO_SEUIL,
+    commandes: ['move:up|down|left|right (déplace d\'une case)', 'take:<ingrédient> (à la réserve)', 'interact (action contextuelle au poste adjacent)', 'wait:<n> (attend n ticks de 0.1 s)'],
+    script: 'segments séparés par ; ou retour à la ligne, ex: "move:right; move:down; take:tomate; wait:20; interact"'
+  };
+}
+
+// Parse un script d'actions Cuisto Dingo : "move:up; take:tomate; interact; wait:20"
+function parseCuistoScript(raw) {
+  const actions = [];
+  for (const part of String(raw).split(/[;\n]+/)) {
+    const t = part.trim();
+    if (!t) continue;
+    if (t.startsWith('move:')) {
+      const dir = t.slice(5).trim().toLowerCase();
+      if (!['up', 'down', 'left', 'right'].includes(dir)) throw new Error('direction invalide: ' + dir);
+      actions.push({ move: dir });
+    } else if (t.startsWith('take:')) {
+      actions.push({ take: t.slice(5).trim() });
+    } else if (t === 'interact') {
+      actions.push({ interact: true });
+    } else if (t.startsWith('wait:')) {
+      const n = parseInt(t.slice(5).trim(), 10);
+      if (!(n >= 0)) throw new Error('wait invalide: ' + t);
+      actions.push({ wait: n });
+    } else {
+      throw new Error('action inconnue: ' + t + ' (move:up|down|left|right, take:<item>, interact, wait:<n>)');
+    }
+  }
+  return actions;
+}
+
+// Sérialise l'état d'une partie pour le CLI (sans les fonctions internes)
+function cuistoStateJSON(game, ctx) {
+  cuistoEnsureRef(ctx);
+  const st = game.state;
+  const maxLost = ctx.CUISTO_TIMING.MAX_LOST;
+  return {
+    over: st.over,
+    time: st.time,
+    tick: st.tick,
+    level: st.level,
+    score: st.score,
+    served: st.served,
+    lost: st.lost,
+    maxLost,
+    player: { x: st.player.x, y: st.player.y, carrying: st.player.carrying },
+    stations: st.stations.map((s) => ({
+      id: s.id, type: s.type, label: s.label, x: s.x, y: s.y,
+      state: s.state, item: s.item, progress: Math.round(s.progress * 100) / 100,
+      bowl: s.bowl ? s.bowl.slice() : []
+    })),
+    customers: st.customers.map((c) => ({
+      id: c.id, order: c.order.slice(),
+      orderDetail: c.order.map((d) => {
+        const r = CUISTO_REF.recipes.find((x) => x.id === d);
+        return r ? r.emoji + ' ' + r.nom : d;
+      }),
+      patience: Math.round(c.patience * 10) / 10,
+      maxPatience: c.maxPatience
+    })),
+    spawnTimer: Math.round(st.spawnTimer * 10) / 10,
+    events: st.events.slice()
+  };
+}
+
+// Noms des recettes pour l'affichage (évite de recharger le contexte)
+const CUISTO_REF = { recipes: [] };
+function cuistoEnsureRef(ctx) {
+  if (!CUISTO_REF.recipes.length) CUISTO_REF.recipes = (ctx || loadCuisto({})).CUISTO_RECIPES;
+}
+
+// Démarre une nouvelle partie (ou reprend un état sérialisé).
+// Renvoie { game, ctx } pour garder le contexte vm (bot).
+function cuistoStart(opts, seed, stateIn) {
+  opts = opts || {};
+  const ctx = loadCuisto({ seed: seed == null ? 1 : seed });
+  cuistoEnsureRef(ctx);
+  let game;
+  if (stateIn) {
+    game = ctx.createCuisto({ seed: 1 });
+    game.deserialize(typeof stateIn === 'string' ? JSON.parse(fs.readFileSync(stateIn, 'utf8')) : stateIn);
+  } else {
+    game = ctx.createCuisto({ seed: seed == null ? 1 : seed });
+  }
+  return { game, ctx };
+}
+
+// Joue un script d'actions sur une partie ; renvoie l'état final.
+// opts.stateIn / opts.stateOut pour le pilotage itératif (chaînage).
+function cuistoPlay(opts, scriptRaw, seed) {
+  opts = opts || {};
+  const actions = parseCuistoScript(scriptRaw);
+  const { game, ctx } = cuistoStart(opts, seed, opts.stateIn);
+  const log = [];
+  for (const a of actions) {
+    game.step(a);
+    for (const e of game.state.events) log.push(e);
+  }
+  if (opts.stateOut) fs.writeFileSync(opts.stateOut, JSON.stringify(game.serialize(), null, 2) + '\n');
+  const state = cuistoStateJSON(game, ctx);
+  state.actions = log;
+  state.script = String(scriptRaw);
+  // si la partie est terminée, enregistre le score comme record
+  if (game.state.over) {
+    state.record = cuistoRecordScore(opts, game.state.score);
+  }
+  return state;
+}
+
+// Pilote automatique (bot greedy) : joue jusqu'à la fin de la partie.
+function cuistoAuto(opts, seed, maxTime) {
+  opts = opts || {};
+  const { game, ctx } = cuistoStart(opts, seed);
+  const maxTicks = Math.floor((maxTime || 300) / ctx.CUISTO_TIMING.DT);
+  let ticks = 0;
+  while (!game.state.over && ticks < maxTicks) {
+    const a = ctx.cuistoBotAction(game);
+    game.step(a);
+    ticks++;
+  }
+  const state = cuistoStateJSON(game, ctx);
+  state.ticks = ticks;
+  state.duree = state.time;
+  if (game.state.over) {
+    state.record = cuistoRecordScore(opts, game.state.score);
+  }
+  return state;
+}
+
+// Enregistre un score de partie terminée (record + runs)
+function cuistoRecordScore(opts, score) {
+  opts = opts || {};
+  score = Math.round(Number(score));
+  if (!(score >= 0)) throw new Error('score invalide: ' + score);
+  const store = loadStore(opts.save);
+  const key = SAVE_KEYS['cuisto-dingo'];
+  const s = readKey(store, key) || { best: 0, runs: 0 };
+  s.runs = (s.runs || 0) + 1;
+  const isRecord = score > (s.best || 0);
+  s.best = Math.max(s.best || 0, score);
+  writeKey(store, key, s);
+  writeStore(store, opts.save);
+  return { best: s.best, runs: s.runs, seuil: CUISTO_SEUIL, record: isRecord, reussi: s.best >= CUISTO_SEUIL, parcours: status(opts) };
+}
+
+function cuistoStatus(opts) {
+  opts = opts || {};
+  const store = loadStore(opts.save);
+  const s = readKey(store, SAVE_KEYS['cuisto-dingo']) || { best: 0, runs: 0 };
+  return {
+    best: s.best || 0, runs: s.runs || 0,
+    seuil: CUISTO_SEUIL, reussi: (s.best || 0) >= CUISTO_SEUIL
+  };
+}
+
 // ---------- Registre des outils (CLI + MCP) ----------
 const api = {
   status,
   saveShow, saveReset, saveExport, saveImport,
   planLevels, planShow, planScore, planSolve, planValidate,
   parkingLevels, parkingState, parkingDrive, parkingSolve, parkingAuto,
-  catchbirdStatus, catchbirdPhoto
+  catchbirdStatus, catchbirdPhoto,
+  cuistoInfo, cuistoPlay, cuistoAuto, cuistoRecordScore, cuistoStatus,
+  cuistoStart, cuistoStateJSON, parseCuistoScript
 };
 
 module.exports = {
-  ROOT, SRC, SAVE_KEYS, CATCH_BIRD_SEUIL, PARKING_NEED_DONE, SIM_DT,
+  ROOT, SRC, SAVE_KEYS, CATCH_BIRD_SEUIL, PARKING_NEED_DONE, CUISTO_SEUIL, SIM_DT,
   defaultSavePath, loadStore, writeStore, readKey, writeKey,
   loadContext, loadPlan, loadParking, loadProgression,
   parsePlacement, formatPlacement, parseScript, runScript, parkCost, seededRandom,

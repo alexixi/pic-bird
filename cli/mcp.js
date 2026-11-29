@@ -56,7 +56,13 @@ const TOOLS = [
   tool('picbird_parking_solve', 'Cherche automatiquement un script de conduite qui gare la voiture (beam search déterministe).', Object.assign({ seed: { type: 'integer' }, beam: { type: 'integer', description: 'Taille du faisceau (défaut 14)' }, maxTime: { type: 'number', description: 'Durée max simulée en s (défaut 45)' } }, LEVEL_PROP, SAVE_PROP), ['level']),
 
   tool('picbird_catchbird_status', 'Record et nombre de photos de Catch Bird (objectif 100 pts).', SAVE_PROP),
-  tool('picbird_catchbird_photo', 'Enregistre une photo (score en points) dans la sauvegarde Catch Bird.', Object.assign({ score: { type: 'number', description: 'Score de la photo en points' } }, SAVE_PROP), ['score'])
+  tool('picbird_catchbird_photo', 'Enregistre une photo (score en points) dans la sauvegarde Catch Bird.', Object.assign({ score: { type: 'number', description: 'Score de la photo en points' } }, SAVE_PROP), ['score']),
+
+  tool('picbird_cuisto_info', 'Configuration de Cuisto Dingo : grille de la cuisine, recettes (étapes enchaînées), timing, commandes du script.', SAVE_PROP),
+  tool('picbird_cuisto_play', 'Joue un script d\'actions sur Cuisto Dingo et renvoie l\'état final. script = "move:right; take:tomate; wait:20; interact" (move:up|down|left|right, take:<ingrédient>, interact, wait:<n>). stateIn/stateOut permettent le pilotage itératif (fichiers JSON d\'état).', Object.assign({ script: { type: 'string', description: 'Script d\'actions séparées par ;' }, seed: { type: 'integer' }, stateIn: { type: 'string', description: 'Fichier JSON d\'état en entrée' }, stateOut: { type: 'string', description: 'Fichier JSON où écrire l\'état final' } }, SAVE_PROP), ['script']),
+  tool('picbird_cuisto_auto', 'Pilote automatique (bot) de Cuisto Dingo : joue jusqu\'au game over et enregistre le score. Déterministe avec seed.', Object.assign({ seed: { type: 'integer' }, maxTime: { type: 'number', description: 'Durée max simulée en s (défaut 300)' } }, SAVE_PROP)),
+  tool('picbird_cuisto_score', 'Enregistre un score de partie Cuisto Dingo terminée (record, objectif 150 pts).', Object.assign({ score: { type: 'number', description: 'Score de la partie en points' } }, SAVE_PROP), ['score']),
+  tool('picbird_cuisto_status', 'Record et nombre de parties de Cuisto Dingo (objectif 150 pts).', SAVE_PROP)
 ];
 
 function callTool(name, args) {
@@ -82,6 +88,14 @@ function callTool(name, args) {
     case 'picbird_parking_solve': return A.parkingSolve(opts, args.level, seed, args.beam, args.maxTime);
     case 'picbird_catchbird_status': return A.catchbirdStatus(opts);
     case 'picbird_catchbird_photo': return A.catchbirdPhoto(opts, args.score);
+    case 'picbird_cuisto_info': return A.cuistoInfo(opts);
+    case 'picbird_cuisto_play':
+      if (args.stateIn) opts.stateIn = args.stateIn;
+      if (args.stateOut) opts.stateOut = args.stateOut;
+      return A.cuistoPlay(opts, args.script, seed);
+    case 'picbird_cuisto_auto': return A.cuistoAuto(opts, seed, args.maxTime);
+    case 'picbird_cuisto_score': return A.cuistoRecordScore(opts, args.score);
+    case 'picbird_cuisto_status': return A.cuistoStatus(opts);
     default: throw new Error('Outil inconnu: ' + name);
   }
 }

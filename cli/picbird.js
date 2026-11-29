@@ -45,9 +45,20 @@ Pic'Bird — piloter les jeux depuis un agent (CLI)
   catchbird status                        record et photos de Catch Bird
   catchbird photo <score>                 enregistre une photo (pts)
 
+  cuisto info                             cuisine, recettes, timing, commandes
+  cuisto play --script S [--seed N] [--state-in F] [--state-out F]
+                                          joue un script d'actions, état JSON
+                                          (chaînable avec --state-in/--state-out)
+  cuisto auto [--seed N] [--max-time T]   pilote automatique (bot) jusqu'au game over
+  cuisto score <score>                    enregistre un score de partie terminée
+  cuisto status                           record et parties de Cuisto Dingo
+      S = "move:right; take:tomate; wait:20; interact; move:up; ..."
+      (move:up|down|left|right, take:<ingrédient>, interact, wait:<n ticks>)
+
 Options : --json (sortie JSON), --save <fichier> (sauvegarde utilisée)
 Ex      : node cli/picbird.js plan solve 0 --json
           node cli/picbird.js parking drive 0 --script "2:up; 0.5:up+left"
+          node cli/picbird.js cuisto auto --seed 1
 `;
 
 function parseArgs(argv) {
@@ -111,6 +122,20 @@ function render(o) {
     console.log('  placement : ' + o.placement);
     return;
   }
+  if (o.over != null && o.stations && o.customers) {
+    console.log('Cuisto Dingo — ' + (o.over ? 'PARTIE TERMINÉE' : 'en cours') +
+      ' — score ' + o.score + ', servis ' + o.served + ', perdus ' + o.lost + '/' + o.maxLost +
+      ', niveau ' + o.level + ', t=' + o.time + ' s');
+    console.log('  joueur : x=' + o.player.x + ' y=' + o.player.y + (o.player.carrying ? ' porte ' + o.player.carrying : ' (mains vides)'));
+    for (const s of o.stations) {
+      if (s.state !== 'idle' || (s.bowl && s.bowl.length))
+        console.log('  poste ' + s.id + ' (' + s.type + ') : ' + s.state + (s.item ? ' ' + s.item : '') + (s.bowl && s.bowl.length ? ' bol=[' + s.bowl.join(',') + ']' : '') + (s.progress ? ' ' + Math.round(s.progress * 100) + '%' : ''));
+    }
+    for (const c of o.customers)
+      console.log('  client ' + c.id + ' : ' + c.orderDetail.join(', ') + ' — patience ' + c.patience + '/' + c.maxPatience + ' s');
+    if (o.record) console.log('  record : ' + o.record.best + ' pts (' + o.record.runs + ' parties) => ' + (o.record.reussi ? 'RÉUSSI' : 'objectif ' + o.record.seuil + ' pts'));
+    return;
+  }
   if (o.script && o.index != null && o.solved != null) {
     console.log('Niveau ' + o.index + ' (' + o.name + ') — ' + (o.success ? 'GARÉ en ' + o.score + ' s, ' + o.shocks + ' choc(s)' : 'pas de solution trouvée'));
     console.log('  script : ' + o.script);
@@ -133,6 +158,19 @@ function render(o) {
   }
   if (o.best != null && o.photos != null) {
     console.log('Catch Bird — record ' + o.best + ' pts (' + o.photos + ' photo(s)), objectif ' + o.seuil + ' pts => ' + (o.reussi ? 'RÉUSSI' : 'à faire'));
+    return;
+  }
+  if (o.best != null && o.runs != null && o.seuil != null && o.photos == null) {
+    console.log('Cuisto Dingo — record ' + o.best + ' pts (' + o.runs + ' partie(s)), objectif ' + o.seuil + ' pts => ' + (o.reussi ? 'RÉUSSI' : 'à faire'));
+    return;
+  }
+  if (o.grille && o.recettes) {
+    console.log('Cuisto Dingo — la cuisine (' + o.grille[0].length + 'x' + o.grille.length + ')');
+    o.grille.forEach((l) => console.log('  ' + l));
+    console.log('  postes : ' + Object.entries(o.legende).map(([k, v]) => k + '=' + v).join(', '));
+    console.log('  recettes :');
+    for (const r of o.recettes) console.log('    ' + r.emoji + ' ' + r.nom + ' (' + r.prix + ' pts) : ' + r.parts.join(' + '));
+    console.log('  commandes : ' + o.commandes.join(' ; '));
     return;
   }
   console.log(JSON.stringify(o, null, 2));
@@ -184,6 +222,18 @@ function main() {
       if (sub === 'status') return print(A.catchbirdStatus(opts), opts);
       if (sub === 'photo') return print(A.catchbirdPhoto(opts, Number(arg)), opts);
       throw new Error('usage: catchbird status|photo <score>');
+    }
+
+    if (cmd === 'cuisto') {
+      if (sub === 'info') return print(A.cuistoInfo(opts), opts);
+      if (sub === 'status') return print(A.cuistoStatus(opts), opts);
+      if (sub === 'score') return print(A.cuistoRecordScore(opts, Number(arg)), opts);
+      if (sub === 'play') {
+        if (!opts.script) throw new Error('--script requis, ex: "move:right; take:tomate; wait:20; interact"');
+        return print(A.cuistoPlay(opts, opts.script, opts.seed), opts);
+      }
+      if (sub === 'auto') return print(A.cuistoAuto(opts, opts.seed, opts.maxTime), opts);
+      throw new Error('usage: cuisto info|status|score <n>|play --script S|auto [--seed N]');
     }
 
     console.log(USAGE);
