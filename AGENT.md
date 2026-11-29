@@ -4,6 +4,11 @@ Pic'Bird est une plateforme web de mini-jeux (`src/` : hub + Catch Bird,
 Plan de Table, Parking Panic). **Un agent peut y jouer sans navigateur** :
 les vrais moteurs des jeux sont exposés par une CLI et un serveur MCP.
 
+Pour jouer dans un navigateur (version web) :
+```bash
+cd src && python3 -m http.server 8000   # puis http://localhost:8000
+```
+
 ## TL;DR — voir un agent terminer le parcours tout seul
 
 ```bash

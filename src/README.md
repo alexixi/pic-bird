@@ -9,6 +9,21 @@ et à mesure.
 Ce document décrit le projet, son organisation et les étapes prévues. Il vit dans
 `src/`, le dossier qui contiendra le code de la plateforme.
 
+## Lancer le site en local
+
+Le site est 100 % statique (HTML/CSS/JS vanilla, aucun build ni dépendance) :
+n'importe quel serveur HTTP convient. Depuis la racine du repo :
+
+```bash
+cd src && python3 -m http.server 8000
+# puis ouvrir http://localhost:8000  (hub ; chaque jeu : js/<jeu>/index.html)
+```
+
+(ou `npx serve src`, `php -S localhost:8000 -t src`, …)
+
+Pour jouer **sans navigateur** (agent) : voir `AGENT.md` à la racine du repo —
+CLI `cli/picbird.js`, serveur MCP `cli/mcp.js`, démo `node cli/agent-demo.js`.
+
 ---
 
 ## 1. Concept général
