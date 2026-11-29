@@ -1,0 +1,16 @@
+{
+  "seq": 89,
+  "received_at": "2026-11-29T20:32:45.188653+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "notification_type": "approval_requested",
+    "message": "Vibe needs your approval to run file_system.bash",
+    "agent_name": "default",
+    "tool_name": "file_system.bash"
+  }
+}

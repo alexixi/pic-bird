@@ -1,0 +1,24 @@
+{
+  "seq": 96,
+  "received_at": "2026-11-29T20:36:56.757618+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-30f816396f8c91e994417ee1e3b64cb8",
+    "prompt": [
+      "GET",
+      "http://127.0.0.1:8000/favicon.ico",
+      "[HTTP/1 404 File not found 0ms]",
+      "Uncaught TypeError: can't access property \"spots\", level is undefined",
+      "    createSim http://127.0.0.1:8000/js/parking-panic/sim.js:24",
+      "    loadLevel http://127.0.0.1:8000/js/parking-panic/game.js:96",
+      "    <anonymous> http://127.0.0.1:8000/js/parking-panic/game.js:192",
+      "    EventListener.handleEvent* http://127.0.0.1:8000/js/parking-panic/game.js:190"
+    ]
+  }
+}

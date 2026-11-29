@@ -1,0 +1,50 @@
+{
+  "seq": 100,
+  "received_at": "2026-11-29T20:37:10.460602+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "rIShH7KFq",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "limit": 15,
+      "offset": 88
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "  }",
+        "}",
+        "",
+        "// ---------- Niveaux ----------",
+        "function loadLevel(i) {",
+        "  levelIdx = i;",
+        "  level = PARKING_LEVELS[i];",
+        "  sim = createSim(level);",
+        "  player = sim.player;",
+        "  traffic = sim.traffic;",
+        "  inp = sim.inp;",
+        "  time = 0; shocks = 0; parkT = 0; flash = 0;",
+        "  playing = true;",
+        "  el.winOverlay.classList.add('hidden');",
+        "  updateHUD();",
+        ""
+      ],
+      "file_size_bytes": 8479,
+      "lines_read": 15,
+      "next_offset": 103,
+      "offset": 88,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "returned_bytes": 320,
+      "total_lines": 211,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 88
+  }
+}

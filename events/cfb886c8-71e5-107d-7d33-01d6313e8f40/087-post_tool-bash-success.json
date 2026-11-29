@@ -1,0 +1,49 @@
+{
+  "seq": 87,
+  "received_at": "2026-11-29T20:32:28.584055+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "wya9m6xeb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic && grep -o \"el\\.[a-zA-Z]*\" game.js | sort -u > /tmp/used.txt && sed -n '27,39p' game.js | grep -o \"^\\s*[a-zA-Z]*:\" | tr -d ' :' | sort -u > /tmp/defined.txt && echo \"Utilisés mais non définis :\" && comm -23 /tmp/used.txt <(sed 's/^/el./' /tmp/defined.txt | sort -u)"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic && grep -o \"el\\.[a-zA-Z]*\" game.js | sort -u > /tmp/used.txt && sed -n '27,39p' game.js | grep -o \"^\\s*[a-zA-Z]*:\" | tr -d ' :' | sort -u > /tmp/defined.txt && echo \"Utilisés mais non définis :\" && comm -23 /tmp/used.txt <(sed 's/^/el./' /tmp/defined.txt | sort -u)",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Utilisés mais non définis :",
+        "el.btnLevels",
+        "el.hGear",
+        "el.hShocks",
+        "el.hTime",
+        "el.levelList",
+        "el.levelsClose",
+        "el.name",
+        "el.parkFill",
+        "el.pBrake",
+        "el.pHand",
+        "el.spots",
+        "el.startBtn",
+        "el.target",
+        "el.winLevels",
+        "el.winRetry",
+        "el.winText",
+        "el.winTitle",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2284
+  }
+}

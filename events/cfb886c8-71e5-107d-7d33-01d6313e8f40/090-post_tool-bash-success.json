@@ -1,0 +1,52 @@
+{
+  "seq": 90,
+  "received_at": "2026-11-29T20:33:16.978522+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CsdGIeQ3e",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic && sed -n '27,39p' game.js | grep -oE \"[a-zA-Z]+: \\\\\\$\" | tr -d ': $' | sed 's/^/el./' | sort -u > /tmp/defined.txt && echo \"Utilisés mais non définis dans el :\" && comm -23 /tmp/used.txt /tmp/defined.txt && echo \"--- et les ids présents dans le HTML mais absents du JS ---\" && grep -oE 'id=\"[a-zA-Z]+\"' index.html | tr -d 'id=\"' | sed 's/^/el./' | sort -u > /tmp/htmlids.txt && comm -23 /tmp/htmlids.txt /tmp/defined.txt"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic && sed -n '27,39p' game.js | grep -oE \"[a-zA-Z]+: \\\\\\$\" | tr -d ': $' | sed 's/^/el./' | sort -u > /tmp/defined.txt && echo \"Utilisés mais non définis dans el :\" && comm -23 /tmp/used.txt /tmp/defined.txt && echo \"--- et les ids présents dans le HTML mais absents du JS ---\" && grep -oE 'id=\"[a-zA-Z]+\"' index.html | tr -d 'id=\"' | sed 's/^/el./' | sort -u > /tmp/htmlids.txt && comm -23 /tmp/htmlids.txt /tmp/defined.txt",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Utilisés mais non définis dans el :",
+        "el.name",
+        "el.spots",
+        "el.target",
+        "--- et les ids présents dans le HTML mais absents du JS ---",
+        "el.cleareBanner",
+        "el.controls",
+        "el.game",
+        "el.hTme",
+        "el.hu",
+        "el.levelLst",
+        "el.parkFll",
+        "el.parkLabel",
+        "el.pHan",
+        "el.stage",
+        "el.wnLevels",
+        "el.wnNext",
+        "el.wnOverlay",
+        "el.wnRetry",
+        "el.wnText",
+        "el.wnTtle",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 31830
+  }
+}

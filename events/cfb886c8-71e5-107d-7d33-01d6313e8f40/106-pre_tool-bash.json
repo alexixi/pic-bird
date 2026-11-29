@@ -1,0 +1,18 @@
+{
+  "seq": 106,
+  "received_at": "2026-11-29T20:38:41.481042+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cdKDAog8K",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic && grep -n -B2 -A12 \"function loadSave\" game.js; grep -n \"NEED_DONE\" game.js levels.js | head -3"
+    }
+  }
+}

@@ -16,11 +16,12 @@ const NEED_DONE = 5;      // niveaux à réussir sur PARKING_LEVELS.length pour 
 
 // ---------- Sauvegarde ----------
 function loadSave() {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || { done: {}, cleared: false }; }
-  catch (e) { return { done: {}, cleared: false }; }
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || { done: {}, unlocked: 0, cleared: false }; }
+  catch (e) { return { done: {}, unlocked: 0, cleared: false }; }
 }
 function storeSave() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
 let save = loadSave();
+if (typeof save.unlocked !== 'number' || isNaN(save.unlocked)) save.unlocked = 0;
 
 // ---------- Éléments ----------
 const $ = (id) => document.getElementById(id);
@@ -193,7 +194,6 @@ el.startBtn.addEventListener('click', () => {
 });
 el.levelsClose.addEventListener('click', () => el.levelsOverlay.classList.add('hidden'));
 el.btnLevels.addEventListener('click', () => { renderLevelList(); el.levelsOverlay.classList.remove('hidden'); });
-el.lockRefresh.addEventListener('click', () => location.reload());
 el.btnReset.addEventListener('click', () => { if (level) loadLevel(levelIdx); });
 el.winNext.addEventListener('click', () => loadLevel(Math.min(levelIdx + 1, PARKING_LEVELS.length - 1)));
 el.winRetry.addEventListener('click', () => loadLevel(levelIdx));

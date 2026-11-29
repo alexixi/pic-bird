@@ -1,0 +1,60 @@
+{
+  "seq": 81,
+  "received_at": "2026-11-29T20:31:49.321892+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "O7Xs9JIxz",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "limit": 25,
+      "offset": 26
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "const el = {",
+        "  hLevel: $('hLevel'), hTime: $('hTime'), hShocks: $('hShocks'), hGear: $('hGear'),",
+        "  pAcc: $('pAcc'), pBrake: $('pBrake'), pHand: $('pHand'),",
+        "  parkWrap: $('parkWrap'), parkFill: $('parkFill'),",
+        "  toast: $('toast'),",
+        "  start: $('start'), startBtn: $('startBtn'),",
+        "  levelsOverlay: $('levelsOverlay'), levelList: $('levelList'), levelsClose: $('levelsClose'),",
+        "  clearedBanner: $('clearedBanner'),",
+        "  winOverlay: $('winOverlay'), winTitle: $('winTitle'), winText: $('winText'),",
+        "  winNext: $('winNext'), winRetry: $('winRetry'), winLevels: $('winLevels'),",
+        "  btnReset: $('btnReset'), btnLevels: $('btnLevels')",
+        "};",
+        "",
+        "// ---------- État ----------",
+        "// La simulation autonome (sim.js) est la source de vérité ; player, traffic",
+        "// et inp en sont des alias pour le HUD et les entrées clavier.",
+        "let levelIdx = 0;",
+        "let level = null;",
+        "let sim = null;",
+        "let player = null;",
+        "let traffic = [];",
+        "let inp = { up: false, down: false, left: false, right: false, hand: false };",
+        "let playing = false; // une partie est en cours",
+        "let time = 0, shocks = 0, parkT = 0, flash = 0;",
+        "",
+        ""
+      ],
+      "file_size_bytes": 8546,
+      "lines_read": 25,
+      "next_offset": 51,
+      "offset": 26,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/parking-panic/game.js",
+      "returned_bytes": 1059,
+      "total_lines": 212,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 58
+  }
+}

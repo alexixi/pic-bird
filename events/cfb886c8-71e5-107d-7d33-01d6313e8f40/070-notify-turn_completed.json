@@ -1,0 +1,15 @@
+{
+  "seq": 70,
+  "received_at": "2026-11-29T20:30:33.530741+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/cfb886c8-71e5-107d-7d33-01d6313e8f40",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "notification_type": "turn_completed",
+    "message": "Vibe finished its turn",
+    "agent_name": "default"
+  }
+}
