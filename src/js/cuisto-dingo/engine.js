@@ -297,11 +297,13 @@ function createCuisto(opts) {
           : CUISTO_TIMING.ASSEMBLE_TIME;
         s.progress += CUISTO_TIMING.DT / total;
         if (s.progress >= 1) {
-          s.progress = 1; s.state = 'done';
+          // sur un feu, progress repart de 0 : c'est le compte à rebours avant brûlure
+          s.progress = s.type === 'fire' ? 0 : 1;
+          s.state = 'done';
           ev('done', { station: s.id, item: s.item });
         }
       } else if (s.state === 'done' && s.type === 'fire') {
-        // un plat cuit laissé sur le feu finit par brûler
+        // un plat cuit laissé sur le feu finit par brûler (progress 0 -> 1 sur BURN_TIME)
         s.progress += CUISTO_TIMING.DT / CUISTO_TIMING.BURN_TIME;
         if (s.progress >= 1) {
           s.state = 'burnt'; s.item = 'burnt_' + s.item.replace('cooked_', '');
