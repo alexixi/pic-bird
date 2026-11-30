@@ -1,0 +1,48 @@
+{
+  "seq": 281,
+  "received_at": "2026-11-30T08:08:40.814517+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "bzmU4GPHB",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && for f in src/js/cuisto-dingo/*.js cli/core.js; do node --check \"$f\" || echo \"FAIL $f\"; done && \\",
+        "node cli/picbird.js cuisto play --script \"wait:130\" --json --save /tmp/t.json 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "print('t=',d['time'],'tutorial=',d['tutorial'],'clients:',[(c['id'],c['orderDetail'],c['patience']) for c in d['customers']])\" && \\",
+        "timeout 180 node cli/picbird.js cuisto auto --seed 1 --max-time 300 --save /tmp/t.json 2>&1 | head -10"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && for f in src/js/cuisto-dingo/*.js cli/core.js; do node --check \"$f\" || echo \"FAIL $f\"; done && \\",
+        "node cli/picbird.js cuisto play --script \"wait:130\" --json --save /tmp/t.json 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "print('t=',d['time'],'tutorial=',d['tutorial'],'clients:',[(c['id'],c['orderDetail'],c['patience']) for c in d['customers']])\" && \\",
+        "timeout 180 node cli/picbird.js cuisto auto --seed 1 --max-time 300 --save /tmp/t.json 2>&1 | head -10"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "t= 13 tutorial= True clients: [(1, ['🥗 Salade'], '∞')]",
+        "Cuisto Dingo — en cours — score 0, servis 0, perdus 0/5, niveau 1, t=300 s",
+        "  joueur : x=3 y=1 porte raw_tomate",
+        "  poste C (cut) : done cut_salade 100%",
+        "  client 1 : 🥗 Salade — patience ∞/75 s",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3911
+  }
+}

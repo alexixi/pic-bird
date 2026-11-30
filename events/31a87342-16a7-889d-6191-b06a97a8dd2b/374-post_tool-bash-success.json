@@ -1,0 +1,78 @@
+{
+  "seq": 374,
+  "received_at": "2026-11-30T08:32:22.818560+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "W8C0Nrped",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node -e \"",
+        "const vm = require('vm'), fs = require('fs');",
+        "const sb = { console }; vm.createContext(sb);",
+        "vm.runInContext(fs.readFileSync('src/js/cuisto-dingo/levels.js','utf8'), sb);",
+        "const g = vm.runInContext('CUISTO_GRID', sb);",
+        "const stations = [];",
+        "g.forEach((row,y) => [...row].forEach((c,x) => { if ('RCFPTS'.includes(c)) stations.push({c,x,y}); }));",
+        "let bad = 0;",
+        "g.forEach((row,y) => [...row].forEach((c,x) => {",
+        "  if (c !== '.') return;",
+        "  const touch = stations.filter(s => Math.abs(s.x-x)+Math.abs(s.y-y) === 1);",
+        "  if (touch.length > 1) { bad++; console.log('AMBIGU ('+x+','+y+') touche:', touch.map(s=>s.c+'@'+s.x+','+s.y).join(' ')); }",
+        "}));",
+        "console.log(bad === 0 ? 'OK: aucune case sol ne touche 2 postes' : bad + ' cases ambigues');",
+        "console.log('postes:', stations.map(s=>s.c+'@'+s.x+','+s.y).join(' '));",
+        "\" && node cli/picbird.js cuisto info 2>&1 | head -10 && timeout 120 node cli/picbird.js cuisto auto --seed 2 --max-time 300 --save /tmp/g.json --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('bot seed 2: score',d['score'],'servis',d['served'],'perdus',d['lost'])\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node -e \"",
+        "const vm = require('vm'), fs = require('fs');",
+        "const sb = { console }; vm.createContext(sb);",
+        "vm.runInContext(fs.readFileSync('src/js/cuisto-dingo/levels.js','utf8'), sb);",
+        "const g = vm.runInContext('CUISTO_GRID', sb);",
+        "const stations = [];",
+        "g.forEach((row,y) => [...row].forEach((c,x) => { if ('RCFPTS'.includes(c)) stations.push({c,x,y}); }));",
+        "let bad = 0;",
+        "g.forEach((row,y) => [...row].forEach((c,x) => {",
+        "  if (c !== '.') return;",
+        "  const touch = stations.filter(s => Math.abs(s.x-x)+Math.abs(s.y-y) === 1);",
+        "  if (touch.length > 1) { bad++; console.log('AMBIGU ('+x+','+y+') touche:', touch.map(s=>s.c+'@'+s.x+','+s.y).join(' ')); }",
+        "}));",
+        "console.log(bad === 0 ? 'OK: aucune case sol ne touche 2 postes' : bad + ' cases ambigues');",
+        "console.log('postes:', stations.map(s=>s.c+'@'+s.x+','+s.y).join(' '));",
+        "\" && node cli/picbird.js cuisto info 2>&1 | head -10 && timeout 120 node cli/picbird.js cuisto auto --seed 2 --max-time 300 --save /tmp/g.json --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('bot seed 2: score',d['score'],'servis',d['served'],'perdus',d['lost'])\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "OK: aucune case sol ne touche 2 postes",
+        "postes: R@1,1 C@4,1 C@5,1 P@8,1 F@6,3 F@7,3 T@1,5 S@4,5",
+        "Cuisto Dingo — la cuisine (10x7)",
+        "  ##########",
+        "  #R..CC..P#",
+        "  #........#",
+        "  #.....FF.#",
+        "  #........#",
+        "  #T..S....#",
+        "  ##########",
+        "  postes : R=réserve (ingrédients crus), C=planche (découpe), F=feu (cuisson), P=plan de travail (assemblage), T=poubelle, S=comptoir (service), #=mur, .=sol",
+        "  recettes :",
+        "bot seed 2: score 184 servis 8 perdus 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 55581
+  }
+}

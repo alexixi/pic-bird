@@ -1,0 +1,33 @@
+{
+  "seq": 290,
+  "received_at": "2026-11-30T08:11:32.210509+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-658952c2141f4333093a8366f0371297",
+    "response_text": [
+      "Commité (`d95d76e`). Le début de partie est maintenant structuré ainsi :",
+      "",
+      "**Phase tutoriel** (dès le départ) :",
+      "- Un seul client arrive à t=12 s, commande fixe : la 🥗 **Salade** (la recette la plus simple)",
+      "- Patience **∞** — aucune pression, badge « 1ʳᵉ commande » et barre verte pleine",
+      "- Aucun autre client n'apparaît, le niveau reste à 1",
+      "- Dès que la salade est servie → toast « Bien joué ! Le vrai service commence… » et le jeu démarre vraiment",
+      "",
+      "**Courbe de difficulté adoucie partout** :",
+      "| Paramètre | Avant | Après |",
+      "|---|---|---|",
+      "| Patience de base | 60 s (−3/niv) | **75 s** (−2/niv) |",
+      "| Intervalle clients | 12 s (−1,5/niv) | **14 s** (−1,2/niv) |",
+      "| Ramp de niveau | toutes les 30 s | toutes les **45 s** |",
+      "| Commandes multi-plats | niveau 3 | niveau **4** |",
+      "",
+      "Le bot CLI confirme que c'est jouable : il termine le tutoriel puis sert 4 clients (87 pts) en pilotage automatique."
+    ]
+  }
+}

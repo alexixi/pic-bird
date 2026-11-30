@@ -1,0 +1,50 @@
+{
+  "seq": 323,
+  "received_at": "2026-11-30T08:17:18.313701+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pVTyTkXuz",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git add src/js/cuisto-dingo/ && git commit -m \"feat(cuisto-dingo): feu plus lisible et début encore assoupli",
+        "",
+        "- BURN_TIME 8 s -> 20 s ; compte à rebours 'brûle dans X s' sur le poste,",
+        "  cellule du feu qui clignote quand < 6 s restent, toast quand un plat est cuit",
+        "- patience de base 90 -> 120 s (min 40), spawn de base 18 -> 25 s (min 8)",
+        "- file de clients max 4 -> 3 au début",
+        "- explication du feu dans l'écran d'accueil\" && git log --oneline -1"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git add src/js/cuisto-dingo/ && git commit -m \"feat(cuisto-dingo): feu plus lisible et début encore assoupli",
+        "",
+        "- BURN_TIME 8 s -> 20 s ; compte à rebours 'brûle dans X s' sur le poste,",
+        "  cellule du feu qui clignote quand < 6 s restent, toast quand un plat est cuit",
+        "- patience de base 90 -> 120 s (min 40), spawn de base 18 -> 25 s (min 8)",
+        "- file de clients max 4 -> 3 au début",
+        "- explication du feu dans l'écran d'accueil\" && git log --oneline -1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[main cdfa134] feat(cuisto-dingo): feu plus lisible et début encore assoupli",
+        " 5 files changed, 50 insertions(+), 28 deletions(-)",
+        "cdfa134 feat(cuisto-dingo): feu plus lisible et début encore assoupli",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9996
+  }
+}

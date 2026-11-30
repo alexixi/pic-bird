@@ -1,0 +1,15 @@
+{
+  "seq": 248,
+  "received_at": "2026-11-30T08:06:58.868344+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-658952c2141f4333093a8366f0371297",
+    "prompt": "La difficulté est beaucoup trop élevée au début. Fais en sorte que le premier client soit tout seul et sans limite de temps, et seulement une fois cette commande finie le jeu commence vraiment. Et fais un début de jeu plus facile dans tous les cas."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 347,
+  "received_at": "2026-11-30T08:24:10.785941+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0e52NVqFz",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --json --save /tmp/burn.json --script \"take:oeuf; move:down; move:down; move:left; move:down; move:down; interact\" 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "print('player:', d['player'])",
+        "print('events:', [(e['type'],e.get('msg',''),e.get('item','')) for e in d['actions']])\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto play --json --save /tmp/burn.json --script \"take:oeuf; move:down; move:down; move:left; move:down; move:down; interact\" 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "print('player:', d['player'])",
+        "print('events:', [(e['type'],e.get('msg',''),e.get('item','')) for e in d['actions']])\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "player: {'x': 1, 'y': 4, 'carrying': None}",
+        "events: [('take', '', 'raw_oeuf'), ('move', '', ''), ('move', '', ''), ('move', '', ''), ('move', '', ''), ('bump', '', ''), ('start', '', 'cut_oeuf')]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 280
+  }
+}

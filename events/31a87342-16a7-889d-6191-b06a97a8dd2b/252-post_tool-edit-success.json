@@ -1,0 +1,57 @@
+{
+  "seq": 252,
+  "received_at": "2026-11-30T08:07:45.031070+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "WSv1Pj71e",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js",
+      "new_string": [
+        "// Intervalle d'apparition des clients à un niveau",
+        "function cuistoSpawnAt(level) {",
+        "  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.2);",
+        "}",
+        "",
+        "// Patience d'un client à un niveau",
+        "function cuistoPatienceAt(level) {",
+        "  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 2);",
+        "}",
+        "",
+        "// Nombre max de plats par commande à un niveau (1 à 3, croissance lente)",
+        "function cuistoOrderSizeAt(level) {",
+        "  return Math.min(3, 1 + Math.floor((level - 1) / 3));",
+        "}"
+      ],
+      "old_string": [
+        "// Intervalle d'apparition des clients à un niveau",
+        "function cuistoSpawnAt(level) {",
+        "  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.5);",
+        "}",
+        "",
+        "// Patience d'un client à un niveau",
+        "function cuistoPatienceAt(level) {",
+        "  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 3);",
+        "}",
+        "",
+        "// Nombre max de plats par commande à un niveau (1 à 3)",
+        "function cuistoOrderSizeAt(level) {",
+        "  return Math.min(3, 1 + Math.floor((level - 1) / 2));",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 78
+  }
+}

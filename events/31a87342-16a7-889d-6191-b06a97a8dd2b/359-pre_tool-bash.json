@@ -1,0 +1,23 @@
+{
+  "seq": 359,
+  "received_at": "2026-11-30T08:26:07.430943+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QBTjfANjd",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/engine.js && for w in 30 100 200 230; do node cli/picbird.js cuisto play --json --save /tmp/burn.json --script \"take:oeuf; move:down; move:right; move:right; move:right; move:right; move:right; interact; wait:$w\" 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "f=[s for s in d['stations'] if s['type']=='fire' and s['item']]",
+        "print('après +$w ticks (%.1f s):' % ($w*0.1), [(s['item'],s['state'],round(s['progress'],2)) for s in f] or 'rien')\"; done"
+      ]
+    }
+  }
+}

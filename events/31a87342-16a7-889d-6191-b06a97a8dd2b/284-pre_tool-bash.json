@@ -1,0 +1,18 @@
+{
+  "seq": 284,
+  "received_at": "2026-11-30T08:10:28.803187+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "43uaxBj5Z",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/engine.js && timeout 180 node cli/picbird.js cuisto auto --seed 1 --max-time 300 --save /tmp/t.json 2>&1 | head -12"
+    }
+  }
+}

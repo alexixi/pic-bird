@@ -1,0 +1,38 @@
+{
+  "seq": 261,
+  "received_at": "2026-11-30T08:08:05.068456+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "cr2egADVI",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js",
+      "new_string": [
+        "    // patience des clients (le client tutoriel n'a pas de limite de temps)",
+        "    for (const c of state.customers) {",
+        "      if (c.noTimeout) continue;",
+        "      c.patience -= CUISTO_TIMING.DT;",
+        "      if (c.patience <= 0) {"
+      ],
+      "old_string": [
+        "    // patience des clients",
+        "    for (const c of state.customers) {",
+        "      c.patience -= CUISTO_TIMING.DT;",
+        "      if (c.patience <= 0) {"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

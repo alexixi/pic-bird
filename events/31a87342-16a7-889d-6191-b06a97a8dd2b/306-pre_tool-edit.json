@@ -1,0 +1,19 @@
+{
+  "seq": 306,
+  "received_at": "2026-11-30T08:16:30.421401+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "xs9lM1dRA",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/index.html",
+      "old_string": "      <li>Un plat laissé trop longtemps sur le <b>feu brûle</b> : direction la <b>poubelle 🗑️</b> !</li>",
+      "new_string": "      <li>Sur le <b>feu 🔥</b> : le plat est <b>prêt</b> quand la barre est pleine, puis il <b>brûle au bout de 20 s</b> (compte à rebours affiché) : récupérez-le vite, ou jetez le brûlé à la <b>poubelle 🗑️</b>.</li>"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "seq": 387,
+  "received_at": "2026-11-30T08:35:05.696090+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "emymLpTir",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/levels.js && node -e \"",
+        "const vm=require('vm'),fs=require('fs'); const sb={console}; vm.createContext(sb);",
+        "vm.runInContext(fs.readFileSync('src/js/cuisto-dingo/levels.js','utf8'),sb);",
+        "const L=n=>vm.runInContext('({s:cuistoSpawnAt('+n+'), p:cuistoPatienceAt('+n+'), o:cuistoOrderSizeAt('+n+'), r:cuistoRecipesAt('+n+').length})',sb);",
+        "for(let n=1;n<=6;n++){const d=L(n); console.log('niveau',n,'-> spawn',d.s.toFixed(1)+'s','patience',d.p+'s','plats/cmd',d.o,'recettes',d.r);}",
+        "\" && for seed in 1 2; do timeout 240 node cli/picbird.js cuisto auto --seed $seed --max-time 400 --save /tmp/v$seed.json --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('seed $seed: score',d['score'],'servis',d['served'],'perdus',d['lost'],'t=',d['time'])\"; done"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/levels.js && node -e \"",
+        "const vm=require('vm'),fs=require('fs'); const sb={console}; vm.createContext(sb);",
+        "vm.runInContext(fs.readFileSync('src/js/cuisto-dingo/levels.js','utf8'),sb);",
+        "const L=n=>vm.runInContext('({s:cuistoSpawnAt('+n+'), p:cuistoPatienceAt('+n+'), o:cuistoOrderSizeAt('+n+'), r:cuistoRecipesAt('+n+').length})',sb);",
+        "for(let n=1;n<=6;n++){const d=L(n); console.log('niveau',n,'-> spawn',d.s.toFixed(1)+'s','patience',d.p+'s','plats/cmd',d.o,'recettes',d.r);}",
+        "\" && for seed in 1 2; do timeout 240 node cli/picbird.js cuisto auto --seed $seed --max-time 400 --save /tmp/v$seed.json --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('seed $seed: score',d['score'],'servis',d['served'],'perdus',d['lost'],'t=',d['time'])\"; done"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "niveau 1 -> spawn 35.0s patience 120s plats/cmd 1 recettes 2",
+        "niveau 2 -> spawn 33.5s patience 119s plats/cmd 1 recettes 3",
+        "niveau 3 -> spawn 32.0s patience 118s plats/cmd 1 recettes 4",
+        "niveau 4 -> spawn 30.5s patience 117s plats/cmd 1 recettes 5",
+        "niveau 5 -> spawn 29.0s patience 116s plats/cmd 2 recettes 6",
+        "niveau 6 -> spawn 27.5s patience 115s plats/cmd 2 recettes 7",
+        "seed 1: score 236 servis 10 perdus 0 t= 400",
+        "seed 2: score 184 servis 8 perdus 1 t= 400",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 27073
+  }
+}

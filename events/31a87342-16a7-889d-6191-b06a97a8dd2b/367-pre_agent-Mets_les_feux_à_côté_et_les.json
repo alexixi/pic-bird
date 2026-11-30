@@ -1,0 +1,15 @@
+{
+  "seq": 367,
+  "received_at": "2026-11-30T08:30:09.703917+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-5d2ede24f0145c583cc5c775b690f499",
+    "prompt": "Mets les feux à côté et les planches à côté. Un emplacement ne doit pas être ambigu (deux postes différents qui touchent une même case)"
+  }
+}

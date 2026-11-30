@@ -1,0 +1,26 @@
+{
+  "seq": 330,
+  "received_at": "2026-11-30T08:22:29.730704+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "z6S3DzMtP",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/engine.js && node --check src/js/cuisto-dingo/game.js && node cli/picbird.js cuisto play --json --save /tmp/burn.json --script \"",
+        "move:left; take:oeuf; move:right; move:right; move:right; interact; wait:30; interact; wait:230; interact; move:down; move:down; move:down; move:down; move:left; interact; wait:5; interact",
+        "\" 2>/dev/null | python3 -c \"",
+        "import json,sys; d=json.load(sys.stdin)",
+        "print('feu F0:', [(s['id'],s['state'],s['item']) for s in d['stations'] if s['type']=='fire'])",
+        "print('carrying:', d['player']['carrying'])",
+        "print('events:', [(e['type'],e.get('item','')) for e in d['actions']])\""
+      ]
+    }
+  }
+}

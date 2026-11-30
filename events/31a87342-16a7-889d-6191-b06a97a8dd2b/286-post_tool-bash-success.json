@@ -1,0 +1,40 @@
+{
+  "seq": 286,
+  "received_at": "2026-11-30T08:11:15.079315+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "43uaxBj5Z",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/engine.js && timeout 180 node cli/picbird.js cuisto auto --seed 1 --max-time 300 --save /tmp/t.json 2>&1 | head -12"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check src/js/cuisto-dingo/engine.js && timeout 180 node cli/picbird.js cuisto auto --seed 1 --max-time 300 --save /tmp/t.json 2>&1 | head -12",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Cuisto Dingo — PARTIE TERMINÉE — score 87, servis 4, perdus 5/5, niveau 5, t=220 s",
+        "  joueur : x=6 y=1 porte raw_oeuf",
+        "  poste F0 (fire) : burnt burnt_oeuf 102%",
+        "  poste P (prep) : idle bol=[cut_fromage]",
+        "  poste F1 (fire) : burnt burnt_oeuf 102%",
+        "  client 10 : 🍲 Soupe tomate, 🍳 Omelette — patience 12/69 s",
+        "  client 11 : 🍗 Poulet rôti, 🥗 Salade — patience 25.4/69 s",
+        "  client 12 : 🍳 Omelette, 🍲 Soupe tomate — patience 39.9/69 s",
+        "  record : 87 pts (1 parties) => objectif 150 pts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 46174
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "seq": 388,
+  "received_at": "2026-11-30T08:35:14.566509+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hRSs4sYvr",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git add src/js/cuisto-dingo/levels.js && git commit -m \"feat(cuisto-dingo): arrivées clients encore espacées, rampe très lente",
+        "",
+        "- FIRST_SPAWN 25 s, BASE_SPAWN 35 s (min 10, -1.5 s/niveau)",
+        "- RAMP_EVERY 90 s, patience -1 s/niveau (120 s de base)",
+        "- commandes multi-plats seulement à partir du niveau 5",
+        "- bot: 236 pts / 10 servis / 0 perdu (seed 1), 184 pts (seed 2)\" && git log --oneline -1"
+      ]
+    }
+  }
+}

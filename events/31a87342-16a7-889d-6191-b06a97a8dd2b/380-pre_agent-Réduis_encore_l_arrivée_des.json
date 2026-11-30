@@ -1,0 +1,15 @@
+{
+  "seq": 380,
+  "received_at": "2026-11-30T08:34:11.137611+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-c549750a05ead74051331abe37904a80",
+    "prompt": "Réduis encore l'arrivée des clients. Il y en a trop trop tôt. Augmente la difficuté moins vite au cours du temps."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "seq": 324,
+  "received_at": "2026-11-30T08:17:23.627042+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-1f10b59561265f9e3c96464c38d9c72e",
+    "response_text": [
+      "Commité (`cdfa134`). Changements :",
+      "",
+      "**Le feu est maintenant compréhensible** :",
+      "- Un plat cuit reste **20 s** sur le feu avant de brûler (au lieu de 8)",
+      "- Le poste feu affiche un **compte à rebours** : « prêt ! — brûle dans 12,3 s »",
+      "- La cellule du feu **clignote en rouge** quand il reste moins de 6 s",
+      "- Toast « 🔥 Un plat est cuit ! » dès qu'une cuisson termine",
+      "",
+      "**Le début est encore assoupli** :",
+      "| Paramètre | Avant | Après |",
+      "|---|---|---|",
+      "| Patience client | 90 s | **120 s** (min 40) |",
+      "| Intervalle entre clients | 18 s | **25 s** (min 8) |",
+      "| Clients en file max | 4 | **3** |",
+      "| Clients perdus avant game over | 5→8 | **8** |",
+      "| Temps avant brûlure | 8 s | **20 s** |",
+      "",
+      "Après le tutoriel, le premier vrai client arrive au bout de 20 s, avec 2 minutes de patience et au plus 3 clients en attente — le temps d'installer ses repères."
+    ]
+  }
+}

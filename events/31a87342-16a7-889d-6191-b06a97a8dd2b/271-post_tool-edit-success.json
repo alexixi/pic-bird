@@ -1,0 +1,50 @@
+{
+  "seq": 271,
+  "received_at": "2026-11-30T08:08:24.927340+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "tsqtLI9lt",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/game.js",
+      "new_string": [
+        "    const ratio = Math.max(0, c.patience / c.maxPatience);",
+        "    const cls = ratio > 0.5 ? 'ok' : ratio > 0.25 ? 'warn' : 'danger';",
+        "    const dishes = c.order.map((d) => {",
+        "      const r = CUISTO_RECIPES.find((x) => x.id === d);",
+        "      return '<span class=\"dish\" title=\"' + (r ? r.nom : d) + '\">' + (r ? r.emoji : '❓') + '</span>';",
+        "    }).join('');",
+        "    const patienceHtml = c.noTimeout",
+        "      ? '<div class=\"patience\"><span class=\"ok\" style=\"width:100%\"></span></div><span class=\"nolimit\">∞ sans limite de temps</span>'",
+        "      : '<div class=\"patience\"><span class=\"' + cls + '\" style=\"width:' + (ratio * 100) + '%\"></span></div>';",
+        "    div.innerHTML = '<span class=\"face\">' + CUSTOMER_FACES[c.id % CUSTOMER_FACES.length] + '</span>' +",
+        "      (c.noTimeout ? '<span class=\"tut-badge\">1ʳᵉ commande</span>' : '') +",
+        "      '<div class=\"order\">' + dishes + '</div>' + patienceHtml;"
+      ],
+      "old_string": [
+        "    const ratio = Math.max(0, c.patience / c.maxPatience);",
+        "    const cls = ratio > 0.5 ? 'ok' : ratio > 0.25 ? 'warn' : 'danger';",
+        "    const dishes = c.order.map((d) => {",
+        "      const r = CUISTO_RECIPES.find((x) => x.id === d);",
+        "      return '<span class=\"dish\" title=\"' + (r ? r.nom : d) + '\">' + (r ? r.emoji : '❓') + '</span>';",
+        "    }).join('');",
+        "    div.innerHTML = '<span class=\"face\">' + CUSTOMER_FACES[c.id % CUSTOMER_FACES.length] + '</span>' +",
+        "      '<div class=\"order\">' + dishes + '</div>' +",
+        "      '<div class=\"patience\"><span class=\"' + cls + '\" style=\"width:' + (ratio * 100) + '%\"></span></div>';"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/game.js",
+      "lines_changed": 12,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 129
+  }
+}

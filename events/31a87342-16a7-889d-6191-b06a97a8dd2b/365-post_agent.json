@@ -1,0 +1,23 @@
+{
+  "seq": 365,
+  "received_at": "2026-11-30T08:26:34.889272+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-68449f47bf50198ed435b8a793f9c738",
+    "response_text": [
+      "Corrigé et commité (`c290125`).",
+      "",
+      "**Le bug :** `progress` sert à deux choses — la barre de cuisson (0→1) puis le compte à rebours de brûlure (0→1). À la fin de la cuisson, `progress` valait déjà 1, donc la brûlure se déclenchait à la tick suivante, quoi que vaille `BURN_TIME`.",
+      "",
+      "**Le fix :** sur un feu, `progress` repasse à **0** quand le plat est prêt, puis remplit sur `BURN_TIME` (20 s).",
+      "",
+      "Vérifié en CLI : œuf cuit à 2,5 s → `done` à 10 s → `done` à 20 s → `burnt` à 22,5 s. Les plats ont bien leurs 20 secondes complètes maintenant."
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seq": 287,
+  "received_at": "2026-11-30T08:11:20.372890+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AC58QnIal",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git add src/js/cuisto-dingo/ cli/core.js && git commit -m \"feat(cuisto-dingo): première commande tutoriel sans limite de temps + début adouci",
+        "",
+        "- tant que la 1ʳᵉ commande (salade) n'est pas servie : un seul client,",
+        "  patience ∞, pas de nouvel arrivant, niveau gelé à 1 (gameTime)",
+        "- le vrai service reprend ensuite (spawn à FIRST_SPAWN)",
+        "- courbe adoucie : patience 75 s de base (-2/niveau), spawn 14 s de base,",
+        "  ramp toutes les 45 s, commandes multi-plats plus tardives",
+        "- bot : attend que le poste visé se libère avant de prendre un cru",
+        "- UI : badge '1ʳᵉ commande', barre ∞, toasts tutoriel, HUD 'tuto'\" && git log --oneline -1"
+      ]
+    }
+  }
+}

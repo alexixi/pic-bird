@@ -1,0 +1,15 @@
+{
+  "seq": 356,
+  "received_at": "2026-11-30T08:25:42.616797+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-68449f47bf50198ed435b8a793f9c738",
+    "prompt": "Et les plats crament encore super vite ton fix a pas fonctionné je crois, tu dois pas être dans bonne unité"
+  }
+}

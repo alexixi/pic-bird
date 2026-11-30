@@ -1,0 +1,25 @@
+{
+  "seq": 352,
+  "received_at": "2026-11-30T08:25:27.506570+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/31a87342-16a7-889d-6191-b06a97a8dd2b",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gWVz1d8GQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git add src/js/cuisto-dingo/ && git commit -m \"fix(cuisto-dingo): on peut récupérer un plat brûlé et le jeter",
+        "",
+        "Avant, un plat brûlé restait bloqué sur le feu (poste inutilisable) et",
+        "la poubelle n'était pas prioritaire face à la planche. Désormais :",
+        "Espace sur un feu brûlé = ramasser le brûlé, puis Espace près de la",
+        "poubelle = le jeter (prioritaire quand on porte un brûlé).\" && git log --oneline -1"
+      ]
+    }
+  }
+}
