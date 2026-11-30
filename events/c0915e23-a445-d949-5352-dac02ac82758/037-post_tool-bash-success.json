@@ -1,0 +1,46 @@
+{
+  "seq": 37,
+  "received_at": "2026-11-30T12:22:41.819919+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tnefab8PK",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M src/js/cuisto-dingo/levels.js",
+        "?? events/c0915e23-a445-d949-5352-dac02ac82758/",
+        "diff --git a/src/js/cuisto-dingo/levels.js b/src/js/cuisto-dingo/levels.js",
+        "index d9f931e..2640c4a 100644",
+        "--- a/src/js/cuisto-dingo/levels.js",
+        "+++ b/src/js/cuisto-dingo/levels.js",
+        "@@ -76,7 +76,7 @@ const CUISTO_RECIPES = [",
+        " // Timing et règles du mode infini",
+        " const CUISTO_TIMING = {",
+        "   DT: 0.1,            // pas de temps d'une tick (s)",
+        "-  MOVE_TIME: 0.25,    // durée d'un déplacement d'une case (s)",
+        "+  MOVE_TIME: 0.05,    // durée d'un déplacement d'une case (s)",
+        "   CUT_TIME: 1.5,      // découpe (s)",
+        "   COOK_TIME: 2.5,     // cuisson (s)",
+        "   BURN_TIME: 20.0,    // après cuisson, délai avant que ça brûle (s) — large",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 51
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-30T12:08:01.248500+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3e8882863698e318a96b13cb7e3c3102",
+    "prompt": "Le joueur est beaucoup trop lent sur le jeu cuisto dingo c'est difficilement jouable"
+  }
+}

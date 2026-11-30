@@ -1,0 +1,33 @@
+{
+  "seq": 32,
+  "received_at": "2026-11-30T12:13:37.443950+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DuNIeXSsp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto auto --seed 1 --max-time 120 2>&1 | tail -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/picbird.js cuisto auto --seed 1 --max-time 120 2>&1 | tail -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Cuisto Dingo — en cours — score 68, servis 3, perdus 0/8, niveau 1, t=120 s",
+        "  joueur : x=5 y=5 (mains vides)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4127
+  }
+}

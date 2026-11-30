@@ -1,0 +1,17 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-30T12:08:03.612481+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "skill.read",
+    "tool_call_id": "ORGGSR9Cf",
+    "tool_input": {
+      "name": "picbird"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 17,
+  "received_at": "2026-11-30T12:08:22.931426+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Tp35fvmfP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -rn \"MOVE_TIME\\|cuisto\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/ 2>/dev/null | head -20"
+    }
+  }
+}

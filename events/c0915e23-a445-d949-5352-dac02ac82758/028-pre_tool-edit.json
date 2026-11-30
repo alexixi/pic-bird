@@ -1,0 +1,19 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-30T12:13:30.595288+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Jv8gZ67Gh",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js",
+      "old_string": "  MOVE_TIME: 0.12,    // durée d'un déplacement d'une case (s)",
+      "new_string": "  MOVE_TIME: 0.05,    // durée d'un déplacement d'une case (s)"
+    }
+  }
+}

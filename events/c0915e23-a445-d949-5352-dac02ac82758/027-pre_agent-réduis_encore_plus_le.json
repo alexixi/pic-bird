@@ -1,0 +1,15 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-30T12:13:25.705959+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-464bb9d1639d1b2b3a6a6b057d7e6a05",
+    "prompt": "réduis encore plus le temps"
+  }
+}

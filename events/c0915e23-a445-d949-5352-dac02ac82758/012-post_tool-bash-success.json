@@ -1,0 +1,58 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-30T12:08:12.260007+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RK2kMtYQ6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"CUISTO_TIMING\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/*.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"CUISTO_TIMING\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/*.js",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:94:    spawnTimer: CUISTO_TIMING.FIRST_SPAWN,",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:160:    state.player.busy = CUISTO_TIMING.MOVE_TIME;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:199:        const bonus = cust.noTimeout ? CUISTO_TIMING.SCORE_BONUS",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:200:          : Math.round(CUISTO_TIMING.SCORE_BONUS * (cust.patience / cust.maxPatience));",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:208:          state.spawnTimer = CUISTO_TIMING.FIRST_SPAWN;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:287:    state.time = Math.round((state.time + CUISTO_TIMING.DT) * 100) / 100;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:288:    if (!state.tutorial) state.gameTime = Math.round((state.gameTime + CUISTO_TIMING.DT) * 100) / 100;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:290:    if (state.player.busy > 0) state.player.busy = Math.max(0, state.player.busy - CUISTO_TIMING.DT);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:295:        const total = s.type === 'cut' ? CUISTO_TIMING.CUT_TIME",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:296:          : s.type === 'fire' ? CUISTO_TIMING.COOK_TIME",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:297:          : CUISTO_TIMING.ASSEMBLE_TIME;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:298:        s.progress += CUISTO_TIMING.DT / total;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:307:        s.progress += CUISTO_TIMING.DT / CUISTO_TIMING.BURN_TIME;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:318:      c.patience -= CUISTO_TIMING.DT;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:323:        if (state.lost >= CUISTO_TIMING.MAX_LOST) {",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:332:      state.spawnTimer -= CUISTO_TIMING.DT;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:333:      if (state.spawnTimer <= 0 && state.customers.length < CUISTO_TIMING.MAX_CUSTOMERS) {",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:339:            order: [CUISTO_TIMING.TUTORIAL_DISH],",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js:344:          ev('spawn', { customer: state.nextCustomerId - 1, order: [CUISTO_TIMING.TUTORIAL_DISH], tutorial: true });",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/game.js:35:el.maxLost.textContent = CUISTO_TIMING.MAX_LOST;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/game.js:148:        const left = Math.max(0, (1 - s.progress) * CUISTO_TIMING.BURN_TIME);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/game.js:284:    moveCooldown = CUISTO_TIMING.MOVE_TIME;",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js:77:const CUISTO_TIMING = {",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js:105:  return 1 + Math.floor(time / CUISTO_TIMING.RAMP_EVERY);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js:116:  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.5);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js:121:  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 1);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/levels.js:135:    TIMING: CUISTO_TIMING,",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 41
+  }
+}

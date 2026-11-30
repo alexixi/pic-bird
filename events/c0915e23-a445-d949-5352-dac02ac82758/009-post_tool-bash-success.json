@@ -1,0 +1,50 @@
+{
+  "seq": 9,
+  "received_at": "2026-11-30T12:08:10.264624+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oHu4hkcGa",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n -i \"speed\\|vitesse\\|velocity\\|move\\|joueur\\|player\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n -i \"speed\\|vitesse\\|velocity\\|move\\|joueur\\|player\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/src/js/cuisto-dingo/engine.js | head -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "9:   action = { move: 'up'|'down'|'left'|'right' }   (déplace d'une case)",
+        "57:// Poste adjacent au joueur (ordre de priorité si plusieurs)",
+        "90:    player: { x: parsed.start.x, y: parsed.start.y, carrying: null, busy: 0 },",
+        "153:  function doMove(dir) {",
+        "157:    const nx = state.player.x + d[0], ny = state.player.y + d[1];",
+        "159:    state.player.x = nx; state.player.y = ny;",
+        "160:    state.player.busy = CUISTO_TIMING.MOVE_TIME;",
+        "161:    ev('move', { dir });",
+        "167:    const adj = cuistoAdjacentStation(game.parsed, state.stations, state.player.x, state.player.y);",
+        "169:    if (state.player.carrying) { ev('error', { msg: 'les mains sont pleines' }); return; }",
+        "170:    state.player.carrying = 'raw_' + item;",
+        "176:    const p = state.player;",
+        "273:    if (action.move) doMove(action.move);",
+        "290:    if (state.player.busy > 0) state.player.busy = Math.max(0, state.player.busy - CUISTO_TIMING.DT);",
+        "373:      player: state.player, stations: state.stations, customers: state.customers,",
+        "389:  game._adjacent = () => cuistoAdjacentStation(game.parsed, state.stations, state.player.x, state.player.y);",
+        "400:  const p = st.player;",
+        "404:  const goTo = (s) => ({ move: stepToward(p, s.x, s.y, parsed) });",
+        "509:// Un pas vers une cible (case libre ou poste) : BFS depuis le joueur.",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 57
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "seq": 19,
+  "received_at": "2026-11-30T12:09:26.234471+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c0915e23-a445-d949-5352-dac02ac82758",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/c0915e23-a445-d949-5352-dac02ac82758",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Tp35fvmfP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -rn \"MOVE_TIME\\|cuisto\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/ 2>/dev/null | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -rn \"MOVE_TIME\\|cuisto\" /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/ 2>/dev/null | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:61:  tool('picbird_cuisto_info', 'Configuration de Cuisto Dingo : grille de la cuisine, recettes (étapes enchaînées), timing, commandes du script.', SAVE_PROP),",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:62:  tool('picbird_cuisto_play', 'Joue un script d\\'actions sur Cuisto Dingo et renvoie l\\'état final. script = \"move:right; take:tomate; wait:20; interact\" (move:up|down|left|right, take:<ingrédient>, interact, wait:<n>). stateIn/stateOut permettent le pilotage itératif (fichiers JSON d\\'état).', Object.assign({ script: { type: 'string', description: 'Script d\\'actions séparées par ;' }, seed: { type: 'integer' }, stateIn: { type: 'string', description: 'Fichier JSON d\\'état en entrée' }, stateOut: { type: 'string', description: 'Fichier JSON où écrire l\\'état final' } }, SAVE_PROP), ['script']),",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:63:  tool('picbird_cuisto_auto', 'Pilote automatique (bot) de Cuisto Dingo : joue jusqu\\'au game over et enregistre le score. Déterministe avec seed.', Object.assign({ seed: { type: 'integer' }, maxTime: { type: 'number', description: 'Durée max simulée en s (défaut 300)' } }, SAVE_PROP)),",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:64:  tool('picbird_cuisto_score', 'Enregistre un score de partie Cuisto Dingo terminée (record, objectif 150 pts).', Object.assign({ score: { type: 'number', description: 'Score de la partie en points' } }, SAVE_PROP), ['score']),",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:65:  tool('picbird_cuisto_status', 'Record et nombre de parties de Cuisto Dingo (objectif 150 pts).', SAVE_PROP)",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:91:    case 'picbird_cuisto_info': return A.cuistoInfo(opts);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:92:    case 'picbird_cuisto_play':",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:95:      return A.cuistoPlay(opts, args.script, seed);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:96:    case 'picbird_cuisto_auto': return A.cuistoAuto(opts, seed, args.maxTime);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:97:    case 'picbird_cuisto_score': return A.cuistoRecordScore(opts, args.score);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js:98:    case 'picbird_cuisto_status': return A.cuistoStatus(opts);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:48:  cuisto info                             cuisine, recettes, timing, commandes",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:49:  cuisto play --script S [--seed N] [--state-in F] [--state-out F]",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:52:  cuisto auto [--seed N] [--max-time T]   pilote automatique (bot) jusqu'au game over",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:53:  cuisto score <score>                    enregistre un score de partie terminée",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:54:  cuisto status                           record et parties de Cuisto Dingo",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:61:          node cli/picbird.js cuisto auto --seed 1",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:227:    if (cmd === 'cuisto') {",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:228:      if (sub === 'info') return print(A.cuistoInfo(opts), opts);",
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/picbird.js:229:      if (sub === 'status') return print(A.cuistoStatus(opts), opts);",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 63196
+  }
+}
