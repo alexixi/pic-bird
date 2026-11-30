@@ -76,7 +76,7 @@ const CUISTO_RECIPES = [
 // Timing et règles du mode infini
 const CUISTO_TIMING = {
   DT: 0.1,            // pas de temps d'une tick (s)
-  MOVE_TIME: 0.25,    // durée d'un déplacement d'une case (s)
+  MOVE_TIME: 0.05,    // durée d'un déplacement d'une case (s)
   CUT_TIME: 1.5,      // découpe (s)
   COOK_TIME: 2.5,     // cuisson (s)
   BURN_TIME: 20.0,    // après cuisson, délai avant que ça brûle (s) — large
