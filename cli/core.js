@@ -620,8 +620,10 @@ function cuistoStateJSON(game, ctx) {
   return {
     over: st.over,
     time: st.time,
+    gameTime: st.gameTime,
     tick: st.tick,
     level: st.level,
+    tutorial: st.tutorial,
     score: st.score,
     served: st.served,
     lost: st.lost,
@@ -638,8 +640,9 @@ function cuistoStateJSON(game, ctx) {
         const r = CUISTO_REF.recipes.find((x) => x.id === d);
         return r ? r.emoji + ' ' + r.nom : d;
       }),
-      patience: Math.round(c.patience * 10) / 10,
-      maxPatience: c.maxPatience
+      patience: c.noTimeout ? '∞' : Math.round(c.patience * 10) / 10,
+      maxPatience: c.maxPatience,
+      noTimeout: !!c.noTimeout
     })),
     spawnTimer: Math.round(st.spawnTimer * 10) / 10,
     events: st.events.slice()

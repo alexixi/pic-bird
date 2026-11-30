@@ -81,13 +81,14 @@ const CUISTO_TIMING = {
   ASSEMBLE_TIME: 2.0, // assemblage d'un plat (s)
   MAX_CUSTOMERS: 4,   // clients en attente max dans la file
   MAX_LOST: 5,        // clients partis fâchés -> partie terminée
-  FIRST_SPAWN: 15,    // délai avant le tout premier client (s) — temps de prendre ses marques
-  BASE_SPAWN: 12,     // intervalle d'apparition d'un client au début (s)
-  MIN_SPAWN: 4,
-  BASE_PATIENCE: 60,  // patience initiale d'un client (s) — large au début
-  MIN_PATIENCE: 20,
-  RAMP_EVERY: 30,     // montée en difficulté toutes les RAMP_EVERY s
-  SCORE_BONUS: 10     // bonus max pour un service rapide (patience restante)
+  FIRST_SPAWN: 12,    // délai avant le tout premier client (s) — temps de prendre ses marques
+  BASE_SPAWN: 14,     // intervalle d'apparition d'un client au début (s)
+  MIN_SPAWN: 5,
+  BASE_PATIENCE: 75,  // patience initiale d'un client (s) — très large au début
+  MIN_PATIENCE: 22,
+  RAMP_EVERY: 45,     // montée en difficulté toutes les RAMP_EVERY s (douce)
+  SCORE_BONUS: 10,    // bonus max pour un service rapide (patience restante)
+  TUTORIAL_DISH: 'salade' // première commande (tutoriel, sans limite de temps)
 };
 
 // Nom d'un item traité : raw_X / cut_X / cooked_X / burnt_X / dish:<id>
@@ -110,17 +111,17 @@ function cuistoRecipesAt(level) {
 
 // Intervalle d'apparition des clients à un niveau
 function cuistoSpawnAt(level) {
-  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.5);
+  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.2);
 }
 
 // Patience d'un client à un niveau
 function cuistoPatienceAt(level) {
-  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 3);
+  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 2);
 }
 
-// Nombre max de plats par commande à un niveau (1 à 3)
+// Nombre max de plats par commande à un niveau (1 à 3, croissance lente)
 function cuistoOrderSizeAt(level) {
-  return Math.min(3, 1 + Math.floor((level - 1) / 2));
+  return Math.min(3, 1 + Math.floor((level - 1) / 3));
 }
 
 if (typeof window !== 'undefined') {

@@ -118,9 +118,12 @@ function renderCustomers() {
       const r = CUISTO_RECIPES.find((x) => x.id === d);
       return '<span class="dish" title="' + (r ? r.nom : d) + '">' + (r ? r.emoji : '❓') + '</span>';
     }).join('');
+    const patienceHtml = c.noTimeout
+      ? '<div class="patience"><span class="ok" style="width:100%"></span></div><span class="nolimit">∞ sans limite de temps</span>'
+      : '<div class="patience"><span class="' + cls + '" style="width:' + (ratio * 100) + '%"></span></div>';
     div.innerHTML = '<span class="face">' + CUSTOMER_FACES[c.id % CUSTOMER_FACES.length] + '</span>' +
-      '<div class="order">' + dishes + '</div>' +
-      '<div class="patience"><span class="' + cls + '" style="width:' + (ratio * 100) + '%"></span></div>';
+      (c.noTimeout ? '<span class="tut-badge">1ʳᵉ commande</span>' : '') +
+      '<div class="order">' + dishes + '</div>' + patienceHtml;
     el.customers.appendChild(div);
   }
   if (!game.state.customers.length) {
@@ -181,7 +184,7 @@ function renderHud() {
   el.score.textContent = st.score;
   el.served.textContent = st.served;
   el.lost.textContent = st.lost;
-  el.level.textContent = st.level;
+  el.level.textContent = st.tutorial ? 'tuto' : st.level;
   el.best.textContent = Math.max(save.best || 0, st.score);
   el.carry.textContent = st.player.carrying
     ? 'En main : ' + itemEmoji(st.player.carrying) + ' ' + st.player.carrying
@@ -225,8 +228,11 @@ function loop(ts) {
         const r = CUISTO_RECIPES.find((x) => x.id === d);
         return r ? r.emoji + ' ' + r.nom : d;
       }).join(', ');
-      toast('Nouveau client : ' + noms + ' 🛎️');
+      toast(e.tutorial
+        ? 'Première commande, sans limite de temps : ' + noms + ' 🥬→✂️→🍽️→🛎️'
+        : 'Nouveau client : ' + noms + ' 🛎️');
     }
+    else if (e.type === 'tutorialDone') toast('Bien joué ! Le vrai service commence… 🔥');
     else if (e.type === 'happy') toast('Client ' + e.customer + ' parti content ! +' + e.bonus + ' bonus 🎉');
     else if (e.type === 'angry') toast('Client ' + e.customer + ' parti fâché 😡');
     else if (e.type === 'burnt') toast('C\'est brûlé ! 🔥💀');

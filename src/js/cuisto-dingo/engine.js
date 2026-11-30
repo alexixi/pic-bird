@@ -80,6 +80,8 @@ function createCuisto(opts) {
     tick: 0,
     over: false,
     level: 1,
+    tutorial: true,      // true tant que la première commande n'est pas servie
+    gameTime: 0,         // temps de jeu effectif (hors tutoriel) -> difficulté
     player: { x: parsed.start.x, y: parsed.start.y, carrying: null, busy: 0 },
     stations,
     customers: [],
@@ -183,11 +185,18 @@ function createCuisto(opts) {
       state.score += recipe ? recipe.prix : 10;
       ev('serve', { dish: dishId, customer: cust.id, remaining: cust.order.length });
       if (cust.order.length === 0) {
-        const bonus = Math.round(CUISTO_TIMING.SCORE_BONUS * (cust.patience / cust.maxPatience));
+        const bonus = cust.noTimeout ? CUISTO_TIMING.SCORE_BONUS
+          : Math.round(CUISTO_TIMING.SCORE_BONUS * (cust.patience / cust.maxPatience));
         state.score += bonus;
         state.served++;
+        const wasTutorial = !!cust.noTimeout;
         state.customers.splice(state.customers.indexOf(cust), 1);
         ev('happy', { customer: cust.id, bonus });
+        if (wasTutorial && state.tutorial) {
+          state.tutorial = false;
+          state.spawnTimer = CUISTO_TIMING.FIRST_SPAWN;
+          ev('tutorialDone', {});
+        }
       }
       return;
     }
@@ -266,7 +275,8 @@ function createCuisto(opts) {
   function tickOnce() {
     state.tick++;
     state.time = Math.round((state.time + CUISTO_TIMING.DT) * 100) / 100;
-    state.level = cuistoLevelAt(state.time);
+    if (!state.tutorial) state.gameTime = Math.round((state.gameTime + CUISTO_TIMING.DT) * 100) / 100;
+    state.level = cuistoLevelAt(state.gameTime);
     if (state.player.busy > 0) state.player.busy = Math.max(0, state.player.busy - CUISTO_TIMING.DT);
 
     // progression des postes
@@ -290,8 +300,9 @@ function createCuisto(opts) {
       }
     }
 
-    // patience des clients
+    // patience des clients (le client tutoriel n'a pas de limite de temps)
     for (const c of state.customers) {
+      if (c.noTimeout) continue;
       c.patience -= CUISTO_TIMING.DT;
       if (c.patience <= 0) {
         state.lost++;
@@ -308,21 +319,35 @@ function createCuisto(opts) {
     if (!state.over) {
       state.spawnTimer -= CUISTO_TIMING.DT;
       if (state.spawnTimer <= 0 && state.customers.length < CUISTO_TIMING.MAX_CUSTOMERS) {
-        state.spawnTimer = cuistoSpawnAt(state.level) * (0.7 + game.rng() * 0.6);
-        const recipes = cuistoRecipesAt(state.level);
-        const size = 1 + Math.floor(game.rng() * cuistoOrderSizeAt(state.level));
-        const order = [];
-        for (let k = 0; k < size; k++) {
-          order.push(recipes[Math.floor(game.rng() * recipes.length)].id);
+        if (state.tutorial) {
+          // premier client : la commande la plus simple, seul, sans limite de temps
+          const patience = cuistoPatienceAt(1);
+          state.customers.push({
+            id: state.nextCustomerId++,
+            order: [CUISTO_TIMING.TUTORIAL_DISH],
+            patience,
+            maxPatience: patience,
+            noTimeout: true
+          });
+          ev('spawn', { customer: state.nextCustomerId - 1, order: [CUISTO_TIMING.TUTORIAL_DISH], tutorial: true });
+          state.spawnTimer = 1e9; // plus d'apparition tant que le tutoriel n'est pas fini
+        } else {
+          state.spawnTimer = cuistoSpawnAt(state.level) * (0.7 + game.rng() * 0.6);
+          const recipes = cuistoRecipesAt(state.level);
+          const size = 1 + Math.floor(game.rng() * cuistoOrderSizeAt(state.level));
+          const order = [];
+          for (let k = 0; k < size; k++) {
+            order.push(recipes[Math.floor(game.rng() * recipes.length)].id);
+          }
+          const patience = cuistoPatienceAt(state.level);
+          state.customers.push({
+            id: state.nextCustomerId++,
+            order,
+            patience,
+            maxPatience: patience
+          });
+          ev('spawn', { customer: state.nextCustomerId - 1, order: order.slice() });
         }
-        const patience = cuistoPatienceAt(state.level);
-        state.customers.push({
-          id: state.nextCustomerId++,
-          order,
-          patience,
-          maxPatience: patience
-        });
-        ev('spawn', { customer: state.nextCustomerId - 1, order: order.slice() });
       }
     }
   }
@@ -332,6 +357,7 @@ function createCuisto(opts) {
   game.serialize = () => JSON.parse(JSON.stringify({
     state: {
       time: state.time, tick: state.tick, over: state.over, level: state.level,
+      tutorial: state.tutorial, gameTime: state.gameTime,
       player: state.player, stations: state.stations, customers: state.customers,
       nextCustomerId: state.nextCustomerId, spawnTimer: state.spawnTimer,
       score: state.score, served: state.served, lost: state.lost
@@ -412,6 +438,11 @@ function cuistoBotAction(game) {
     if (precDone) return adj && adj.id === precDone.id ? { interact: true } : goTo(precDone);
     return { wait: 1 };
   }
+
+  // le poste qui traitera cette part est-il en cours ? -> attendre qu'il se libère
+  const needStationType = need.type === 'cut' ? 'cut' : need.type === 'cook' ? 'fire' : 'prep';
+  const stationBusy = st.stations.some((s) => s.type === needStationType && s.state === 'working');
+  if (stationBusy) return { wait: 1 };
 
   // produire cette part : prendre le cru à la réserve
   const reserve = st.stations.find((s) => s.type === 'reserve');
