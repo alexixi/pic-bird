@@ -150,7 +150,7 @@ function renderStations() {
         if (left < 6) row.classList.add('burn-soon');
       }
     }
-    else if (s.state === 'burnt') stateTxt = 'brûlé 💀 — à la poubelle';
+    else if (s.state === 'burnt') stateTxt = 'brûlé 💀 — récupérez-le (Espace) puis jetez-le 🗑️';
     row.innerHTML = '<span class="sicon">' + STATION_EMOJI[s.type] + '</span>' +
       '<span><b>' + STATION_LABEL[s.type] + '</b> ' + (s.item ? itemEmoji(s.item) + ' ' + s.item : (s.bowl.length ? s.bowl.map(itemEmoji).join('') : '')) + '</span>' +
       '<span class="sstate">' + stateTxt + '</span>';

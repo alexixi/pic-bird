@@ -178,6 +178,12 @@ function createCuisto(opts) {
     if (!adj) { ev('error', { msg: 'aucun poste à proximité' }); return; }
     const carrying = p.carrying;
 
+    // un plat brûlé en main -> la poubelle a priorité sur tout autre poste
+    if (carrying && carrying.startsWith('burnt_')) {
+      const t = state.stations.find((s) => s.type === 'trash' && Math.abs(s.x - p.x) + Math.abs(s.y - p.y) === 1);
+      if (t) { ev('trash', { item: carrying }); p.carrying = null; return; }
+    }
+
     if (adj.type === 'counter') {
       // servir un plat
       if (!carrying || !carrying.startsWith('dish:')) { ev('error', { msg: 'il faut un plat pour servir' }); return; }
@@ -243,8 +249,8 @@ function createCuisto(opts) {
       return;
     }
 
-    // mains vides : ramasser le résultat d'un poste
-    if (adj.state === 'done' && adj.item) {
+    // mains vides : ramasser le résultat d'un poste (prêt OU brûlé -> poubelle ensuite)
+    if ((adj.state === 'done' || adj.state === 'burnt') && adj.item) {
       p.carrying = adj.item;
       if (adj.type === 'prep') {
         // consomme les parts de la recette du bol
@@ -252,10 +258,9 @@ function createCuisto(opts) {
         if (r) adj.bowl = consumeParts(adj.bowl, r);
       }
       adj.item = null; adj.state = 'idle'; adj.progress = 0; adj.recipe = null;
-      ev('pickup', { station: adj.id, item: p.carrying });
+      ev('pickup', { station: adj.id, item: p.carrying, burnt: adj.state === 'burnt' || p.carrying.startsWith('burnt_') });
       return;
     }
-    if (adj.state === 'burnt') { ev('error', { msg: 'c\'est brûlé ! direction la poubelle' }); return; }
     ev('error', { msg: 'rien à prendre (poste ' + adj.type + ' : ' + adj.state + ')' });
   }
 
