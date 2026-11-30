@@ -16,17 +16,22 @@
 // ---------- Grille ----------
 function cuistoParseGrid(grid) {
   const stations = [];
+  const counters = {};
+  const mkStation = (type, x, y, label) => {
+    counters[type] = (counters[type] || 0);
+    const prefix = { reserve: 'R', cut: 'C', fire: 'F', prep: 'P', trash: 'T', counter: 'S' }[type];
+    stations.push({ id: prefix + counters[type]++, type, x, y, label });
+  };
   let start = { x: 1, y: 1 };
   for (let y = 0; y < grid.length; y++) {
     for (let x = 0; x < grid[y].length; x++) {
       const c = grid[y][x];
-      if (c === 'R') stations.push({ id: 'R', type: 'reserve', x, y, label: 'Réserve' });
-      else if (c === 'C') stations.push({ id: 'C', type: 'cut', x, y, label: 'Planche' });
-      else if (c === 'F') stations.push({ id: 'F' + stations.filter((s) => s.type === 'fire').length, type: 'fire', x, y, label: 'Feu' });
-      else if (c === 'P') stations.push({ id: 'P', type: 'prep', x, y, label: 'Plan de travail' });
-      else if (c === 'T') stations.push({ id: 'T', type: 'trash', x, y, label: 'Poubelle' });
-      else if (c === 'S') stations.push({ id: 'S', type: 'counter', x, y, label: 'Comptoir' });
-      if (c === '.' && start.x === 1 && start.y === 1 && x === 1 && y === 1) start = { x, y };
+      if (c === 'R') mkStation('reserve', x, y, 'Réserve');
+      else if (c === 'C') mkStation('cut', x, y, 'Planche');
+      else if (c === 'F') mkStation('fire', x, y, 'Feu');
+      else if (c === 'P') mkStation('prep', x, y, 'Plan de travail');
+      else if (c === 'T') mkStation('trash', x, y, 'Poubelle');
+      else if (c === 'S') mkStation('counter', x, y, 'Comptoir');
     }
   }
   // position de départ : première case '.' libre en haut à gauche

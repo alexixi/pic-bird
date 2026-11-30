@@ -145,8 +145,12 @@ body {
 }
 .cell .bar span { display: block; height: 100%; background: var(--accent); }
 .cell.fire-done .bar span { background: var(--accent2); }
+.cell.fire-warning { animation: blink 0.5s infinite alternate; }
+@keyframes blink { from { background: #ffe9c9; } to { background: #ffb0a0; } }
 .cell.fire-burnt { background: #4a3428 !important; }
 .cell.fire-burnt .sitem { filter: grayscale(1); }
+.stationRow.burn-soon { border-color: var(--red); background: #fdf0f0; animation: blink 0.5s infinite alternate; }
+.stationRow.burn-soon .sstate { color: var(--red); font-weight: 700; }
 .cell.prep-working { background: #d8f0d0; }
 
 #player {

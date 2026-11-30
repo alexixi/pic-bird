@@ -94,7 +94,7 @@ function renderKitchen() {
     if (!cell) continue;
     const itemEl = cell.querySelector('.sitem');
     const bar = cell.querySelector('.bar span');
-    cell.classList.remove('fire-done', 'fire-burnt', 'prep-working');
+    cell.classList.remove('fire-done', 'fire-burnt', 'fire-warning', 'prep-working');
     if (s.type === 'prep' && s.bowl.length && !s.item) {
       itemEl.textContent = s.bowl.map(itemEmoji).join('');
     } else {
@@ -102,7 +102,10 @@ function renderKitchen() {
     }
     bar.style.width = (s.progress * 100) + '%';
     if (s.state === 'burnt') cell.classList.add('fire-burnt');
-    else if (s.state === 'done') cell.classList.add('fire-done');
+    else if (s.state === 'done') {
+      cell.classList.add('fire-done');
+      if (s.type === 'fire' && s.progress > 0.7) cell.classList.add('fire-warning');
+    }
     else if (s.state === 'working') { if (s.type === 'prep') cell.classList.add('prep-working'); }
   }
 }
@@ -138,8 +141,16 @@ function renderStations() {
     row.className = 'stationRow ' + s.state;
     let stateTxt = 'libre';
     if (s.state === 'working') stateTxt = 'en cours ' + Math.round(s.progress * 100) + ' %';
-    else if (s.state === 'done') stateTxt = 'prêt !';
-    else if (s.state === 'burnt') stateTxt = 'brûlé 💀';
+    else if (s.state === 'done') {
+      stateTxt = 'prêt !';
+      // sur un feu : compte à rebours avant que ça brûle
+      if (s.type === 'fire') {
+        const left = Math.max(0, (1 - s.progress) * CUISTO_TIMING.BURN_TIME);
+        stateTxt += ' — brûle dans ' + left.toFixed(1) + ' s';
+        if (left < 6) row.classList.add('burn-soon');
+      }
+    }
+    else if (s.state === 'burnt') stateTxt = 'brûlé 💀 — à la poubelle';
     row.innerHTML = '<span class="sicon">' + STATION_EMOJI[s.type] + '</span>' +
       '<span><b>' + STATION_LABEL[s.type] + '</b> ' + (s.item ? itemEmoji(s.item) + ' ' + s.item : (s.bowl.length ? s.bowl.map(itemEmoji).join('') : '')) + '</span>' +
       '<span class="sstate">' + stateTxt + '</span>';
@@ -235,7 +246,9 @@ function loop(ts) {
     else if (e.type === 'tutorialDone') toast('Bien joué ! Le vrai service commence… 🔥');
     else if (e.type === 'happy') toast('Client ' + e.customer + ' parti content ! +' + e.bonus + ' bonus 🎉');
     else if (e.type === 'angry') toast('Client ' + e.customer + ' parti fâché 😡');
-    else if (e.type === 'burnt') toast('C\'est brûlé ! 🔥💀');
+    else if (e.type === 'done' && e.station && game.state.stations.find((s) => s.id === e.station && s.type === 'fire'))
+      toast('🔥 Un plat est cuit ! Récupérez-le avant qu\'il brûle');
+    else if (e.type === 'burnt') toast('C\'est brûlé ! 🔥💀 direction la poubelle');
     else if (e.type === 'gameover') onGameOver();
   }
   renderAll();

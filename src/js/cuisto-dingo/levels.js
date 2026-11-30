@@ -21,7 +21,7 @@ const CUISTO_GRID = [
   '#R..C..F.#',
   '#........#',
   '#..P..F..#',
-  '#........#',
+  '#.C......#',
   '#T....S..#',
   '##########'
 ];
@@ -75,18 +75,18 @@ const CUISTO_RECIPES = [
 const CUISTO_TIMING = {
   DT: 0.1,            // pas de temps d'une tick (s)
   MOVE_TIME: 0.25,    // durée d'un déplacement d'une case (s)
-  CUT_TIME: 2.0,      // découpe (s)
-  COOK_TIME: 3.0,     // cuisson (s)
-  BURN_TIME: 6.0,     // après cuisson, délai avant que ça brûle (s)
-  ASSEMBLE_TIME: 2.0, // assemblage d'un plat (s)
-  MAX_CUSTOMERS: 4,   // clients en attente max dans la file
-  MAX_LOST: 5,        // clients partis fâchés -> partie terminée
-  FIRST_SPAWN: 12,    // délai avant le tout premier client (s) — temps de prendre ses marques
-  BASE_SPAWN: 14,     // intervalle d'apparition d'un client au début (s)
-  MIN_SPAWN: 5,
-  BASE_PATIENCE: 75,  // patience initiale d'un client (s) — très large au début
-  MIN_PATIENCE: 22,
-  RAMP_EVERY: 45,     // montée en difficulté toutes les RAMP_EVERY s (douce)
+  CUT_TIME: 1.5,      // découpe (s)
+  COOK_TIME: 2.5,     // cuisson (s)
+  BURN_TIME: 20.0,    // après cuisson, délai avant que ça brûle (s) — large
+  ASSEMBLE_TIME: 1.5, // assemblage d'un plat (s)
+  MAX_CUSTOMERS: 3,   // clients en attente max dans la file
+  MAX_LOST: 8,        // clients partis fâchés -> partie terminée
+  FIRST_SPAWN: 20,    // délai avant le tout premier client (s) — temps de prendre ses marques
+  BASE_SPAWN: 25,     // intervalle d'apparition d'un client au début (s) — très espacé
+  MIN_SPAWN: 8,
+  BASE_PATIENCE: 120, // patience initiale d'un client (s) — très large
+  MIN_PATIENCE: 40,
+  RAMP_EVERY: 60,     // montée en difficulté toutes les RAMP_EVERY s (très douce)
   SCORE_BONUS: 10,    // bonus max pour un service rapide (patience restante)
   TUTORIAL_DISH: 'salade' // première commande (tutoriel, sans limite de temps)
 };
@@ -111,12 +111,12 @@ function cuistoRecipesAt(level) {
 
 // Intervalle d'apparition des clients à un niveau
 function cuistoSpawnAt(level) {
-  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 1.2);
+  return Math.max(CUISTO_TIMING.MIN_SPAWN, CUISTO_TIMING.BASE_SPAWN - (level - 1) * 2);
 }
 
 // Patience d'un client à un niveau
 function cuistoPatienceAt(level) {
-  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 2);
+  return Math.max(CUISTO_TIMING.MIN_PATIENCE, CUISTO_TIMING.BASE_PATIENCE - (level - 1) * 1.5);
 }
 
 // Nombre max de plats par commande à un niveau (1 à 3, croissance lente)
