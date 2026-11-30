@@ -16,13 +16,15 @@
 //   P  plan de travail (assemblage des plats)
 //   T  poubelle (jeter ce qu'on porte / vider le bol)
 //   S  comptoir (servir les clients)
+// Chaque case de sol ne touche qu'un seul poste (pas d'ambiguïté) :
+// les deux planches sont côte à côte, les deux feux aussi.
 const CUISTO_GRID = [
   '##########',
-  '#R..C..F.#',
+  '#R..CC..P#',
   '#........#',
-  '#..P..F..#',
-  '#.C......#',
-  '#T....S..#',
+  '#.....FF.#',
+  '#........#',
+  '#T..S....#',
   '##########'
 ];
 
