@@ -1,0 +1,41 @@
+{
+  "seq": 128,
+  "received_at": "2026-12-07T13:47:19.408532+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CALSt8hgk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node trace.js s21.json \"move:up; move:up; move:left; move:left; move:up; take:oeuf; move:down; move:right; move:right; move:right; move:right; interact; move:left; move:left; move:left; move:left; move:up; take:fromage; move:right; interact; wait:26; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; move:down; move:left; interact; move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" 2>&1 | grep -E \"départ|error|bump|serve|happy|pickup|assemble|start|done\" "
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node trace.js s21.json \"move:up; move:up; move:left; move:left; move:up; take:oeuf; move:down; move:right; move:right; move:right; move:right; interact; move:left; move:left; move:left; move:left; move:up; take:fromage; move:right; interact; wait:26; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; move:down; move:left; interact; move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" 2>&1 | grep -E \"départ|error|bump|serve|happy|pickup|assemble|start|done\" ",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "départ: player=(4,4) carrying=null",
+        "{\"interact\":true}      -> (6,2) carrying=-  EV: start",
+        "{\"interact\":true}      -> (3,1) carrying=-  EV: start",
+        "{\"wait\":26}            -> (3,1) carrying=-  EV: done|done",
+        "{\"interact\":true}      -> (3,1) carrying=cut_fromage  EV: pickup",
+        "{\"interact\":true}      -> (6,2) carrying=cooked_oeuf  EV: pickup",
+        "{\"interact\":true}      -> (7,1) carrying=-  EV: bowl|assemble",
+        "{\"wait\":16}            -> (7,1) carrying=-  EV: done",
+        "{\"interact\":true}      -> (7,1) carrying=dish:omelette  EV: pickup",
+        "{\"interact\":true}      -> (4,4) carrying=-  EV: serve|happy",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

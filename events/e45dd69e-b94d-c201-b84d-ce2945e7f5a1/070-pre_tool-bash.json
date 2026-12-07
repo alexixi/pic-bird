@@ -1,0 +1,18 @@
+{
+  "seq": 70,
+  "received_at": "2026-12-07T13:42:04.917320+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kxNTzgaKV",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:250\",\"seed\":11,\"stateOut\":\"/tmp/cuisto-live/s1.json\"}' > out1.json && node /tmp/cuisto-demo/render.js out1.json | tail -8 && echo \"--- journal:\" && tail -1 activity.jsonl | head -c 400"
+    }
+  }
+}

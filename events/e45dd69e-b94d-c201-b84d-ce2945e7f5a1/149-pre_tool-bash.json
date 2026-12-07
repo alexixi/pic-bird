@@ -1,0 +1,18 @@
+{
+  "seq": 149,
+  "received_at": "2026-12-07T13:48:36.733448+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OORjO6Bxf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:310\",\"stateIn\":\"/tmp/cuisto-live/s30.json\",\"stateOut\":\"/tmp/cuisto-live/s31.json\"}' > out31.json && node /tmp/cuisto-demo/render.js out31.json | tail -8 && echo \"--- page live:\" && curl -s http://localhost:8766/api/activity | python3 -c \"import json,sys; d=json.load(sys.stdin); calls=[e for e in d['entries'] if e.get('event')=='call']; print('appels MCP reçus par la page:', len(calls))\""
+    }
+  }
+}

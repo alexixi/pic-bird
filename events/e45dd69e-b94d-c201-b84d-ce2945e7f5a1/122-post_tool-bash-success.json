@@ -1,0 +1,45 @@
+{
+  "seq": 122,
+  "received_at": "2026-12-07T13:46:46.765556+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WCM0qCmec",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node trace.js s20.json \"move:left; move:left; move:up; move:up; take:tomate; move:right; move:right; move:right; move:right; move:right; interact; wait:16; interact; move:right; move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" 2>&1 | tail -14"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node trace.js s20.json \"move:left; move:left; move:up; move:up; take:tomate; move:right; move:right; move:right; move:right; move:right; interact; wait:16; interact; move:right; move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" 2>&1 | tail -14",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{\"interact\":true}      -> (6,2) carrying=-  EV: error:rien à prendre (poste fire : working)",
+        "{\"move\":\"right\"}       -> (7,2) carrying=-  EV: move",
+        "{\"move\":\"up\"}          -> (7,1) carrying=-  EV: move",
+        "{\"move\":\"right\"}       -> (7,1) carrying=-  EV: bump",
+        "{\"interact\":true}      -> (7,1) carrying=-  EV: error:rien à prendre (poste prep : idle)",
+        "{\"wait\":16}            -> (7,1) carrying=-  EV: done|spawn",
+        "{\"interact\":true}      -> (7,1) carrying=-  EV: error:rien à prendre (poste prep : idle)",
+        "{\"move\":\"down\"}        -> (7,2) carrying=-  EV: move",
+        "{\"move\":\"left\"}        -> (6,2) carrying=-  EV: move",
+        "{\"move\":\"left\"}        -> (5,2) carrying=-  EV: move",
+        "{\"move\":\"left\"}        -> (4,2) carrying=-  EV: move",
+        "{\"move\":\"down\"}        -> (4,3) carrying=-  EV: move",
+        "{\"move\":\"down\"}        -> (4,4) carrying=-  EV: move",
+        "{\"interact\":true}      -> (4,4) carrying=-  EV: error:il faut un plat pour servir",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 131,
+  "received_at": "2026-12-07T13:47:28.730836+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DLT2qcnUz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && S=\"move:up; move:up; move:left; move:left; move:up; take:oeuf; move:down; move:right; move:right; move:right; move:right; interact; move:left; move:left; move:left; move:left; move:up; take:fromage; move:right; interact; wait:26; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; move:down; move:left; interact; move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" && node trace.js s22.json \"$S\" 2>&1 | grep -cE \"error|bump\" && node trace.js s22.json \"$S\" 2>&1 | grep -E \"serve|happy\" && node mcp-call.js picbird_cuisto_play \"{\\\"script\\\":\\\"$S\\\",\\\"stateIn\\\":\\\"/tmp/cuisto-live/s22.json\\\",\\\"stateOut\\\":\\\"/tmp/cuisto-live/s23.json\\\"}\" > out23.json && node /tmp/cuisto-demo/render.js out23.json | tail -6"
+    }
+  }
+}

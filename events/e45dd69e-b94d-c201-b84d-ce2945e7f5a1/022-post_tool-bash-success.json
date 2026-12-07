@@ -1,0 +1,48 @@
+{
+  "seq": 22,
+  "received_at": "2026-12-07T13:35:48.637701+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IL2I8qaDy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"step(action)\\|function step\\|interact\\|take\\|move\" /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/engine.js | head -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"step(action)\\|function step\\|interact\\|take\\|move\" /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/engine.js | head -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "8:   game.step(action) fait avancer la simulation d'une tick (DT)",
+        "9:   action = { move: 'up'|'down'|'left'|'right' }   (déplace d'une case)",
+        "10:          | { take: 'tomate' }                    (à la réserve : prend un cru)",
+        "11:          | { interact: true }                    (action contextuelle au poste)",
+        "161:    ev('move', { dir });",
+        "171:    ev('take', { item: 'raw_' + item });",
+        "223:    if (adj.type === 'reserve') { ev('error', { msg: 'utilise take:<ingrédient>' }); return; }",
+        "268:  function step(action) {",
+        "273:    if (action.move) doMove(action.move);",
+        "274:    if (action.take) doTake(action.take);",
+        "275:    if (action.interact) doInteract();",
+        "404:  const goTo = (s) => ({ move: stepToward(p, s.x, s.y, parsed) });",
+        "418:      return { interact: true };",
+        "428:    if (adj && adj.id === done.id) return { interact: true };",
+        "450:    if (precDone) return adj && adj.id === precDone.id ? { interact: true } : goTo(precDone);",
+        "461:  if (adjType === 'reserve') return { take: need.item };",
+        "511:function stepToward(p, tx, ty, parsed) {",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 17,
+  "received_at": "2026-12-07T13:35:23.611317+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HAeV5eeej",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"keydown\\|Arrow\\|Space\\|' '\\|e.key\\|case '\" /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -30; echo ====; sed -n '/addEventListener(.keydown/,/^}/p' /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -60"
+    }
+  }
+}

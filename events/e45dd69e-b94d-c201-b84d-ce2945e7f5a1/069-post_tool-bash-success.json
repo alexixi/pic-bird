@@ -1,0 +1,35 @@
+{
+  "seq": 69,
+  "received_at": "2026-12-07T13:42:00.605799+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SccZsSxov",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && rm -f /tmp/cuisto-live/activity.jsonl /tmp/cuisto-live/save.json && (nohup node cli/mcp-live.js --port 8766 --log /tmp/cuisto-live/activity.jsonl > /tmp/cuisto-live/server.log 2>&1 &) && sleep 1 && curl -s http://localhost:8766/api/activity | head -c 300; echo; cat /tmp/cuisto-live/server.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && rm -f /tmp/cuisto-live/activity.jsonl /tmp/cuisto-live/save.json && (nohup node cli/mcp-live.js --port 8766 --log /tmp/cuisto-live/activity.jsonl > /tmp/cuisto-live/server.log 2>&1 &) && sleep 1 && curl -s http://localhost:8766/api/activity | head -c 300; echo; cat /tmp/cuisto-live/server.log",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{\"log\":\"/tmp/cuisto-live/activity.jsonl\",\"count\":0,\"entries\":[]}",
+        "Pic'Bird MCP live — http://localhost:8766",
+        "Journal surveillé : /tmp/cuisto-live/activity.jsonl (rempli automatiquement par cli/mcp.js quand un agent joue)",
+        "Astuce : dans un autre terminal, lancez un agent MCP, ex. : node cli/agent-demo.js ou votre client MCP sur node cli/mcp.js",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

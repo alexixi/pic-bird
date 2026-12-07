@@ -1,0 +1,35 @@
+{
+  "seq": 79,
+  "received_at": "2026-12-07T13:42:20.586367+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Xh1yZYokF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"move:down; move:left; move:left; move:left; move:left; move:up; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; wait:16; interact\",\"stateIn\":\"/tmp/cuisto-live/s4.json\",\"stateOut\":\"/tmp/cuisto-live/s5.json\"}' > out5.json && node /tmp/cuisto-demo/render.js out5.json | grep -E \"moi|HUD|évén\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"move:down; move:left; move:left; move:left; move:left; move:up; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; wait:16; interact\",\"stateIn\":\"/tmp/cuisto-live/s4.json\",\"stateOut\":\"/tmp/cuisto-live/s5.json\"}' > out5.json && node /tmp/cuisto-demo/render.js out5.json | grep -E \"moi|HUD|évén\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "légende: J=moi  R=réserve C=planche F=feu P=assemblage T=poubelle S=comptoir  * = prêt !  ! = brûlé  minuscule = en cours",
+        "moi: (7,1)  en main: dish:salade",
+        "HUD: score=0 servis=0 perdus=0/8 t=32.8s niveau=tuto",
+        "événements: pickup:dish:salade",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

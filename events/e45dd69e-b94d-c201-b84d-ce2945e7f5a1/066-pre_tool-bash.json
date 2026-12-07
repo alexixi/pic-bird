@@ -1,0 +1,48 @@
+{
+  "seq": 66,
+  "received_at": "2026-12-07T13:41:56.614353+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Mm3lnGnvC",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "mkdir -p /tmp/cuisto-live && cat > /tmp/cuisto-live/mcp-call.js <<'EOF'",
+        "// Mini client MCP stdio : un tools/call par invocation.",
+        "// usage: node mcp-call.js <tool> '<json arguments>'",
+        "const { spawn } = require('child_process');",
+        "const path = require('path');",
+        "const ROOT = '/home/matheline/Documents/Semestre9/Agentique/pic-bird';",
+        "const tool = process.argv[2];",
+        "const args = JSON.parse(process.argv[3] || '{}');",
+        "const env = Object.assign({}, process.env, {",
+        "  PICBIRD_MCP_LOG: '/tmp/cuisto-live/activity.jsonl',",
+        "  PICBIRD_SAVE: '/tmp/cuisto-live/save.json'",
+        "});",
+        "const p = spawn('node', [path.join(ROOT, 'cli', 'mcp.js')], { env, stdio: ['pipe', 'pipe', 'inherit'] });",
+        "let buf = '';",
+        "p.stdout.on('data', (d) => {",
+        "  buf += d;",
+        "  let i;",
+        "  while ((i = buf.indexOf('\\n')) >= 0) {",
+        "    const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);",
+        "    if (!line) continue;",
+        "    let msg; try { msg = JSON.parse(line); } catch (e) { continue; }",
+        "    if (msg.id === 2) { console.log(msg.result.content[0].text); p.stdin.end(); }",
+        "  }",
+        "});",
+        "p.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'live-demo', version: '0.1' } } }) + '\\n');",
+        "p.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\\n');",
+        "p.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: tool, arguments: args } }) + '\\n');",
+        "EOF",
+        "echo ok"
+      ]
+    }
+  }
+}

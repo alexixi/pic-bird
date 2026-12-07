@@ -1,0 +1,41 @@
+{
+  "seq": 162,
+  "received_at": "2026-12-07T13:51:09.164192+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gI0L1eIUA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && ls events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/ | head -8 && ls events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/ | wc -l && du -sh events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && ls events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/ | head -8 && ls events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/ | wc -l && du -sh events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "001-pre_tool-bash.json",
+        "002-pre_tool-read.json",
+        "003-post_tool-read-success.json",
+        "004-post_tool-bash-success.json",
+        "005-pre_tool-bash.json",
+        "006-pre_tool-bash.json",
+        "007-post_tool-bash-success.json",
+        "008-post_tool-bash-success.json",
+        "161",
+        "764K\tevents/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

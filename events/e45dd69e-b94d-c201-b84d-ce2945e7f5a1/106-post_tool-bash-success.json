@@ -1,0 +1,38 @@
+{
+  "seq": 106,
+  "received_at": "2026-12-07T13:44:37.707261+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RmNezisBM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:340\",\"stateIn\":\"/tmp/cuisto-live/s15.json\",\"stateOut\":\"/tmp/cuisto-live/s16.json\"}' > out16.json && node /tmp/cuisto-demo/render.js out16.json | tail -7"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:340\",\"stateIn\":\"/tmp/cuisto-live/s15.json\",\"stateOut\":\"/tmp/cuisto-live/s16.json\"}' > out16.json && node /tmp/cuisto-demo/render.js out16.json | tail -7",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  S0  Comptoir         état=idle     progress=0%  ",
+        "moi: (4,4)  en main: rien",
+        "clients:",
+        "  #5 commande: 🥗 Salade  patience: 89.3",
+        "  #6 commande: 🍳 Omelette  patience: 117.1",
+        "HUD: score=83 servis=4 perdus=0/8 t=170.1s niveau=2",
+        "événements: spawn | spawn",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

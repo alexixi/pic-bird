@@ -1,0 +1,18 @@
+{
+  "seq": 45,
+  "received_at": "2026-12-07T13:37:34.962154+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XAYcLuZFL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js cuisto play --script \"move:left; move:left; move:left; move:left; move:up; take:fromage; move:right; interact; wait:26\" --save /tmp/cuisto-demo/save.json --state-in /tmp/cuisto-demo/s8.json --state-out /tmp/cuisto-demo/s9.json --json > /tmp/cuisto-demo/out9.json && node /tmp/cuisto-demo/render.js /tmp/cuisto-demo/out9.json"
+    }
+  }
+}

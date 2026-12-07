@@ -1,0 +1,55 @@
+{
+  "seq": 52,
+  "received_at": "2026-12-07T13:38:30.511654+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gLF3qDxME",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js cuisto play --script \"move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" --save /tmp/cuisto-demo/save.json --state-in /tmp/cuisto-demo/s11.json --state-out /tmp/cuisto-demo/s12.json --json > /tmp/cuisto-demo/out12.json && node /tmp/cuisto-demo/render.js /tmp/cuisto-demo/out12.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js cuisto play --script \"move:up; move:right; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\" --save /tmp/cuisto-demo/save.json --state-in /tmp/cuisto-demo/s11.json --state-out /tmp/cuisto-demo/s12.json --json > /tmp/cuisto-demo/out12.json && node /tmp/cuisto-demo/render.js /tmp/cuisto-demo/out12.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "   0 1 2 3 4 5 6 7 8 9",
+        "0  # # # # # # # # # #",
+        "1  # R . . C C . . P #",
+        "2  # . . . . . . . . #",
+        "3  # . . . . . F F . #",
+        "4  # . . . J . . . . #",
+        "5  # T . . S . . . . #",
+        "6  # # # # # # # # # #",
+        "   0 1 2 3 4 5 6 7 8 9",
+        "légende: J=moi  R=réserve C=planche F=feu P=assemblage T=poubelle S=comptoir  * = prêt !  ! = brûlé  minuscule = en cours",
+        "postes:",
+        "  R0  Réserve          état=idle     progress=0%  ",
+        "  C0  Planche          état=idle     progress=0%  ",
+        "  C1  Planche          état=idle     progress=0%  ",
+        "  P0  Plan de travail  état=idle     progress=0%  ",
+        "  F0  Feu              état=idle     progress=0%  ",
+        "  F1  Feu              état=idle     progress=0%  ",
+        "  T0  Poubelle         état=idle     progress=0%  ",
+        "  S0  Comptoir         état=idle     progress=0%  ",
+        "moi: (4,4)  en main: rien",
+        "clients:",
+        "  aucun",
+        "HUD: score=49 servis=2 perdus=0/8 t=69.8s niveau=1",
+        "événements: serve:omelette | happy",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

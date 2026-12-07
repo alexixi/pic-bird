@@ -1,0 +1,57 @@
+{
+  "seq": 19,
+  "received_at": "2026-12-07T13:35:23.843942+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HAeV5eeej",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"keydown\\|Arrow\\|Space\\|' '\\|e.key\\|case '\" /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -30; echo ====; sed -n '/addEventListener(.keydown/,/^}/p' /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -60"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"keydown\\|Arrow\\|Space\\|' '\\|e.key\\|case '\" /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -30; echo ====; sed -n '/addEventListener(.keydown/,/^}/p' /home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/cuisto-dingo/game.js | head -60",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "155:      '<span><b>' + STATION_LABEL[s.type] + '</b> ' + (s.item ? itemEmoji(s.item) + ' ' + s.item : (s.bowl.length ? s.bowl.map(itemEmoji).join('') : '')) + '</span>' +",
+        "173:    }).join(' ');",
+        "174:    div.innerHTML = '<span class=\"rname\">' + r.emoji + ' ' + r.nom + '</span>' +",
+        "201:    ? 'En main : ' + itemEmoji(st.player.carrying) + ' ' + st.player.carrying",
+        "240:        return r ? r.emoji + ' ' + r.nom : d;",
+        "271:  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',",
+        "273:  w: 'up', ArrowUp2: 'up', S: 'down', Q: 'left', D: 'right', W: 'up'",
+        "277:document.addEventListener('keydown', (e) => {",
+        "279:  const k = e.key;",
+        "280:  if (k === ' ') { e.preventDefault(); game.step({ interact: true }); renderAll(); return; }",
+        "====",
+        "document.addEventListener('keydown', (e) => {",
+        "  if (!running || paused || !game || game.state.over) return;",
+        "  const k = e.key;",
+        "  if (k === ' ') { e.preventDefault(); game.step({ interact: true }); renderAll(); return; }",
+        "  const dir = DIR_KEYS[k] || DIR_KEYS[k.length === 1 ? k.toLowerCase() : k];",
+        "  if (dir && moveCooldown <= 0) {",
+        "    game.step({ move: dir });",
+        "    moveCooldown = CUISTO_TIMING.MOVE_TIME;",
+        "    renderAll();",
+        "    e.preventDefault();",
+        "  }",
+        "  // raccourcis ingrédient : la touche indiquée dans le panneau latéral",
+        "  const item = CUISTO_KEYMAP[k.length === 1 ? k.toLowerCase() : k];",
+        "  if (item) { game.step({ take: item }); renderAll(); }",
+        "});",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

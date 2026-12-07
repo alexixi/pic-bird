@@ -1,0 +1,41 @@
+{
+  "seq": 71,
+  "received_at": "2026-12-07T13:42:05.310710+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kxNTzgaKV",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:250\",\"seed\":11,\"stateOut\":\"/tmp/cuisto-live/s1.json\"}' > out1.json && node /tmp/cuisto-demo/render.js out1.json | tail -8 && echo \"--- journal:\" && tail -1 activity.jsonl | head -c 400"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node mcp-call.js picbird_cuisto_play '{\"script\":\"wait:250\",\"seed\":11,\"stateOut\":\"/tmp/cuisto-live/s1.json\"}' > out1.json && node /tmp/cuisto-demo/render.js out1.json | tail -8 && echo \"--- journal:\" && tail -1 activity.jsonl | head -c 400",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  F1  Feu              état=idle     progress=0%  ",
+        "  T0  Poubelle         état=idle     progress=0%  ",
+        "  S0  Comptoir         état=idle     progress=0%  ",
+        "moi: (2,1)  en main: rien",
+        "clients:",
+        "  #1 commande: 🥗 Salade  patience: ∞ (tuto, ∞)",
+        "HUD: score=0 servis=0 perdus=0/8 t=25s niveau=tuto",
+        "événements: spawn",
+        "--- journal:",
+        "{\"ts\":\"2026-12-07T13:42:05.077Z\",\"event\":\"session_end\"}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
