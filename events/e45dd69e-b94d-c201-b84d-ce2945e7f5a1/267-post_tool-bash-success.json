@@ -1,0 +1,46 @@
+{
+  "seq": 267,
+  "received_at": "2026-12-07T14:29:09.134258+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hnaHClZrH",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node --test tests/ 2>&1 | tail -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node --test tests/ 2>&1 | tail -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  failureType: 'testCodeFailure'",
+        "  exitCode: 1",
+        "  signal: ~",
+        "  error: 'test failed'",
+        "  code: 'ERR_TEST_FAILURE'",
+        "  ...",
+        "1..1",
+        "# tests 1",
+        "# suites 0",
+        "# pass 0",
+        "# fail 1",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 43.86217",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

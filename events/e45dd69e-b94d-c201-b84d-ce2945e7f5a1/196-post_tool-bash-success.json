@@ -1,0 +1,40 @@
+{
+  "seq": 196,
+  "received_at": "2026-12-07T14:11:22.522192+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "R3OEaishZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && cp nout3.json n3.out.json && node drive.js /tmp/cuisto-live/n3.json 8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && cp nout3.json n3.out.json && node drive.js /tmp/cuisto-live/n3.json 8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "t=43.5 aucun client, j'attends encore",
+        "t=53.5 aucun client, j'attends encore",
+        "client #2 omelette -> score=49 servis=2 perdus=0 t=71.9s [serve|happy]",
+        "t=81.9 aucun client, j'attends encore",
+        "client #3 omelette -> score=78 servis=3 perdus=0 t=100.3s [serve|happy]",
+        "t=110.3 aucun client, j'attends encore",
+        "client #4 omelette -> score=107 servis=4 perdus=0 t=128.7s [serve|happy]",
+        "t=138.7 aucun client, j'attends encore",
+        "état final: /tmp/cuisto-live/n14.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

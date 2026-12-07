@@ -1,0 +1,40 @@
+{
+  "seq": 198,
+  "received_at": "2026-12-07T14:11:41.314355+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RjkyEMXfG",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && node drive.js /tmp/cuisto-live/n14.json 10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && node drive.js /tmp/cuisto-live/n14.json 10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "client #5 omelette -> score=136 servis=5 perdus=0 t=157.1s [serve|happy]",
+        "t=167.1 aucun client, j'attends encore",
+        "client #6 omelette -> score=165 servis=6 perdus=0 t=185.5s [serve|happy]",
+        "t=195.5 aucun client, j'attends encore",
+        "client #7 soupe -> score=189 servis=7 perdus=0 t=213.7s [serve|happy]",
+        "t=223.7 aucun client, j'attends encore",
+        "t=233.7 aucun client, j'attends encore",
+        "recette inconnue du driver: burger - je m'arrête là",
+        "état final: /tmp/cuisto-live/n25.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

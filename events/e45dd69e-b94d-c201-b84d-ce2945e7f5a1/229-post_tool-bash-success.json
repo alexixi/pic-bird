@@ -1,0 +1,58 @@
+{
+  "seq": 229,
+  "received_at": "2026-12-07T14:25:14.770703+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ztIfkaTRq",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "const lv = ctx.PARKING_LEVELS[10];",
+        "const spec = ctx.CAR_SPECS[lv.car];",
+        "const spot = lv.spots[lv.target];",
+        "// canPark possible pour la voiture du niveau, garée au centre de la place ?",
+        "const car = { x: spot.x, y: spot.y, angle: spot.angle, speed: 0, L: spec.L, W: spec.W };",
+        "console.log('canPark théorique niveau 10:', runIn(ctx, 'canPark(' + JSON.stringify(car) + ', ' + JSON.stringify(spot) + ')'));",
+        "\" && echo \"--- auto niveau 10:\" && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\" ; echo \"--- solve niveau 10 (60s):\" && timeout 150 node cli/picbird.js parking solve 10 --max-time 60 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "const lv = ctx.PARKING_LEVELS[10];",
+        "const spec = ctx.CAR_SPECS[lv.car];",
+        "const spot = lv.spots[lv.target];",
+        "// canPark possible pour la voiture du niveau, garée au centre de la place ?",
+        "const car = { x: spot.x, y: spot.y, angle: spot.angle, speed: 0, L: spec.L, W: spec.W };",
+        "console.log('canPark théorique niveau 10:', runIn(ctx, 'canPark(' + JSON.stringify(car) + ', ' + JSON.stringify(spot) + ')'));",
+        "\" && echo \"--- auto niveau 10:\" && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\" ; echo \"--- solve niveau 10 (60s):\" && timeout 150 node cli/picbird.js parking solve 10 --max-time 60 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "canPark théorique niveau 10: true",
+        "--- auto niveau 10:",
+        "success: False | time: 60 | shocks: 0",
+        "--- solve niveau 10 (60s):",
+        "success: False | time: 6.2 | shocks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

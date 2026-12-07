@@ -1,0 +1,44 @@
+{
+  "seq": 251,
+  "received_at": "2026-12-07T14:28:06.172813+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5YyiXqYUQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('auto niveau 10 (berline) -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\" && node cli/picbird.js parking levels"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('auto niveau 10 (berline) -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\" && node cli/picbird.js parking levels",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "auto niveau 10 (berline) -> success: True | time: 6.4 | shocks: 0",
+        "Parking Panic — 11 niveau(x) (objectif : 5 réussis)",
+        "  0. Première place — Citadine, 4 voitures garées, trafic 0",
+        "  1. Entre deux voitures — Citadine, 4 voitures garées, trafic 0",
+        "  2. Créneau tranquille — Citadine, 4 voitures garées, trafic 0",
+        "  3. Bataille serrée — Berline, 5 voitures garées, trafic 0",
+        "  4. Parking en épi — Berline, 4 voitures garées, trafic 1",
+        "  5. Rue passante — Break, 4 voitures garées, trafic 1",
+        "  6. Créneau sous pression — Break, 4 voitures garées, trafic 2",
+        "  7. Le boss du parking — Utilitaire, 4 voitures garées, trafic 3",
+        "  8. Épi serré — Break, 2 voitures garées, trafic 1",
+        "  9. Créneau éclair — Citadine, 4 voitures garées, trafic 1",
+        "  10. Box exigu — Berline, 4 voitures garées, trafic 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

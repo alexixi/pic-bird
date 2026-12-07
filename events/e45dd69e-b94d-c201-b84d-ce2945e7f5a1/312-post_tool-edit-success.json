@@ -1,0 +1,45 @@
+{
+  "seq": 312,
+  "received_at": "2026-12-07T14:42:05.200085+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "zcK7oYdKz",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/render.js",
+      "new_string": [
+        "  } else if (b.kind === 'pillar') {",
+        "    // pilier béton (parking souterrain) : carré avec ombre portée",
+        "    c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(x + 4, y + 5, w, h);",
+        "    c.fillStyle = '#565a66'; c.fillRect(x, y, w, h);",
+        "    c.strokeStyle = '#2e3038'; c.lineWidth = 2.5; c.strokeRect(x + 1, y + 1, w - 2, h - 2);",
+        "    c.fillStyle = '#6a6f7d'; c.fillRect(x + 4, y + 4, w - 8, 6);",
+        "    // bande réfléchissante jaune en pied de pilier",
+        "    c.fillStyle = '#d9b23a'; c.fillRect(x, y + h - 5, w, 5);",
+        "  } else { // grass / défaut",
+        "    c.fillStyle = '#5d7a4c'; c.fillRect(x, y, w, h);",
+        "  }",
+        "}"
+      ],
+      "old_string": [
+        "  } else { // grass / défaut",
+        "    c.fillStyle = '#5d7a4c'; c.fillRect(x, y, w, h);",
+        "  }",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/render.js",
+      "lines_changed": 12,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

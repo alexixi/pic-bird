@@ -1,0 +1,44 @@
+{
+  "seq": 353,
+  "received_at": "2026-12-07T14:44:42.114891+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "e5cRzKoKV",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node --test \"tests/**/*.test.js\" 2>&1 | grep -E \"^# (tests|pass|fail)|not ok\" && echo ==== && node cli/picbird.js parking levels | tail -5 && echo ==== && node cli/picbird.js parking state 11 --json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('niveau:', d['name']); print('piétons:', d['pedestrians']); print('cible:', d['spot'])\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node --test \"tests/**/*.test.js\" 2>&1 | grep -E \"^# (tests|pass|fail)|not ok\" && echo ==== && node cli/picbird.js parking levels | tail -5 && echo ==== && node cli/picbird.js parking state 11 --json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('niveau:', d['name']); print('piétons:', d['pedestrians']); print('cible:', d['spot'])\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "# tests 73",
+        "# pass 73",
+        "# fail 0",
+        "====",
+        "  7. Le boss du parking — Utilitaire, 4 voitures garées, trafic 3, piétons 0",
+        "  8. Épi serré — Break, 2 voitures garées, trafic 1, piétons 0",
+        "  9. Créneau éclair — Citadine, 4 voitures garées, trafic 1, piétons 0",
+        "  10. Box exigu — Berline, 4 voitures garées, trafic 0, piétons 0",
+        "  11. Parking souterrain — Break, 2 voitures garées, trafic 1, piétons 3",
+        "====",
+        "niveau: Parking souterrain",
+        "piétons: [{'path': [[140, 430], [1160, 430]], 'speed': 22, 'loop': True, 'phase': 0.25, 'color': '#4a90d9'}, {'path': [[1160, 430], [140, 430]], 'speed': 20, 'loop': True, 'phase': 0.75, 'color': '#d9a13a'}, {'path': [[1100, 140], [1100, 780]], 'speed': 18, 'loop': True, 'phase': 0.5, 'color': '#5f8f5a'}]",
+        "cible: {'x': 700, 'y': 190, 'w': 68, 'h': 40, 'angle': 1.5707963267948966}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

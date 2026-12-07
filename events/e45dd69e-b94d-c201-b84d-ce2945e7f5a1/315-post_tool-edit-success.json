@@ -1,0 +1,27 @@
+{
+  "seq": 315,
+  "received_at": "2026-12-07T14:42:40.432690+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "25LX6Ol4j",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/game.js",
+      "new_string": "  drawGame(ctx, CW, CH, { level, player, traffic, pedestrians: sim ? sim.pedestrians : [], parkT, flash, inp });",
+      "old_string": "  drawGame(ctx, CW, CH, { level, player, traffic, parkT, flash, inp });"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/game.js",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "seq": 334,
+  "received_at": "2026-12-07T14:44:02.943540+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "I37pYUxoh",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/mcp-live.js",
+      "old_string": [
+        "    traffic: sim.traffic.filter((tr) => tr.active !== false)",
+        "      .map((tr) => ({ x: Math.round(tr.x), y: Math.round(tr.y), angle: Math.round(tr.angle * 100) / 100 }))",
+        "  });"
+      ],
+      "new_string": [
+        "    traffic: sim.traffic.filter((tr) => tr.active !== false)",
+        "      .map((tr) => ({ x: Math.round(tr.x), y: Math.round(tr.y), angle: Math.round(tr.angle * 100) / 100 })),",
+        "    peds: (sim.pedestrians || []).filter((p) => p.active !== false)",
+        "      .map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), angle: Math.round(p.angle * 100) / 100, scared: p.scared > 0 }))",
+        "  });"
+      ]
+    }
+  }
+}

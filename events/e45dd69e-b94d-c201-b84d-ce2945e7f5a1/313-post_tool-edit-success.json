@@ -1,0 +1,45 @@
+{
+  "seq": 313,
+  "received_at": "2026-12-07T14:42:05.249561+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "OGsQRNYEy",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/render.js",
+      "new_string": [
+        "  // circulation",
+        "  for (const t of S.traffic) {",
+        "    if (t.active) {",
+        "      drawCar(c, t.x, t.y, t.angle, t.spec.L, t.spec.W, { color: t.def.color, braking: t.braking, angry: t.angry });",
+        "    }",
+        "  }",
+        "  // piétons",
+        "  for (const p of S.pedestrians || []) {",
+        "    if (p.active) drawPedestrian(c, p);",
+        "  }"
+      ],
+      "old_string": [
+        "  // circulation",
+        "  for (const t of S.traffic) {",
+        "    if (t.active) {",
+        "      drawCar(c, t.x, t.y, t.angle, t.spec.L, t.spec.W, { color: t.def.color, braking: t.braking, angry: t.angry });",
+        "    }",
+        "  }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/render.js",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

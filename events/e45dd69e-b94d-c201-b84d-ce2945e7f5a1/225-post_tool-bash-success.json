@@ -1,0 +1,37 @@
+{
+  "seq": 225,
+  "received_at": "2026-12-07T14:24:29.217841+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HE0zRblbq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for n in 8 10; do echo \"--- auto niveau $n:\"; node cli/picbird.js parking auto $n --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'), '| script:', (d.get('script') or '')[:70])\"; done; echo \"--- solve niveau 9:\"; timeout 120 node cli/picbird.js parking solve 9 --max-time 60 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'), '| script:', (d.get('script') or '')[:70])\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for n in 8 10; do echo \"--- auto niveau $n:\"; node cli/picbird.js parking auto $n --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'), '| script:', (d.get('script') or '')[:70])\"; done; echo \"--- solve niveau 9:\"; timeout 120 node cli/picbird.js parking solve 9 --max-time 60 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'), '| script:', (d.get('script') or '')[:70])\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "--- auto niveau 8:",
+        "success: True | time: 8.5 | shocks: 0 | script: 1.78:up+left; 0.47:up; 0.10:up+right; 0.12:up; 0.07:up+right; 0.08:up;",
+        "--- auto niveau 10:",
+        "success: False | time: 60 | shocks: 0 | script: 1.98:up+right; 1.03:up; 0.08:up+left; 0.10:up; 0.07:up+left; 0.07:up; ",
+        "--- solve niveau 9:",
+        "success: False | time: 5 | shocks: 1 | script: 0.25:up+left; 0.25:up+left; 0.25:up+left; 0.25:up+left; 0.25:up+right;",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "seq": 223,
+  "received_at": "2026-12-07T14:24:16.845766+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "95kZByrQl",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "console.log('nb niveaux:', ctx.PARKING_LEVELS.length);",
+        "for (const [i, lv] of ctx.PARKING_LEVELS.entries()) {",
+        "  const spec = ctx.CAR_SPECS[lv.car];",
+        "  const start = { x: lv.start.x, y: lv.start.y, angle: lv.start.angle, speed: 0, L: spec.L, W: spec.W };",
+        "  const impact = runIn(ctx, 'collideStatic(' + JSON.stringify(start) + ', ' + JSON.stringify(lv) + ')');",
+        "  const spot = lv.spots[lv.target];",
+        "  const spotCar = { x: spot.x, y: spot.y, angle: spot.angle, L: Math.max(spot.w, spot.h), W: Math.min(spot.w, spot.h) };",
+        "  let blocked = 0;",
+        "  for (const p of lv.parked) {",
+        "    const r = runIn(ctx, 'satCollide(' + JSON.stringify(spotCar) + ', ' + JSON.stringify(p) + ')');",
+        "    if (r) blocked++;",
+        "  }",
+        "  const inWorld = spot.x > 60 && spot.x < lv.world.w - 60 && spot.y > 60 && spot.y < lv.world.h - 60;",
+        "  console.log(i, lv.name.padEnd(22), 'startImpact=' + impact, 'cibleBloquée=' + blocked, 'cibleDansMonde=' + inWorld);",
+        "}",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "console.log('nb niveaux:', ctx.PARKING_LEVELS.length);",
+        "for (const [i, lv] of ctx.PARKING_LEVELS.entries()) {",
+        "  const spec = ctx.CAR_SPECS[lv.car];",
+        "  const start = { x: lv.start.x, y: lv.start.y, angle: lv.start.angle, speed: 0, L: spec.L, W: spec.W };",
+        "  const impact = runIn(ctx, 'collideStatic(' + JSON.stringify(start) + ', ' + JSON.stringify(lv) + ')');",
+        "  const spot = lv.spots[lv.target];",
+        "  const spotCar = { x: spot.x, y: spot.y, angle: spot.angle, L: Math.max(spot.w, spot.h), W: Math.min(spot.w, spot.h) };",
+        "  let blocked = 0;",
+        "  for (const p of lv.parked) {",
+        "    const r = runIn(ctx, 'satCollide(' + JSON.stringify(spotCar) + ', ' + JSON.stringify(p) + ')');",
+        "    if (r) blocked++;",
+        "  }",
+        "  const inWorld = spot.x > 60 && spot.x < lv.world.w - 60 && spot.y > 60 && spot.y < lv.world.h - 60;",
+        "  console.log(i, lv.name.padEnd(22), 'startImpact=' + impact, 'cibleBloquée=' + blocked, 'cibleDansMonde=' + inWorld);",
+        "}",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "nb niveaux: 11",
+        "0 Première place         startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "1 Entre deux voitures    startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "2 Créneau tranquille     startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "3 Bataille serrée        startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "4 Parking en épi         startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "5 Rue passante           startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "6 Créneau sous pression  startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "7 Le boss du parking     startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "8 Épi serré              startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "9 Créneau éclair         startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        "10 Box exigu              startImpact=0 cibleBloquée=0 cibleDansMonde=true",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "seq": 375,
+  "received_at": "2026-12-07T14:46:11.178819+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pSOm9H1f5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && timeout 280 node cli/agent-demo.js --fresh 2>&1 | tail -8 && git status --short | grep -v \"^?? events/\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && timeout 280 node cli/agent-demo.js --fresh 2>&1 | tail -8 && git status --short | grep -v \"^?? events/\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== état final ===",
+        "parcours :",
+        "  Catch Bird — REUSSI — Record 120 pts · 1 photo",
+        "  Plan de Table — REUSSI — Niveaux réussis 3/3 · meilleure ambiance 92 %",
+        "  Parking Panic — REUSSI — Niveaux réussis 5/12",
+        "  Cuisto Dingo — débloqué — Aucune partie pour le moment (objectif 150 pts)",
+        "",
+        "Parcours non terminé (voir ci-dessus).",
+        " M cli/core.js",
+        " M cli/mcp-live.html",
+        " M cli/mcp-live.js",
+        " M cli/picbird.js",
+        " M src/js/parking-panic/game.js",
+        " M src/js/parking-panic/levels.js",
+        " M src/js/parking-panic/render.js",
+        " M src/js/parking-panic/sim.js",
+        " M src/js/parking-panic/traffic.js",
+        " M tests/cli.test.js",
+        " M tests/parking-panic.test.js",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

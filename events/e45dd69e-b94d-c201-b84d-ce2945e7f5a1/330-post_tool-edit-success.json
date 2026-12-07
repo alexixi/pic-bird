@@ -1,0 +1,27 @@
+{
+  "seq": 330,
+  "received_at": "2026-12-07T14:43:54.341453+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "qqGaFVVcV",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/picbird.js",
+      "new_string": "      else console.log('  ' + n.index + '. ' + n.name + ' — ' + n.carNom + ', ' + n.voituresGarees + ' voitures garées, trafic ' + n.trafic + ', piétons ' + (n.pietons || 0));",
+      "old_string": "      else console.log('  ' + n.index + '. ' + n.name + ' — ' + n.carNom + ', ' + n.voituresGarees + ' voitures garées, trafic ' + n.trafic);"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/picbird.js",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

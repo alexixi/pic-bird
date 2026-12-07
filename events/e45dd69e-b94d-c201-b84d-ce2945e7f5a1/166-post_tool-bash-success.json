@@ -1,0 +1,37 @@
+{
+  "seq": 166,
+  "received_at": "2026-12-07T13:51:19.909309+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Mjyz8EmxM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && git push origin main 2>&1 && git rev-list --count origin/main..main && git status --short | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && git push origin main 2>&1 && git rev-list --count origin/main..main && git status --short | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "X11 forwarding request failed on channel 0\r",
+        "To github.com:alexixi/pic-bird.git",
+        "   c28b2ba..d206976  main -> main",
+        "0",
+        "?? events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/164-post_tool-bash-success.json",
+        "?? events/e45dd69e-b94d-c201-b84d-ce2945e7f5a1/165-pre_tool-bash.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

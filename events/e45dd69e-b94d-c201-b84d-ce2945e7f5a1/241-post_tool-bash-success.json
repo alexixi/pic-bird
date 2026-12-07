@@ -1,0 +1,73 @@
+{
+  "seq": 241,
+  "received_at": "2026-12-07T14:26:54.225558+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vCCDnkgMu",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const core = require('./cli/core.js');",
+        "const vm = require('vm');",
+        "function testVariant(mut, label) {",
+        "  const ctx = core.loadParking({ seed: 1 });",
+        "  const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "  mut(lv);",
+        "  ctx.PARKING_LEVELS[10] = lv;",
+        "  const res = vm.runInContext('__autopilot(10, { maxTime: 60 })', ctx);",
+        "  const sim = ctx.createSim(lv);",
+        "  core.runScript(sim, core.parseScript(res.script));",
+        "  console.log(label.padEnd(46), '-> success:', sim.success, '| time:', sim.time.toFixed(1), '| shocks:', sim.shocks);",
+        "}",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2; lv.parked[1].angle = Math.PI/2; }, 'parked droites');",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2+0.06; lv.parked[1].angle = Math.PI/2-0.06; }, 'parked +-0.06');",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2+0.12; lv.parked[1].angle = Math.PI/2-0.14; lv.spots[1].h = 56; }, 'angles actuels + h=56');",
+        "testVariant(lv => { lv.parked[0].x = 580; lv.parked[1].x = 720; lv.parked[0].angle = Math.PI/2+0.12; lv.parked[1].angle = Math.PI/2-0.14; }, 'parked écartées (580/720), angles gardés');",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const core = require('./cli/core.js');",
+        "const vm = require('vm');",
+        "function testVariant(mut, label) {",
+        "  const ctx = core.loadParking({ seed: 1 });",
+        "  const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "  mut(lv);",
+        "  ctx.PARKING_LEVELS[10] = lv;",
+        "  const res = vm.runInContext('__autopilot(10, { maxTime: 60 })', ctx);",
+        "  const sim = ctx.createSim(lv);",
+        "  core.runScript(sim, core.parseScript(res.script));",
+        "  console.log(label.padEnd(46), '-> success:', sim.success, '| time:', sim.time.toFixed(1), '| shocks:', sim.shocks);",
+        "}",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2; lv.parked[1].angle = Math.PI/2; }, 'parked droites');",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2+0.06; lv.parked[1].angle = Math.PI/2-0.06; }, 'parked +-0.06');",
+        "testVariant(lv => { lv.parked[0].angle = Math.PI/2+0.12; lv.parked[1].angle = Math.PI/2-0.14; lv.spots[1].h = 56; }, 'angles actuels + h=56');",
+        "testVariant(lv => { lv.parked[0].x = 580; lv.parked[1].x = 720; lv.parked[0].angle = Math.PI/2+0.12; lv.parked[1].angle = Math.PI/2-0.14; }, 'parked écartées (580/720), angles gardés');",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "parked droites                                 -> success: false | time: 60.0 | shocks: 0",
+        "parked +-0.06                                  -> success: false | time: 60.0 | shocks: 0",
+        "angles actuels + h=56                          -> success: false | time: 60.0 | shocks: 0",
+        "parked écartées (580/720), angles gardés       -> success: false | time: 60.0 | shocks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

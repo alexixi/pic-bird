@@ -1,0 +1,18 @@
+{
+  "seq": 352,
+  "received_at": "2026-12-07T14:44:41.492206+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "e5cRzKoKV",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node --test \"tests/**/*.test.js\" 2>&1 | grep -E \"^# (tests|pass|fail)|not ok\" && echo ==== && node cli/picbird.js parking levels | tail -5 && echo ==== && node cli/picbird.js parking state 11 --json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('niveau:', d['name']); print('piétons:', d['pedestrians']); print('cible:', d['spot'])\""
+    }
+  }
+}

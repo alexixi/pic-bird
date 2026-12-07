@@ -1,0 +1,42 @@
+{
+  "seq": 175,
+  "received_at": "2026-12-07T14:09:13.855754+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PFlniq3PH",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /tmp/cuisto-live && A=\"take:salade; move:right; interact; wait:16; move:left; take:tomate; move:down; move:right; move:right; move:right; interact; wait:16; interact\"; B=\"move:right; move:up; move:right; interact; move:down; move:left; move:left; move:left; move:left; move:up; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\"; node trace.js ra.json \"$B\" 2>&1 | grep -E \"error|bump|serve|happy|assemble|pickup|bowl\"; echo \"=== envoi A puis B via MCP:\"; node mcp-call.js picbird_cuisto_play \"{\\\"script\\\":\\\"$A\\\",\\\"stateIn\\\":\\\"/tmp/cuisto-live/r1.json\\\",\\\"stateOut\\\":\\\"/tmp/cuisto-live/r2.json\\\"}\" > rout2.json && node mcp-call.js picbird_cuisto_play \"{\\\"script\\\":\\\"$B\\\",\\\"stateIn\\\":\\\"/tmp/cuisto-live/r2.json\\\",\\\"stateOut\\\":\\\"/tmp/cuisto-live/r3.json\\\"}\" > rout3.json && node /tmp/cuisto-demo/render.js rout3.json | tail -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /tmp/cuisto-live && A=\"take:salade; move:right; interact; wait:16; move:left; take:tomate; move:down; move:right; move:right; move:right; interact; wait:16; interact\"; B=\"move:right; move:up; move:right; interact; move:down; move:left; move:left; move:left; move:left; move:up; interact; move:down; move:right; move:right; move:right; move:right; move:up; interact; wait:16; interact; move:down; move:left; move:left; move:left; move:down; move:down; interact\"; node trace.js ra.json \"$B\" 2>&1 | grep -E \"error|bump|serve|happy|assemble|pickup|bowl\"; echo \"=== envoi A puis B via MCP:\"; node mcp-call.js picbird_cuisto_play \"{\\\"script\\\":\\\"$A\\\",\\\"stateIn\\\":\\\"/tmp/cuisto-live/r1.json\\\",\\\"stateOut\\\":\\\"/tmp/cuisto-live/r2.json\\\"}\" > rout2.json && node mcp-call.js picbird_cuisto_play \"{\\\"script\\\":\\\"$B\\\",\\\"stateIn\\\":\\\"/tmp/cuisto-live/r2.json\\\",\\\"stateOut\\\":\\\"/tmp/cuisto-live/r3.json\\\"}\" > rout3.json && node /tmp/cuisto-demo/render.js rout3.json | tail -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{\"interact\":true}      -> (7,1) carrying=-  EV: bowl",
+        "{\"interact\":true}      -> (3,1) carrying=cut_salade  EV: pickup",
+        "{\"interact\":true}      -> (7,1) carrying=-  EV: bowl|assemble",
+        "{\"interact\":true}      -> (7,1) carrying=dish:salade  EV: pickup",
+        "{\"interact\":true}      -> (4,4) carrying=-  EV: serve|happy|tutorialDone",
+        "=== envoi A puis B via MCP:",
+        "moi: (4,4)  en main: rien",
+        "clients:",
+        "  aucun",
+        "HUD: score=20 servis=1 perdus=0/8 t=33.5s niveau=1",
+        "événements: serve:salade | happy | tutorialDone",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

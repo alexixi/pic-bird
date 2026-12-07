@@ -1,0 +1,35 @@
+{
+  "seq": 349,
+  "received_at": "2026-12-07T14:44:38.545230+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "H2qBe48bA",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/tests/parking-panic.test.js",
+      "new_string": [
+        "test('12 niveaux cohérents', () => {",
+        "  const ctx = loadParking();",
+        "  assert.equal(ctx.PARKING_LEVELS.length, 12);"
+      ],
+      "old_string": [
+        "test('11 niveaux cohérents', () => {",
+        "  const ctx = loadParking();",
+        "  assert.equal(ctx.PARKING_LEVELS.length, 11);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/tests/parking-panic.test.js",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

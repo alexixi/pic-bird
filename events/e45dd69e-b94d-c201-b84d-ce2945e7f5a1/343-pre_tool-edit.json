@@ -1,0 +1,32 @@
+{
+  "seq": 343,
+  "received_at": "2026-12-07T14:44:16.765249+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3ej228zgq",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/mcp-live.html",
+      "old_string": [
+        "  // trafic",
+        "  ctx.fillStyle = '#f97316';",
+        "  for (const tr of f.traffic) { ctx.beginPath(); ctx.arc(X(tr.x), Y(tr.y), 6, 0, 7); ctx.fill(); }"
+      ],
+      "new_string": [
+        "  // trafic",
+        "  ctx.fillStyle = '#f97316';",
+        "  for (const tr of f.traffic) { ctx.beginPath(); ctx.arc(X(tr.x), Y(tr.y), 6, 0, 7); ctx.fill(); }",
+        "  // piétons",
+        "  for (const p of f.peds || []) {",
+        "    ctx.fillStyle = p.scared ? '#facc15' : '#e5e9f2';",
+        "    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 4, 0, 7); ctx.fill();",
+        "  }"
+      ]
+    }
+  }
+}

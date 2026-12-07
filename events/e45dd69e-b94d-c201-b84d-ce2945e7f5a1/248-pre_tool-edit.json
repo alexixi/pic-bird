@@ -1,0 +1,31 @@
+{
+  "seq": 248,
+  "received_at": "2026-12-07T14:28:03.096713+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "lNFszo3J7",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "old_string": [
+        "  // 11 — parking étroit, utilitaire encombrant, bataille entre deux mal garées",
+        "  Object.assign(withIsland(withParkingDecor(parkingWorld(1100, 760)), 880, 500, 150, 80), {",
+        "    name: 'Box exigu',",
+        "    desc: 'Un petit parking, un utilitaire qui tient à peine, et deux voitures mal garées qui mordent sur la place.',",
+        "    car: 'utilitaire',"
+      ],
+      "new_string": [
+        "  // 11 — petit parking, bataille serrée entre deux mal garées qui mordent sur la place",
+        "  Object.assign(withIsland(withParkingDecor(parkingWorld(1100, 760)), 880, 500, 150, 80), {",
+        "    name: 'Box exigu',",
+        "    desc: 'Un petit parking, un îlot qui gêne la manœuvre, et deux voitures mal garées qui mordent sur la place.',",
+        "    car: 'berline',"
+      ]
+    }
+  }
+}

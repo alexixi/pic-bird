@@ -1,0 +1,78 @@
+{
+  "seq": 243,
+  "received_at": "2026-12-07T14:27:02.407394+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FPtQ8rK7k",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const core = require('./cli/core.js');",
+        "const vm = require('vm');",
+        "function testVariant(mut, label) {",
+        "  const ctx = core.loadParking({ seed: 1 });",
+        "  const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "  mut(lv);",
+        "  ctx.PARKING_LEVELS[10] = lv;",
+        "  const res = vm.runInContext('__autopilot(10, { maxTime: 60 })', ctx);",
+        "  const sim = ctx.createSim(lv);",
+        "  core.runScript(sim, core.parseScript(res.script));",
+        "  const p = sim.player;",
+        "  console.log(label.padEnd(44), '-> success:', sim.success, '| pos finale: (' + Math.round(p.x) + ',' + Math.round(p.y) + ') angle=' + p.angle.toFixed(2), '| shocks:', sim.shocks);",
+        "}",
+        "testVariant(lv => { lv.car = 'citadine'; }, 'car=citadine (reste identique)');",
+        "testVariant(lv => { lv.car = 'berline'; }, 'car=berline');",
+        "testVariant(lv => { lv.start = { x: 550, y: 640, angle: 0 }; }, 'start angle 0 (droite)');",
+        "testVariant(lv => { lv.blocks = lv.blocks.filter(b => b.kind !== 'island'); }, 'sans îlot central');",
+        "testVariant(lv => { lv.world = { w: 1300, h: 850 }; lv.blocks = lv.blocks.map(b => b.kind==='curb' ? (b.y===lv.world.h-60||b.y===0? {...b, w:1300} : {...b, h:850, x: b.x===lv.world.w-60? 1240:0}) : b); }, 'monde 1300x850 (curb only)');",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const core = require('./cli/core.js');",
+        "const vm = require('vm');",
+        "function testVariant(mut, label) {",
+        "  const ctx = core.loadParking({ seed: 1 });",
+        "  const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "  mut(lv);",
+        "  ctx.PARKING_LEVELS[10] = lv;",
+        "  const res = vm.runInContext('__autopilot(10, { maxTime: 60 })', ctx);",
+        "  const sim = ctx.createSim(lv);",
+        "  core.runScript(sim, core.parseScript(res.script));",
+        "  const p = sim.player;",
+        "  console.log(label.padEnd(44), '-> success:', sim.success, '| pos finale: (' + Math.round(p.x) + ',' + Math.round(p.y) + ') angle=' + p.angle.toFixed(2), '| shocks:', sim.shocks);",
+        "}",
+        "testVariant(lv => { lv.car = 'citadine'; }, 'car=citadine (reste identique)');",
+        "testVariant(lv => { lv.car = 'berline'; }, 'car=berline');",
+        "testVariant(lv => { lv.start = { x: 550, y: 640, angle: 0 }; }, 'start angle 0 (droite)');",
+        "testVariant(lv => { lv.blocks = lv.blocks.filter(b => b.kind !== 'island'); }, 'sans îlot central');",
+        "testVariant(lv => { lv.world = { w: 1300, h: 850 }; lv.blocks = lv.blocks.map(b => b.kind==='curb' ? (b.y===lv.world.h-60||b.y===0? {...b, w:1300} : {...b, h:850, x: b.x===lv.world.w-60? 1240:0}) : b); }, 'monde 1300x850 (curb only)');",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "car=citadine (reste identique)               -> success: true | pos finale: (651,242) angle=-1.76 | shocks: 0",
+        "car=berline                                  -> success: true | pos finale: (650,241) angle=-1.78 | shocks: 0",
+        "start angle 0 (droite)                       -> success: false | pos finale: (621,304) angle=10.59 | shocks: 1",
+        "sans îlot central                            -> success: false | pos finale: (690,295) angle=-7.90 | shocks: 0",
+        "monde 1300x850 (curb only)                   -> success: false | pos finale: (551,792) angle=-1.56 | shocks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

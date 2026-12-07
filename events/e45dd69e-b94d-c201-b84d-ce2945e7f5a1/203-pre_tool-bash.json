@@ -1,0 +1,28 @@
+{
+  "seq": 203,
+  "received_at": "2026-12-07T14:12:28.146938+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Mqqj72mzd",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /tmp/cuisto-live && python3 - <<'EOF'",
+        "p = '/tmp/cuisto-live/drive.js'",
+        "s = open(p).read()",
+        "s = s.replace(\"const c = st.customers[0];\\n  const dish = c.order[0];\",",
+        "\"const c = st.customers.find(x => SCRIPTS[x.order[0]]);\\n  if (!c) { const nxtw = DIR + '/n' + (++step) + '.json'; const rw = mcp('wait:100', state, nxtw); console.log('aucune recette connue en attente -> wait:100 (perdus=' + rw.lost + ')'); state = nxtw; continue; }\\n  const dish = c.order[0];\")",
+        "open(p, 'w').write(s)",
+        "print('patch ok')",
+        "EOF",
+        "node drive.js /tmp/cuisto-live/n37.json 10"
+      ]
+    }
+  }
+}

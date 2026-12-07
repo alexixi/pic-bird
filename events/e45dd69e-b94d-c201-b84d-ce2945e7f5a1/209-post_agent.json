@@ -1,0 +1,13 @@
+{
+  "seq": 209,
+  "received_at": "2026-12-07T14:13:04.095329+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "auto-approve"
+  }
+}

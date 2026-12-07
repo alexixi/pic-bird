@@ -1,0 +1,38 @@
+{
+  "seq": 359,
+  "received_at": "2026-12-07T14:45:05.168644+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ZR1b36afS",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "new_string": [
+        "    // piliers porteurs en quinconce (bloquants) : allées étroites,",
+        "    // deux d'entre eux resserrent l'accès aux places du haut",
+        "    for (const [px, py] of [[350, 300], [650, 300], [950, 300], [500, 540], [800, 540], [350, 700], [950, 700], [620, 330], [780, 330]]) {",
+        "      lv.blocks.push({ x: px, y: py, w: 34, h: 34, kind: 'pillar' });",
+        "    }"
+      ],
+      "old_string": [
+        "    // piliers porteurs en quinconce (bloquants) : allées étroites",
+        "    for (const [px, py] of [[350, 300], [650, 300], [950, 300], [500, 540], [800, 540], [350, 700], [950, 700]]) {",
+        "      lv.blocks.push({ x: px, y: py, w: 34, h: 34, kind: 'pillar' });",
+        "    }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

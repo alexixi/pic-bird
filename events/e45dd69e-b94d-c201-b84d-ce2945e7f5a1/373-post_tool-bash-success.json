@@ -1,0 +1,42 @@
+{
+  "seq": 373,
+  "received_at": "2026-12-07T14:46:07.791383+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "UGMlRHKtw",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -3 && timeout 280 node cli/agent-demo.js --fresh 2>&1 | grep -E \"Parking|REUSSI|niveau\" | head -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -3 && timeout 280 node cli/agent-demo.js --fresh 2>&1 | grep -E \"Parking|REUSSI|niveau\" | head -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "[check-coverage] Couverture globale : lignes 84.95% (min 80%), branches 82.5% (min 75%), fonctions 86.23% (min 80%).",
+        "[check-coverage] ✅ Seuils atteints.",
+        "  Plan de Table — débloqué — Aucun niveau réussi sur 3",
+        "  Parking Panic — débloqué — Aucun niveau réussi sur 12",
+        "  record=120 pts, photos=1 -> REUSSI",
+        "=== 2. Plan de Table — solve + validate des 3 niveaux ===",
+        "  niveau 0 (Dîner entre amis) : ambiance 92 % / objectif 70 % -> réussi",
+        "  niveau 1 (Grande tablée) : ambiance 87 % / objectif 75 % -> réussi",
+        "  niveau 2 (Le mariage de l'année) : ambiance 88 % / objectif 80 % -> réussi",
+        "=== 3. Parking Panic — auto sur les batailles/épi, itératif sur un créneau ===",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 169,
+  "received_at": "2026-12-07T14:08:09.212636+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jJbB29qJN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && (nohup node cli/mcp-live.js --port 8766 --log /tmp/cuisto-live/activity.jsonl > /tmp/cuisto-live/server.log 2>&1 &) && sleep 1 && curl -s http://localhost:8766/api/activity | python3 -c \"import json,sys; d=json.load(sys.stdin); calls=[e for e in d['entries'] if e.get('event')=='call']; print('page live OK, entrées:', d['count'], '| appels cuisto replayés:', len(calls))\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && (nohup node cli/mcp-live.js --port 8766 --log /tmp/cuisto-live/activity.jsonl > /tmp/cuisto-live/server.log 2>&1 &) && sleep 1 && curl -s http://localhost:8766/api/activity | python3 -c \"import json,sys; d=json.load(sys.stdin); calls=[e for e in d['entries'] if e.get('event')=='call']; print('page live OK, entrées:', d['count'], '| appels cuisto replayés:', len(calls))\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "page live OK, entrées: 99 | appels cuisto replayés: 33",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 361,
+  "received_at": "2026-12-07T14:45:05.274561+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Md2YdXhcm",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "new_string": [
+        "        // un troisième qui traverse en vertical à droite",
+        "        { path: [[1100, 140], [1100, 780]], speed: 18, loop: true, phase: 0.5, color: '#5f8f5a' },",
+        "        // un quatrième qui traverse juste devant la place visée : timing serré",
+        "        { path: [[700, 130], [700, 360]], speed: 24, loop: true, phase: 0.5, color: '#e05555' }",
+        "      ]"
+      ],
+      "old_string": [
+        "        // un troisième qui traverse en vertical à droite",
+        "        { path: [[1100, 140], [1100, 780]], speed: 18, loop: true, phase: 0.5, color: '#5f8f5a' }",
+        "      ]"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/levels.js",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 277,
+  "received_at": "2026-12-07T14:29:25.664556+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CfKhkIWq4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -12"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -12",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "# tests                    |        |          |         | ",
+        "#  cli.test.js             | 100.00 |   100.00 |  100.00 | ",
+        "#  cuisto-dingo.test.js    | 100.00 |    92.86 |  100.00 | ",
+        "#  parking-panic.test.js   | 100.00 |   100.00 |  100.00 | ",
+        "#  plan-de-table.test.js   | 100.00 |   100.00 |  100.00 | ",
+        "# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+        "# all files                |  84.38 |    82.62 |   86.26 | ",
+        "# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+        "# end of coverage report",
+        "",
+        "[check-coverage] Couverture globale : lignes 84.38% (min 80%), branches 82.62% (min 75%), fonctions 86.26% (min 80%).",
+        "[check-coverage] ✅ Seuils atteints.",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

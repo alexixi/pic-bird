@@ -1,0 +1,33 @@
+{
+  "seq": 318,
+  "received_at": "2026-12-07T14:43:29.742202+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "5twFWgTRC",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/core.js",
+      "old_string": [
+        "    traffic: sim.traffic.map((t) => ({",
+        "      dist: t.dist, x: t.x, y: t.y, angle: t.angle, speed: t.speed,",
+        "      braking: t.braking, angry: t.angry, active: t.active, wait: t.wait",
+        "    })),"
+      ],
+      "new_string": [
+        "    traffic: sim.traffic.map((t) => ({",
+        "      dist: t.dist, x: t.x, y: t.y, angle: t.angle, speed: t.speed,",
+        "      braking: t.braking, angry: t.angry, active: t.active, wait: t.wait",
+        "    })),",
+        "    pedestrians: (sim.pedestrians || []).map((p) => ({",
+        "      dist: p.dist, x: p.x, y: p.y, angle: p.angle, speed: p.speed,",
+        "      active: p.active, wait: p.wait, scared: p.scared",
+        "    })),"
+      ]
+    }
+  }
+}

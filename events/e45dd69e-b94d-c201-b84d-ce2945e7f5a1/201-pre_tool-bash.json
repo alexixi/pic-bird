@@ -1,0 +1,36 @@
+{
+  "seq": 201,
+  "received_at": "2026-12-07T14:12:18.232865+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mR1XcCgdj",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /tmp/cuisto-live && python3 - <<'EOF'",
+        "import re",
+        "p = '/tmp/cuisto-live/drive.js'",
+        "s = open(p).read()",
+        "s = s.replace(\"if (!script) { console.log('recette inconnue du driver:', dish, '- je m\\\\'arrête là'); break; }\",",
+        "\"\"\"if (!script) {",
+        "    console.log('client #' + c.id + ' veut ' + dish + ' (hors driver) -> j\\\\'attends la suite (wait:100)');",
+        "    const nxt2 = DIR + '/n' + (++step) + '.json';",
+        "    const r2 = mcp('wait:100', state, nxt2);",
+        "    console.log('  -> score=' + r2.score + ' servis=' + r2.served + ' perdus=' + r2.lost + ' clients restants: ' + r2.customers.map(x=>x.order[0]).join(','));",
+        "    state = nxt2;",
+        "    continue;",
+        "  }\"\"\")",
+        "open(p, 'w').write(s)",
+        "print('patch ok')",
+        "EOF",
+        "node drive.js /tmp/cuisto-live/n25.json 12"
+      ]
+    }
+  }
+}

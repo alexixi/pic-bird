@@ -1,0 +1,36 @@
+{
+  "seq": 342,
+  "received_at": "2026-12-07T14:44:16.750768+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "LUk8Zc5tv",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/cli/mcp-live.html",
+      "old_string": [
+        "  // voitures garées",
+        "  ctx.fillStyle = '#4b5563';",
+        "  for (const p of m.parked) {",
+        "    ctx.save(); ctx.translate(X(p.x), Y(p.y)); ctx.rotate(p.angle);",
+        "    ctx.fillRect(-p.w * s / 2, -p.h * s / 2, p.w * s, p.h * s); ctx.restore();",
+        "  }"
+      ],
+      "new_string": [
+        "  // voitures garées",
+        "  ctx.fillStyle = '#4b5563';",
+        "  for (const p of m.parked) {",
+        "    ctx.save(); ctx.translate(X(p.x), Y(p.y)); ctx.rotate(p.angle);",
+        "    ctx.fillRect(-p.w * s / 2, -p.h * s / 2, p.w * s, p.h * s); ctx.restore();",
+        "  }",
+        "  // blocs bloquants (piliers, bordures...)",
+        "  ctx.fillStyle = '#374151';",
+        "  for (const b of m.blocks || []) ctx.fillRect(X(b.x), Y(b.y), b.w * s, b.h * s);"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 275,
+  "received_at": "2026-12-07T14:29:21.841065+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fjPoabLnj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -n '1,45p' .github/workflows/*.yml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -n '1,45p' .github/workflows/*.yml",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "name: Tests",
+        "",
+        "on:",
+        "  push:",
+        "    branches: [main]",
+        "  pull_request:",
+        "    branches: [main]",
+        "",
+        "jobs:",
+        "  test:",
+        "    runs-on: ubuntu-latest",
+        "    strategy:",
+        "      fail-fast: false",
+        "      matrix:",
+        "        node-version: ['22.x']",
+        "",
+        "    steps:",
+        "      - name: Checkout",
+        "        uses: actions/checkout@v4",
+        "",
+        "      - name: Setup Node.js ${{ matrix.node-version }}",
+        "        uses: actions/setup-node@v4",
+        "        with:",
+        "          node-version: ${{ matrix.node-version }}",
+        "",
+        "      - name: Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)",
+        "        run: node cli/check-coverage.js",
+        "",
+        "      - name: Démo agent (smoke test du parcours complet)",
+        "        run: node cli/agent-demo.js --fresh",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

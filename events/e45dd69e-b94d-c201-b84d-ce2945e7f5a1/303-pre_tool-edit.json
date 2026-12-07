@@ -1,0 +1,45 @@
+{
+  "seq": 303,
+  "received_at": "2026-12-07T14:41:53.750097+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ragLIrSoK",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/src/js/parking-panic/sim.js",
+      "old_string": [
+        "    // stationnement dans la place cible",
+        "    if (canPark(s.player, s.spot)) {"
+      ],
+      "new_string": [
+        "    // piétons : ils traversent, et un contact avec la voiture = choc",
+        "    for (const p of s.pedestrians) {",
+        "      updatePedestrian(p, dt, s.player);",
+        "      if (p.active) {",
+        "        const c = satCollide(s.player, p);",
+        "        if (c) {",
+        "          s.player.x += c.nx * c.depth;",
+        "          s.player.y += c.ny * c.depth;",
+        "          const ps = Math.abs(s.player.speed);",
+        "          s.player.speed *= -0.3;",
+        "          p.scared = 1.5; // le piéton sursaute et détale",
+        "          if (ps > SHOCK_MIN_SPEED * 0.5 && s.time - s.lastShock > 0.6) {",
+        "            s.shocks++; s.lastShock = s.time;",
+        "            events.push({ type: 'shock', impact: ps, by: 'pedestrian' });",
+        "          } else {",
+        "            events.push({ type: 'impact', impact: ps, by: 'pedestrian' });",
+        "          }",
+        "        }",
+        "      }",
+        "    }",
+        "    // stationnement dans la place cible",
+        "    if (canPark(s.player, s.spot)) {"
+      ]
+    }
+  }
+}

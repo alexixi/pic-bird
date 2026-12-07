@@ -1,0 +1,52 @@
+{
+  "seq": 261,
+  "received_at": "2026-12-07T14:28:47.860120+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "P8A0IW5vI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -n '185,205p' tests/cli.test.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && sed -n '185,205p' tests/cli.test.js",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  } finally { cleanupTmp(f, s1); }",
+        "});",
+        "",
+        "test('parkingState et parkingLevels renvoient les infos', () => {",
+        "  const f = tmpFile('pstate');",
+        "  try {",
+        "    const st = core.api.parkingState({ save: f }, 0);",
+        "    assert.ok(st.name && st.spot && st.player && Array.isArray(st.commandes));",
+        "    const lv = core.api.parkingLevels({ save: f });",
+        "    assert.equal(lv.niveaux.length, 8);",
+        "    assert.equal(lv.needDone, 5);",
+        "  } finally { cleanupTmp(f); }",
+        "});",
+        "",
+        "// ---------- Export / import ----------",
+        "",
+        "test('save export puis import restaure la progression', () => {",
+        "  const f = tmpFile('save');",
+        "  const exp = tmpFile('export');",
+        "  try {",
+        "    core.api.catchbirdPhoto({ save: f }, 120);",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

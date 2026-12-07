@@ -1,0 +1,43 @@
+{
+  "seq": 273,
+  "received_at": "2026-12-07T14:29:18.812878+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WCaTcYgZa",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && grep -rn \"node --test\\|npm test\\|test\" .github/workflows/*.yml | head; echo ====; node --test \"tests/**/*.test.js\" 2>&1 | tail -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && grep -rn \"node --test\\|npm test\\|test\" .github/workflows/*.yml | head; echo ====; node --test \"tests/**/*.test.js\" 2>&1 | tail -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "10:  test:",
+        "11:    runs-on: ubuntu-latest",
+        "29:      - name: Démo agent (smoke test du parcours complet)",
+        "====",
+        "# tests 68",
+        "# suites 0",
+        "# pass 68",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 288.253435",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

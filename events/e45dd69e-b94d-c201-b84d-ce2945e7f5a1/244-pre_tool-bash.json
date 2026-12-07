@@ -1,0 +1,35 @@
+{
+  "seq": 244,
+  "received_at": "2026-12-07T14:27:14.692232+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rC7jyin5o",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const core = require('./cli/core.js');",
+        "const vm = require('vm');",
+        "function testVariant(mut, label) {",
+        "  const ctx = core.loadParking({ seed: 1 });",
+        "  const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "  mut(lv);",
+        "  ctx.PARKING_LEVELS[10] = lv;",
+        "  const res = vm.runInContext('__autopilot(10, { maxTime: 60 })', ctx);",
+        "  const sim = ctx.createSim(lv);",
+        "  core.runScript(sim, core.parseScript(res.script));",
+        "  console.log(label.padEnd(50), '-> success:', sim.success, '| time:', sim.time.toFixed(1), '| shocks:', sim.shocks);",
+        "}",
+        "testVariant(lv => { lv.spots[1] = { x: 650, y: 240, w: 80, h: 56, angle: Math.PI/2 }; lv.parked[0] = { x: 572, y: 246, angle: Math.PI/2+0.1, w: 54, h: 24, color: '#8f6fb8' }; lv.parked[1] = { x: 728, y: 236, angle: Math.PI/2-0.1, w: 54, h: 24, color: '#b8a44a' }; }, 'utilitaire, cible 80x56, parked 572/728 +-0.1');",
+        "testVariant(lv => { lv.spots[1] = { x: 650, y: 240, w: 84, h: 60, angle: Math.PI/2 }; lv.parked[0] = { x: 565, y: 246, angle: Math.PI/2+0.08, w: 54, h: 24, color: '#8f6fb8' }; lv.parked[1] = { x: 735, y: 236, angle: Math.PI/2-0.08, w: 54, h: 24, color: '#b8a44a' }; }, 'utilitaire, cible 84x60, parked 565/735 +-0.08');",
+        "\" ; echo \"--- solve sur créneaux existants (référence):\"; for n in 2 5 6; do timeout 100 node cli/picbird.js parking solve $n --max-time 60 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('solve niveau $n ->', d.get('success'))\"; done"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "seq": 204,
+  "received_at": "2026-12-07T14:12:30.160990+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Mqqj72mzd",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /tmp/cuisto-live && python3 - <<'EOF'",
+        "p = '/tmp/cuisto-live/drive.js'",
+        "s = open(p).read()",
+        "s = s.replace(\"const c = st.customers[0];\\n  const dish = c.order[0];\",",
+        "\"const c = st.customers.find(x => SCRIPTS[x.order[0]]);\\n  if (!c) { const nxtw = DIR + '/n' + (++step) + '.json'; const rw = mcp('wait:100', state, nxtw); console.log('aucune recette connue en attente -> wait:100 (perdus=' + rw.lost + ')'); state = nxtw; continue; }\\n  const dish = c.order[0];\")",
+        "open(p, 'w').write(s)",
+        "print('patch ok')",
+        "EOF",
+        "node drive.js /tmp/cuisto-live/n37.json 10"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /tmp/cuisto-live && python3 - <<'EOF'",
+        "p = '/tmp/cuisto-live/drive.js'",
+        "s = open(p).read()",
+        "s = s.replace(\"const c = st.customers[0];\\n  const dish = c.order[0];\",",
+        "\"const c = st.customers.find(x => SCRIPTS[x.order[0]]);\\n  if (!c) { const nxtw = DIR + '/n' + (++step) + '.json'; const rw = mcp('wait:100', state, nxtw); console.log('aucune recette connue en attente -> wait:100 (perdus=' + rw.lost + ')'); state = nxtw; continue; }\\n  const dish = c.order[0];\")",
+        "open(p, 'w').write(s)",
+        "print('patch ok')",
+        "EOF",
+        "node drive.js /tmp/cuisto-live/n37.json 10"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "patch ok",
+        "client #9 omelette -> score=211 servis=8 perdus=1 t=372.1s [serve|happy]",
+        "client #10 omelette -> score=235 servis=9 perdus=1 t=380.5s [serve|happy]",
+        "client #11 omelette -> score=262 servis=10 perdus=1 t=388.9s [serve|happy]",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "aucune recette connue en attente -> wait:100 (perdus=1)",
+        "état final: /tmp/cuisto-live/n48.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 233,
+  "received_at": "2026-12-07T14:25:27.657322+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "a9AVQU1wz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('auto niveau 10 -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node cli/picbird.js parking auto 10 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('auto niveau 10 -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "auto niveau 10 -> success: False | time: 60 | shocks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

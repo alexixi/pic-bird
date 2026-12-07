@@ -1,0 +1,64 @@
+{
+  "seq": 237,
+  "received_at": "2026-12-07T14:26:38.726564+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "F6OQJPUSo",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { execSync } = require('child_process');",
+        "// test rapide: niveau 10 avec parked droites (variante temporaire en mémoire)",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "lv.parked[0].angle = Math.PI/2; lv.parked[1].angle = Math.PI/2;",
+        "const sim = ctx.createSim(lv);",
+        "// réutilise le pilote auto du core via CLI n'est pas dispo ici; on teste juste canPark + espace",
+        "console.log('variante droites chargée, spots cible:', JSON.stringify(lv.spots[lv.target]));",
+        "\" && python3 - <<'EOF'",
+        "# Variante: on teste via CLI en patchant temporairement? Non — on fait un mini pilote itératif.",
+        "EOF",
+        "echo \"--- solve beam 40:\"; timeout 280 node cli/picbird.js parking solve 10 --max-time 120 --beam 40 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('solve 10 beam40 -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && node -e \"",
+        "const { execSync } = require('child_process');",
+        "// test rapide: niveau 10 avec parked droites (variante temporaire en mémoire)",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "const lv = JSON.parse(JSON.stringify(ctx.PARKING_LEVELS[10]));",
+        "lv.parked[0].angle = Math.PI/2; lv.parked[1].angle = Math.PI/2;",
+        "const sim = ctx.createSim(lv);",
+        "// réutilise le pilote auto du core via CLI n'est pas dispo ici; on teste juste canPark + espace",
+        "console.log('variante droites chargée, spots cible:', JSON.stringify(lv.spots[lv.target]));",
+        "\" && python3 - <<'EOF'",
+        "# Variante: on teste via CLI en patchant temporairement? Non — on fait un mini pilote itératif.",
+        "EOF",
+        "echo \"--- solve beam 40:\"; timeout 280 node cli/picbird.js parking solve 10 --max-time 120 --beam 40 --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('solve 10 beam40 -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "variante droites chargée, spots cible: {\"x\":650,\"y\":240,\"w\":76,\"h\":48,\"angle\":1.5707963267948966}",
+        "--- solve beam 40:",
+        "solve 10 beam40 -> success: False | time: 6.2 | shocks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

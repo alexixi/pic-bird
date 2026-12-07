@@ -1,0 +1,43 @@
+{
+  "seq": 271,
+  "received_at": "2026-12-07T14:29:15.119445+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6Sm3JT4H8",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for f in tests/*.test.js; do echo \"=== $f\"; node --test \"$f\" 2>&1 | grep -E \"^# (pass|fail)|not ok|Error|error:\" | head -8; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for f in tests/*.test.js; do echo \"=== $f\"; node --test \"$f\" 2>&1 | grep -E \"^# (pass|fail)|not ok|Error|error:\" | head -8; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== tests/cli.test.js",
+        "# pass 18",
+        "# fail 0",
+        "=== tests/cuisto-dingo.test.js",
+        "# pass 14",
+        "# fail 0",
+        "=== tests/parking-panic.test.js",
+        "# pass 26",
+        "# fail 0",
+        "=== tests/plan-de-table.test.js",
+        "# pass 10",
+        "# fail 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

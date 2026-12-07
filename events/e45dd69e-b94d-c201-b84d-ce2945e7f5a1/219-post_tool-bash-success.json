@@ -1,0 +1,59 @@
+{
+  "seq": 219,
+  "received_at": "2026-12-07T14:23:19.557766+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KHJTG4vnv",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && grep -n \"levels\\|Level\" src/js/parking-panic/game.js | head -20; echo ====; node cli/picbird.js parking levels"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && grep -n \"levels\\|Level\" src/js/parking-panic/game.js | head -20; echo ====; node cli/picbird.js parking levels",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "29:  hLevel: $('hLevel'), hTime: $('hTime'), hShocks: $('hShocks'), hGear: $('hGear'),",
+        "34:  levelsOverlay: $('levelsOverlay'), levelList: $('levelList'), levelsClose: $('levelsClose'),",
+        "37:  winNext: $('winNext'), winRetry: $('winRetry'), winLevels: $('winLevels'),",
+        "38:  btnReset: $('btnReset'), btnLevels: $('btnLevels')",
+        "94:function loadLevel(i) {",
+        "128:  el.hLevel.textContent = level ? (levelIdx + 1) + ' / ' + PARKING_LEVELS.length + ' — ' + level.name : '—';",
+        "175:function renderLevelList() {",
+        "184:    if (!locked) b.addEventListener('click', () => { el.levelsOverlay.classList.add('hidden'); loadLevel(i); });",
+        "193:  loadLevel(Math.min(save.unlocked, PARKING_LEVELS.length - 1));",
+        "195:el.levelsClose.addEventListener('click', () => el.levelsOverlay.classList.add('hidden'));",
+        "196:el.btnLevels.addEventListener('click', () => { renderLevelList(); el.levelsOverlay.classList.remove('hidden'); });",
+        "197:el.btnReset.addEventListener('click', () => { if (level) loadLevel(levelIdx); });",
+        "198:el.winNext.addEventListener('click', () => loadLevel(Math.min(levelIdx + 1, PARKING_LEVELS.length - 1)));",
+        "199:el.winRetry.addEventListener('click', () => loadLevel(levelIdx));",
+        "200:el.winLevels.addEventListener('click', () => { el.winOverlay.classList.add('hidden'); renderLevelList(); el.levelsOverlay.classList.remove('hidden'); });",
+        "204:renderLevelList();",
+        "210:  loadLevel,",
+        "211:  restart: () => loadLevel(levelIdx)",
+        "====",
+        "Parking Panic — 8 niveau(x) (objectif : 5 réussis)",
+        "  0. Première place — Citadine, 4 voitures garées, trafic 0",
+        "  1. Entre deux voitures — Citadine, 4 voitures garées, trafic 0",
+        "  2. Créneau tranquille — Citadine, 4 voitures garées, trafic 0",
+        "  3. Bataille serrée — Berline, 5 voitures garées, trafic 0",
+        "  4. Parking en épi — Berline, 4 voitures garées, trafic 1",
+        "  5. Rue passante — Break, 4 voitures garées, trafic 1",
+        "  6. Créneau sous pression — Break, 4 voitures garées, trafic 2",
+        "  7. Le boss du parking — Utilitaire, 4 voitures garées, trafic 3",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

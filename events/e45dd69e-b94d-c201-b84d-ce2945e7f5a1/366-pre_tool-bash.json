@@ -1,0 +1,18 @@
+{
+  "seq": 366,
+  "received_at": "2026-12-07T14:45:32.824880+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5JN7eUlz6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && S=$(node cli/picbird.js parking auto 11 --seed 1 --json | python3 -c \"import json,sys; print(json.load(sys.stdin)['script'])\") && for W in 0 3 5 7 9 11; do node cli/picbird.js parking drive 11 --seed 1 --script \"${W}.0:; $S\" --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('attente ${W}s -> success:', d.get('success'), '| shocks:', d.get('shocks'), '| time:', round(d.get('time',0),1))\"; done"
+    }
+  }
+}

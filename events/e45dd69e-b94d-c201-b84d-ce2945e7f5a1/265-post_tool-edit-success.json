@@ -1,0 +1,67 @@
+{
+  "seq": 265,
+  "received_at": "2026-12-07T14:29:06.769960+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "lds1cpjMn",
+    "tool_input": {
+      "file_path": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/tests/parking-panic.test.js",
+      "new_string": [
+        "test('11 niveaux cohérents', () => {",
+        "  const ctx = loadParking();",
+        "  assert.equal(ctx.PARKING_LEVELS.length, 11);",
+        "  for (const lv of ctx.PARKING_LEVELS) {",
+        "    assert.ok(lv.world && lv.world.w > 0 && lv.world.h > 0, `\"${lv.name}\"`);",
+        "    assert.ok(ctx.CAR_SPECS[lv.car], `voiture \"${lv.car}\"`);",
+        "    assert.ok(lv.start && typeof lv.start.x === 'number');",
+        "    assert.ok(lv.spots.length > 0 && lv.target >= 0 && lv.target < lv.spots.length);",
+        "    assert.ok(Array.isArray(lv.parked) && Array.isArray(lv.traffic));",
+        "",
+        "    // validité géométrique : départ sans collision, cible dans le monde,",
+        "    // non chevauchée par une voiture garée, et assez grande pour la voiture",
+        "    const spec = ctx.CAR_SPECS[lv.car];",
+        "    const start = { x: lv.start.x, y: lv.start.y, angle: lv.start.angle, speed: 0, L: spec.L, W: spec.W };",
+        "    const impact = runIn(ctx, 'collideStatic(' + JSON.stringify(start) + ', ' + JSON.stringify(lv) + ')');",
+        "    assert.equal(impact, 0, `\"${lv.name}\" : départ en collision`);",
+        "    const spot = lv.spots[lv.target];",
+        "    assert.ok(spot.x > 0 && spot.x < lv.world.w && spot.y > 0 && spot.y < lv.world.h, `\"${lv.name}\" : cible hors du monde`);",
+        "    const spotCar = { x: spot.x, y: spot.y, angle: spot.angle, L: Math.max(spot.w, spot.h), W: Math.min(spot.w, spot.h) };",
+        "    for (const p of lv.parked) {",
+        "      const r = runIn(ctx, 'satCollide(' + JSON.stringify(spotCar) + ', ' + JSON.stringify(p) + ')');",
+        "      assert.equal(r, null, `\"${lv.name}\" : cible chevauchée par une voiture garée`);",
+        "    }",
+        "    const car = { x: spot.x, y: spot.y, angle: spot.angle, speed: 0, L: spec.L, W: spec.W };",
+        "    assert.equal(runIn(ctx, 'canPark(' + JSON.stringify(car) + ', ' + JSON.stringify(spot) + ')'), true, `\"${lv.name}\" : voiture trop grosse pour la place`);",
+        "  }",
+        "});"
+      ],
+      "old_string": [
+        "test('8 niveaux cohérents', () => {",
+        "  const ctx = loadParking();",
+        "  assert.equal(ctx.PARKING_LEVELS.length, 8);",
+        "  for (const lv of ctx.PARKING_LEVELS) {",
+        "    assert.ok(lv.world && lv.world.w > 0 && lv.world.h > 0, `\"${lv.name}\"`);",
+        "    assert.ok(ctx.CAR_SPECS[lv.car], `voiture \"${lv.car}\"`);",
+        "    assert.ok(lv.start && typeof lv.start.x === 'number');",
+        "    assert.ok(lv.spots.length > 0 && lv.target >= 0 && lv.target < lv.spots.length);",
+        "    assert.ok(Array.isArray(lv.parked) && Array.isArray(lv.traffic));",
+        "  }",
+        "});"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/matheline/Documents/Semestre9/Agentique/pic-bird/tests/parking-panic.test.js",
+      "lines_changed": 27,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

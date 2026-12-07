@@ -1,0 +1,30 @@
+{
+  "seq": 362,
+  "received_at": "2026-12-07T14:45:10.483936+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "transcript_path": "/home/matheline/.vibe/logs/session/unified/e45dd69e-b94d-c201-b84d-ce2945e7f5a1",
+    "cwd": "/home/matheline/Documents/Semestre9/Agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2qQdZLO52",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/matheline/Documents/Semestre9/Agentique/pic-bird && for seed in 1 7 42 99; do node cli/picbird.js parking auto 11 --seed $seed --json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print('auto seed $seed -> success:', d.get('success'), '| time:', round(d.get('time',0),1), '| shocks:', d.get('shocks'))\"; done; node -e \"",
+        "const { loadParking, runIn } = require('./cli/test-helpers');",
+        "const ctx = loadParking();",
+        "const lv = ctx.PARKING_LEVELS[11];",
+        "const spec = ctx.CAR_SPECS[lv.car];",
+        "const start = { x: lv.start.x, y: lv.start.y, angle: lv.start.angle, speed: 0, L: spec.L, W: spec.W };",
+        "console.log('start impact:', runIn(ctx, 'collideStatic(' + JSON.stringify(start) + ', ' + JSON.stringify(lv) + ')'));",
+        "const spot = lv.spots[lv.target];",
+        "const car = { x: spot.x, y: spot.y, angle: spot.angle, speed: 0, L: spec.L, W: spec.W };",
+        "console.log('canPark cible (break dans 64x38):', runIn(ctx, 'canPark(' + JSON.stringify(car) + ', ' + JSON.stringify(spot) + ')'));",
+        "\""
+      ]
+    }
+  }
+}
