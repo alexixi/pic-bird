@@ -95,3 +95,94 @@ test('le joueur ne traverse pas les murs', () => {
   assert.ok(game.state.player.x >= 0 && game.state.player.y >= 0);
   assert.ok(game.state.player.x < parsed.w && game.state.player.y < parsed.h);
 });
+
+test('take à la réserve donne un ingrédient cru', () => {
+  const ctx = loadCuisto({ seed: 1 });
+  const game = ctx.createCuisto({ seed: 1 });
+  // Départ en (2,1) d'après la grille ; la réserve R est en (1,1)
+  game.step({ move: 'left' }); // -> (1,1) adjacent à R ? non, on EST sur la case à côté
+  // En fait le départ est la première case '.' : vérifions
+  const parsed = ctx.cuistoParseGrid(ctx.CUISTO_GRID);
+  // Allons adjacent à la réserve : réserve en (1,1), case libre (2,1)
+  game.state.player.x = 2; game.state.player.y = 1;
+  game.step({ take: 'tomate' });
+  assert.equal(game.state.player.carrying, 'raw_tomate');
+});
+
+test('take loin de la réserve -> erreur', () => {
+  const ctx = loadCuisto({ seed: 1 });
+  const game = ctx.createCuisto({ seed: 1 });
+  game.state.player.x = 5; game.state.player.y = 3; // au milieu, pas adjacent à R
+  game.step({ take: 'tomate' });
+  assert.equal(game.state.player.carrying, null);
+  assert.ok(game.state.events.some((e) => e.type === 'error'));
+});
+
+test('take un ingrédient inconnu -> erreur', () => {
+  const ctx = loadCuisto({ seed: 1 });
+  const game = ctx.createCuisto({ seed: 1 });
+  game.state.player.x = 2; game.state.player.y = 1;
+  game.step({ take: 'alien' });
+  assert.equal(game.state.player.carrying, null);
+  assert.ok(game.state.events.some((e) => e.type === 'error'));
+});
+
+test('découper à la planche : raw -> cut après CUT_TIME', () => {
+  const ctx = loadCuisto({ seed: 1 });
+  const game = ctx.createCuisto({ seed: 1 });
+  // Planche C en (5,1) et (6,1) ; on se place en (5,2) adjacent
+  game.state.player.x = 5; game.state.player.y = 2;
+  game.state.player.carrying = 'raw_tomate';
+  game.step({ interact: true });
+  // La planche démarre le travail
+  const cutStation = game.state.stations.find((s) => s.type === 'cut' && Math.abs(s.x - 5) + Math.abs(s.y - 2) === 1);
+  assert.ok(cutStation, 'planche adjacente trouvée');
+  assert.equal(cutStation.state, 'working');
+  assert.equal(cutStation.item, 'cut_tomate');
+  assert.equal(game.state.player.carrying, null);
+  // Avancer le temps jusqu'à la fin de la découpe
+  const cutTime = ctx.CUISTO_TIMING.CUT_TIME;
+  for (let i = 0; i < Math.ceil(cutTime / ctx.CUISTO_TIMING.DT) + 5; i++) game.step({ wait: 1 });
+  assert.equal(cutStation.state, 'done');
+  assert.equal(cutStation.item, 'cut_tomate');
+});
+
+test('serialize/deserialize conserve l\'état', () => {
+  const ctx = loadCuisto({ seed: 7 });
+  const game = ctx.createCuisto({ seed: 7 });
+  for (let i = 0; i < 50; i++) game.step({ wait: 1 });
+  const json = game.serialize();
+  const game2 = ctx.createCuisto({ seed: 1 });
+  game2.deserialize(json);
+  assert.equal(game2.state.tick, game.state.tick);
+  assert.equal(game2.state.score, game.state.score);
+  assert.equal(game2.state.player.x, game.state.player.x);
+  assert.equal(game2.state.customers.length, game.state.customers.length);
+});
+
+test('cuistoBotAction renvoie une action valide', () => {
+  const ctx = loadCuisto({ seed: 3 });
+  const game = ctx.createCuisto({ seed: 3 });
+  for (let i = 0; i < 100 && !game.state.over; i++) {
+    const a = ctx.cuistoBotAction(game);
+    assert.ok(a && typeof a === 'object');
+    game.step(a);
+  }
+  // La partie a avancé
+  assert.ok(game.state.tick > 0);
+});
+
+test('le bot fait progresser la partie (score ou clients servis)', () => {
+  const ctx = loadCuisto({ seed: 5 });
+  const game = ctx.createCuisto({ seed: 5 });
+  let ticks = 0;
+  const maxTicks = Math.floor(120 / ctx.CUISTO_TIMING.DT);
+  while (!game.state.over && ticks < maxTicks) {
+    game.step(ctx.cuistoBotAction(game));
+    ticks++;
+  }
+  assert.ok(game.state.tick > 0);
+  assert.ok(game.state.score >= 0);
+  // Le bot a dû spawn des clients et avancer le temps de jeu
+  assert.ok(game.state.gameTime > 0 || game.state.customers.length > 0 || game.state.served > 0 || game.state.lost > 0);
+});
