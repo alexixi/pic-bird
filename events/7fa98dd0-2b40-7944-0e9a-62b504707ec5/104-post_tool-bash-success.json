@@ -1,0 +1,45 @@
+{
+  "seq": 104,
+  "received_at": "2026-12-07T09:03:57.816725+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "l1rCwYY8G",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && echo \"---\" && git diff --stat && echo \"---\" && git log --oneline -3 && git branch --show-current"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && echo \"---\" && git diff --stat && echo \"---\" && git log --oneline -3 && git branch --show-current",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M cli/mcp.js",
+        "?? cli/mcp-viz.js",
+        "?? events/7fa98dd0-2b40-7944-0e9a-62b504707ec5/",
+        "?? events/f70c0fcf-47ca-127a-8d14-4fa16b13a64c/",
+        "?? mcp-activity.jsonl",
+        "?? mcp-viz.html",
+        "---",
+        " cli/mcp.js | 35 ++++++++++++++++++++++++++++++++++-",
+        " 1 file changed, 34 insertions(+), 1 deletion(-)",
+        "---",
+        "3f4e6b9 ci: workflow GitHub Actions (tests + couverture + smoke démo agent)",
+        "f3ae73f ci: script check-coverage avec seuils (lignes 80%, branches 75%, fonctions 80%)",
+        "c98cfc5 test(cuisto-dingo): take réserve, découpe planche, serialize/deserialize, bot",
+        "main",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

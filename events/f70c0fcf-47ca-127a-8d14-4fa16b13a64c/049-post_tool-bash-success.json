@@ -1,0 +1,51 @@
+{
+  "seq": 49,
+  "received_at": "2026-12-07T08:35:15.772499+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fx2Muk75G",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --test tests/run-tests.js 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --test tests/run-tests.js 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "ok 67 - CLI — save export puis import restaure la progression",
+        "  ---",
+        "  duration_ms: 2.507256",
+        "  type: 'test'",
+        "  ...",
+        "# Subtest: Parking — simulation déterministe avec le même seed",
+        "ok 68 - Parking — simulation déterministe avec le même seed",
+        "  ---",
+        "  duration_ms: 34.382213",
+        "  type: 'test'",
+        "  ...",
+        "1..68",
+        "# tests 68",
+        "# suites 0",
+        "# pass 68",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 564.796536",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 767
+  }
+}

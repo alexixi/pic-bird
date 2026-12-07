@@ -1,0 +1,48 @@
+{
+  "seq": 33,
+  "received_at": "2026-12-07T08:49:42.617446+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "y8Vgi2VNU",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "old_string": [
+        "  if (method === 'tools/call') {",
+        "    if (isNotification) return;",
+        "    const name = params && params.name;",
+        "    const args = params && params.arguments;",
+        "    try {",
+        "      const result = callTool(name, args);",
+        "      send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false } });",
+        "    } catch (e) {",
+        "      send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: 'Erreur: ' + e.message }], isError: true } });",
+        "    }",
+        "    return;",
+        "  }"
+      ],
+      "new_string": [
+        "  if (method === 'tools/call') {",
+        "    if (isNotification) return;",
+        "    const name = params && params.name;",
+        "    const args = params && params.arguments;",
+        "    const t0 = Date.now();",
+        "    try {",
+        "      const result = callTool(name, args);",
+        "      logActivity({ event: 'call', tool: name, args: summarizeArgs(args), durationMs: Date.now() - t0, ok: true });",
+        "      send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false } });",
+        "    } catch (e) {",
+        "      logActivity({ event: 'call', tool: name, args: summarizeArgs(args), durationMs: Date.now() - t0, ok: false, error: e.message });",
+        "      send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: 'Erreur: ' + e.message }], isError: true } });",
+        "    }",
+        "    return;",
+        "  }"
+      ]
+    }
+  }
+}

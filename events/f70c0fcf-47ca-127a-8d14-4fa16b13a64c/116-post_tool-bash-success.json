@@ -1,0 +1,40 @@
+{
+  "seq": 116,
+  "received_at": "2026-12-07T08:39:20.695658+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oBL6BlNvq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -8; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/check-coverage.js 2>&1 | tail -8; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "#  plan-de-table.test.js   | 100.00 |   100.00 |  100.00 | ",
+        "# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+        "# all files                |  84.04 |    82.60 |   86.26 | ",
+        "# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+        "# end of coverage report",
+        "",
+        "[check-coverage] Couverture globale : lignes 84.04% (min 80%), branches 82.6% (min 75%), fonctions 86.26% (min 80%).",
+        "[check-coverage] ✅ Seuils atteints.",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1143
+  }
+}

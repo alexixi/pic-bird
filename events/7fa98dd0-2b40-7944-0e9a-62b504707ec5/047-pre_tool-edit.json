@@ -1,0 +1,37 @@
+{
+  "seq": 47,
+  "received_at": "2026-12-07T08:51:42.254499+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HXBsYYtVf",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js",
+      "old_string": [
+        "// </script> ne doit jamais apparaître dans les données embarquées",
+        "const dataJson = JSON.stringify(entries).replace(/</g, '\\\\u003c');",
+        "",
+        "const html = HTML.replace('/*__DATA__*/', dataJson).replace('/*__SOURCE__*/', logFile.replace(/&/g, '&amp;').replace(/</g, '&lt;'));",
+        "fs.writeFileSync(outFile, html);",
+        "",
+        "const calls = entries.filter((e) => e.event === 'call');",
+        "const sessions = entries.filter((e) => e.event === 'session_start');",
+        "console.log('Visualisation générée : ' + outFile);",
+        "console.log('  source : ' + logFile + ' (' + entries.length + ' événements, ' + sessions.length + ' session(s), ' + calls.length + ' appel(s) d\\'outil)');",
+        "",
+        "const HTML = `<!DOCTYPE html>"
+      ],
+      "new_string": [
+        "// </script> ne doit jamais apparaître dans les données embarquées",
+        "const dataJson = JSON.stringify(entries).replace(/</g, '\\\\u003c');",
+        "",
+        "const HTML = `<!DOCTYPE html>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "seq": 2,
+  "received_at": "2026-12-07T08:47:56.778868+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-bdc8e734cbe02e906f0ce4e4af81b2f4",
+    "input_kind": "user",
+    "prompt": "Est-ce que tu peux faire une visualisation pour qu'on voit quand un agent joue par mcp ?"
+  }
+}

@@ -16,9 +16,38 @@
    ============================================================ */
 
 const core = require('./core');
+const fs = require('fs');
+const path = require('path');
 
 const PROTOCOL_VERSION = '2024-11-05';
 const SERVER_INFO = { name: 'picbird', version: '1.0.0' };
+
+// --- Journal d'activité MCP (visualisable avec cli/mcp-viz.js) ---
+// Chaque session agent (initialize -> fin de stdin) et chaque appel
+// d'outil est journalisé en JSON Lines, JAMAIS sur stdout (protocole
+// JSON-RPC). Chemin : $PICBIRD_MCP_LOG, défaut <racine>/mcp-activity.jsonl,
+// "off" désactive le journal.
+const MCP_LOG = process.env.PICBIRD_MCP_LOG === 'off'
+  ? null
+  : (process.env.PICBIRD_MCP_LOG || path.join(core.ROOT, 'mcp-activity.jsonl'));
+
+function logActivity(entry) {
+  if (!MCP_LOG) return;
+  try {
+    fs.appendFileSync(MCP_LOG, JSON.stringify(Object.assign({ ts: new Date().toISOString() }, entry)) + '\n');
+  } catch (e) { /* un log défaillant ne doit jamais casser le protocole */ }
+}
+
+// Tronque les longues valeurs (scripts de conduite, etc.) pour le journal.
+function summarizeArgs(args) {
+  if (!args || typeof args !== 'object') return args;
+  const out = {};
+  for (const k of Object.keys(args)) {
+    const v = args[k];
+    out[k] = (typeof v === 'string' && v.length > 120) ? v.slice(0, 120) + '…' : v;
+  }
+  return out;
+}
 
 const SAVE_PROP = {
   save: { type: 'string', description: 'Chemin du fichier de sauvegarde (défaut: ./picbird-save.json ou $PICBIRD_SAVE)' }
@@ -110,6 +139,7 @@ function handle(msg) {
   const isNotification = id === undefined || id === null;
 
   if (method === 'initialize') {
+    logActivity({ event: 'session_start', clientProtocol: params && params.protocolVersion, server: SERVER_INFO.name + '@' + SERVER_INFO.version });
     send({
       jsonrpc: '2.0', id,
       result: {
@@ -130,10 +160,13 @@ function handle(msg) {
     if (isNotification) return;
     const name = params && params.name;
     const args = params && params.arguments;
+    const t0 = Date.now();
     try {
       const result = callTool(name, args);
+      logActivity({ event: 'call', tool: name, args: summarizeArgs(args), durationMs: Date.now() - t0, ok: true });
       send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false } });
     } catch (e) {
+      logActivity({ event: 'call', tool: name, args: summarizeArgs(args), durationMs: Date.now() - t0, ok: false, error: e.message });
       send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: 'Erreur: ' + e.message }], isError: true } });
     }
     return;
@@ -158,4 +191,4 @@ process.stdin.on('data', (chunk) => {
     handle(msg);
   }
 });
-process.stdin.on('end', () => process.exit(0));
+process.stdin.on('end', () => { logActivity({ event: 'session_end' }); process.exit(0); });

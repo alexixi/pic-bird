@@ -1,0 +1,27 @@
+{
+  "seq": 60,
+  "received_at": "2026-12-07T08:52:26.577119+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "iJjtADVRC",
+    "tool_input": {
+      "file_path": "/tmp/check-viz.js",
+      "new_string": "const m = html.match(/const DATA = (\\[[\\s\\S]*?\\]);/);",
+      "old_string": "const m = html.match(/const DATA = (\\[.*\\]);\\n/s);"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/tmp/check-viz.js",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 208
+  }
+}

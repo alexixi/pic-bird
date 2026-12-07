@@ -1,0 +1,52 @@
+{
+  "seq": 68,
+  "received_at": "2026-12-07T08:52:45.379165+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hCzFLU9IR",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/mcp-viz.js && node /tmp/check-viz.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/mcp-viz.js && node /tmp/check-viz.js",
+      "returncode": 1,
+      "stderr": [
+        "<anonymous_script>:87",
+        "}).join('') || '<div class=\"vide\">Aucun appel d'outil.</div>';",
+        "                                                ^^^^^",
+        "",
+        "SyntaxError: Unexpected identifier 'outil'",
+        "    at new Function (<anonymous>)",
+        "    at Object.<anonymous> (/tmp/check-viz.js:25:1)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+        "    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+        "    at Module._load (node:internal/modules/cjs/loader:1309:12)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+        "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+        "    at node:internal/main/run_main_module:36:49",
+        "",
+        "Node.js v22.23.4",
+        ""
+      ],
+      "stdout": [
+        "Visualisation générée : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-viz.html",
+        "  source : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-activity.jsonl (24 événements, 1 session(s), 22 appel(s) d'outil)",
+        "DATA ok : 24 événements, 22 appels, 1 erreur(s)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 306
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seq": 52,
+  "received_at": "2026-12-07T08:51:47.856036+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FusPmQF9f",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check cli/mcp-viz.js && node cli/mcp-viz.js && ls -la mcp-viz.html mcp-activity.jsonl"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --check cli/mcp-viz.js && node cli/mcp-viz.js && ls -la mcp-viz.html mcp-activity.jsonl",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Visualisation générée : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-viz.html",
+        "  source : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-activity.jsonl (24 événements, 1 session(s), 22 appel(s) d'outil)",
+        "-rw-r--r--. 1 alexisgb alexisgb  3626  7 déc.  09:51 mcp-activity.jsonl",
+        "-rw-r--r--. 1 alexisgb alexisgb 13710  7 déc.  09:51 mcp-viz.html",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 501
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 16,
+  "received_at": "2026-12-07T08:48:24.474621+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ze38YeQSr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/events && grep -rl \"mcp\\|picbird\" . 2>/dev/null | head -5; echo \"---\"; for d in */; do echo \"$d: $(ls $d | wc -l) fichiers\"; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/events && grep -rl \"mcp\\|picbird\" . 2>/dev/null | head -5; echo \"---\"; for d in */; do echo \"$d: $(ls $d | wc -l) fichiers\"; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./990a4570-168e-665d-a62b-86fee457fbc3/005-post_tool-read_file-success.json",
+        "./990a4570-168e-665d-a62b-86fee457fbc3/097-pre_tool-bash.json",
+        "./990a4570-168e-665d-a62b-86fee457fbc3/098-post_tool-bash-success.json",
+        "./990a4570-168e-665d-a62b-86fee457fbc3/102-post_tool-bash-success.json",
+        "./990a4570-168e-665d-a62b-86fee457fbc3/111-pre_tool-todo.json",
+        "---",
+        "31a87342-16a7-889d-6191-b06a97a8dd2b/: 393 fichiers",
+        "5693c30d-5fd7-f4c4-c950-f04c2c10ca88/: 2 fichiers",
+        "7fa98dd0-2b40-7944-0e9a-62b504707ec5/: 15 fichiers",
+        "8728220a-e126-c713-085c-3ace8d0af528/: 190 fichiers",
+        "990a4570-168e-665d-a62b-86fee457fbc3/: 190 fichiers",
+        "9f04e5ef-d8d2-dcf6-6b93-1427025fd0f7/: 275 fichiers",
+        "bd12004e-c1f7-1684-f133-04aa84b0a3f7/: 81 fichiers",
+        "c0915e23-a445-d949-5352-dac02ac82758/: 43 fichiers",
+        "cfb886c8-71e5-107d-7d33-01d6313e8f40/: 126 fichiers",
+        "f70c0fcf-47ca-127a-8d14-4fa16b13a64c/: 135 fichiers",
+        "f9278ffe-8de0-b558-b3a4-00478cc2e973/: 92 fichiers",
+        "ffcce207-f226-a875-30b2-455b2a38a6a4/: 375 fichiers",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 13197
+  }
+}

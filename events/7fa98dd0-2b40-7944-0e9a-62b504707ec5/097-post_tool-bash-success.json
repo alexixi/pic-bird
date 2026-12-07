@@ -1,0 +1,44 @@
+{
+  "seq": 97,
+  "received_at": "2026-12-07T08:59:23.018322+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2OlcglAlN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node /tmp/picbird-demo-mcp2.js && echo \"=== 2 sessions dans le journal ===\" && grep -c session_start mcp-activity.jsonl && node cli/mcp-viz.js && node /tmp/check-viz.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node /tmp/picbird-demo-mcp2.js && echo \"=== 2 sessions dans le journal ===\" && grep -c session_start mcp-activity.jsonl && node cli/mcp-viz.js && node /tmp/check-viz.js",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "> status",
+        "> photo 80",
+        "> parking state 1",
+        "> outil inconnu",
+        "> cuisto status",
+        "Session 2 terminée.",
+        "=== 2 sessions dans le journal ===",
+        "2",
+        "Visualisation générée : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-viz.html",
+        "  source : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-activity.jsonl (31 événements, 2 session(s), 27 appel(s) d'outil)",
+        "DATA ok : 31 événements, 2 session(s), 27 appel(s), 2 erreur(s)",
+        "rendu client -> sessions: 2 | barres: 27 | lignes tableau: 27 | outils distincts: 15",
+        "Rendu client OK ✅",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3464
+  }
+}

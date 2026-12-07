@@ -1,0 +1,48 @@
+{
+  "seq": 6,
+  "received_at": "2026-12-07T08:48:00.886633+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fgoYr9cjo",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && ls /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && ls /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "AGENT.md",
+        "AGENTS.md",
+        "cli",
+        "events",
+        "picbird-save.json",
+        "README.md",
+        "report.md",
+        "src",
+        "tests",
+        "agent-demo.js",
+        "check-coverage.js",
+        "core.js",
+        "mcp.js",
+        "picbird.js",
+        "README.md",
+        "solve-in-context.js",
+        "test-helpers.js",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 236
+  }
+}

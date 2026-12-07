@@ -1,0 +1,30 @@
+{
+  "seq": 82,
+  "received_at": "2026-12-07T08:53:36.537456+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "gVB7Qi0R2",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js",
+      "new_string": "}).join('') || '<div class=\\\"vide\\\">Aucun appel d&apos;outil.</div>';",
+      "old_string": "}).join('') || '<div class=\\\"vide\\\">Aucun appel d\\\\\\\\'outil.</div>';"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": [
+      "old_string not found in /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js; the closest match (88% similar) starts at line 192:",
+      "}).join('') || '<div class=\"vide\">Aucun appel d\\'outil.</div>';"
+    ],
+    "tool_error": [
+      "old_string not found in /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js; the closest match (88% similar) starts at line 192:",
+      "}).join('') || '<div class=\"vide\">Aucun appel d\\'outil.</div>';"
+    ],
+    "duration_ms": 51
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 53,
+  "received_at": "2026-12-07T08:35:28.956390+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3878aa8fef138c8b69f7d5219e63e7f4",
+    "prompt": "découpe en commit"
+  }
+}

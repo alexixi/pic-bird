@@ -1,0 +1,30 @@
+{
+  "seq": 133,
+  "received_at": "2026-12-07T08:39:46.477602+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-0049e8874a8eb394eb8aa10e42a19232",
+    "response_text": [
+      "CI en place, 3 commits :",
+      "",
+      "```",
+      "3f4e6b9 ci: workflow GitHub Actions (tests + couverture + smoke démo agent)",
+      "f3ae73f ci: script check-coverage avec seuils (lignes 80%, branches 75%, fonctions 80%)",
+      "c98cfc5 test(cuisto-dingo): take réserve, découpe planche, serialize/deserialize, bot",
+      "```",
+      "",
+      "**Fichiers ajoutés :**",
+      "",
+      "- `.github/workflows/tests.yml` — déclenché sur push/PR vers `main`, Node 22, lance `node cli/check-coverage.js` puis la démo agent comme smoke test",
+      "- `cli/check-coverage.js` — lance `node --test --experimental-test-coverage`, parse le rapport TAP, **exit 1 si sous le seuil** (seuils surchargeables : `--lines N --branches N --functions N`)",
+      "",
+      "**Seuils actuels :** lignes 80%, branches 75%, fonctions 80% — couverture réelle : **84.0% / 82.6% / 86.3%**, donc la CI passe avec marge. En cas de régression sous un seuil, le job échoue et bloque la PR."
+    ]
+  }
+}

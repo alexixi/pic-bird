@@ -1,0 +1,43 @@
+{
+  "seq": 87,
+  "received_at": "2026-12-07T08:53:53.592825+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "M4CZBXszu",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Ajouter un journal d'activité (JSONL) dans cli/mcp.js",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer cli/mcp-viz.js : génère une page HTML autonome de visualisation",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Générer des vraies données en faisant jouer un agent via MCP (spawn JSON-RPC)",
+          "status": "completed",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "content": "Générer mcp-viz.html et vérifier le rendu + tests existants (check-coverage)",
+          "status": "completed",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "seq": 64,
+  "received_at": "2026-12-07T08:52:42.736417+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "coxAJmyCi",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js",
+      "old_string": "const DATA = /*__DATA__*/[];",
+      "new_string": "const DATA = /*__DATA__*/;"
+    }
+  }
+}

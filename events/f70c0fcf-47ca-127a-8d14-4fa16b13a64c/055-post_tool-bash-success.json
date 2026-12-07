@@ -1,0 +1,46 @@
+{
+  "seq": 55,
+  "received_at": "2026-12-07T08:35:34.388332+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "S0WhFnGBn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status && echo \"---\" && git log --oneline -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status && echo \"---\" && git log --oneline -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Sur la branche main",
+        "Votre branche est à jour avec 'origin/main'.",
+        "",
+        "Fichiers non suivis:",
+        "  (utilisez \"git add <fichier>...\" pour inclure dans ce qui sera validé)",
+        "\tevents/f70c0fcf-47ca-127a-8d14-4fa16b13a64c/",
+        "\ttests/",
+        "",
+        "aucune modification ajoutée à la validation mais des fichiers non suivis sont présents (utilisez \"git add\" pour les suivre)",
+        "---",
+        "c31d5f9 chore(events): push events",
+        "c089fb3 chore(events): push events",
+        "5ae9c79 Merge remote-tracking branch 'refs/remotes/origin/main'",
+        "3f5eccb fix(cuisto-dingo): joueur 5x plus rapide (MOVE_TIME 0.25 -> 0.05 s)",
+        "52f9e3e chore(rapport): ajouts au rapport",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 58
+  }
+}

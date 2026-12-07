@@ -1,0 +1,42 @@
+{
+  "seq": 18,
+  "received_at": "2026-12-07T08:48:27.443082+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xVhXghJ3p",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/events && grep -rl \"mcp__\" . 2>/dev/null | head -3; echo \"---noms de tools---\"; grep -h '\"tool_name\"' -r . 2>/dev/null | sort | uniq -c | sort -rn | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/events && grep -rl \"mcp__\" . 2>/dev/null | head -3; echo \"---noms de tools---\"; grep -h '\"tool_name\"' -r . 2>/dev/null | sort | uniq -c | sort -rn | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./7fa98dd0-2b40-7944-0e9a-62b504707ec5/017-pre_tool-bash.json",
+        "---noms de tools---",
+        "    607     \"tool_name\": \"file_system.bash\",",
+        "    518     \"tool_name\": \"file_system.edit\",",
+        "    234     \"tool_name\": \"file_system.search_replace\",",
+        "    206     \"tool_name\": \"file_system.read_file\",",
+        "    114     \"tool_name\": \"file_system.write_file\",",
+        "     55     \"tool_name\": \"file_system.bash\"",
+        "     42     \"tool_name\": \"vibe.todo\",",
+        "      8     \"tool_name\": \"skill.read\",",
+        "      6     \"tool_name\": \"ui.ask_user_question\",",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 746
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "seq": 100,
+  "received_at": "2026-12-07T08:59:41.162962+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-ed4e3296fd8ece6ce43d68c0d527d0ce",
+    "response_text": [
+      "Test réussi ✅",
+      "",
+      "**Ce qu'on a fait jouer comme \"agents\" via MCP** (deux sessions, journalisées dans `mcp-activity.jsonl`) :",
+      "- **Session 1** : parcours complet — photo à 120 pts, Plan de Table solve/validate ×3, Parking solve (13,7 s) puis drive, Cuisto auto, + une erreur volontaire (placement `\"bidon\"`)",
+      "- **Session 2** : consultation courte — status, photo à 80, parking state, un appel vers un outil inexistant `picbird_xxx` (erreur), cuisto status",
+      "",
+      "**Résultat** : 31 événements, 2 sessions, 27 appels, 2 erreurs.",
+      "",
+      "**La visualisation** (`node cli/mcp-viz.js` → `mcp-viz.html`) affiche maintenant :",
+      "- **2 pistes** dans la timeline (une par session agent), 27 barres colorées par jeu, les 2 erreurs en rouge — on voit notamment la grosse barre de 13,7 s du `picbird_parking_solve`",
+      "- 5 cartes de stats, le graphique par outil (15 outils distincts), et le tableau filtrable avec heure/durée/args de chaque appel",
+      "",
+      "**Vérifications effectuées** : le script client de la page a été exécuté sans erreur et produit exactement 2 pistes / 27 barres / 27 lignes ; la page répond en HTTP 200 (14,5 Ko). Les tests du projet passent toujours (`check-coverage` : seuils atteints).",
+      "",
+      "Pour la voir de vos yeux : ouvrez `mcp-viz.html` dans un navigateur (ou servez le dossier, ex. `python3 -m http.server`, puis `http://localhost:8000/mcp-viz.html`). À chaque fois qu'un agent joue via `node cli/mcp.js`, le journal s'enrichit — régénérez la page avec `node cli/mcp-viz.js` pour la mettre à jour."
+    ]
+  }
+}

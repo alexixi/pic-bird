@@ -1,0 +1,50 @@
+{
+  "seq": 46,
+  "received_at": "2026-12-07T08:51:34.534520+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "H8rf0TSWc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -c '\"ok\":false' mcp-activity.jsonl; grep '\"ok\":false' mcp-activity.jsonl | head -1; node cli/mcp-viz.js && ls -la mcp-viz.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -c '\"ok\":false' mcp-activity.jsonl; grep '\"ok\":false' mcp-activity.jsonl | head -1; node cli/mcp-viz.js && ls -la mcp-viz.html",
+      "returncode": 1,
+      "stderr": [
+        "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js:42",
+        "const html = HTML.replace('/*__DATA__*/', dataJson).replace('/*__SOURCE__*/', logFile.replace(/&/g, '&amp;').replace(/</g, '&lt;'));",
+        "             ^",
+        "",
+        "ReferenceError: Cannot access 'HTML' before initialization",
+        "    at Object.<anonymous> (/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp-viz.js:42:14)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+        "    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+        "    at Module._load (node:internal/modules/cjs/loader:1309:12)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+        "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+        "    at node:internal/main/run_main_module:36:49",
+        "",
+        "Node.js v22.23.4",
+        ""
+      ],
+      "stdout": [
+        "1",
+        "{\"ts\":\"2026-12-07T08:51:15.539Z\",\"event\":\"call\",\"tool\":\"picbird_plan_score\",\"args\":{\"level\":0,\"placement\":\"bidon\"},\"durationMs\":2,\"ok\":false,\"error\":\"segment invalide (attendu invité:table:siège): bidon\"}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 272
+  }
+}

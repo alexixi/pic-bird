@@ -1,0 +1,46 @@
+{
+  "seq": 95,
+  "received_at": "2026-12-07T08:37:37.998182+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "R1bxV537c",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git log --oneline -6 && echo \"---\" && node --test 2>&1 | tail -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git log --oneline -6 && echo \"---\" && node --test 2>&1 | tail -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "4223d25 test(cuisto-dingo): grille, moteur, déterminisme seed, déplacements joueur",
+        "da8e2d9 test(cli): parsing placement/script, sauvegarde, progression, parking drive, export/import",
+        "102c773 test(parking-panic): engine, sim, collisions OBB, niveaux, trafic, déterminisme",
+        "f393957 test(plan-de-table): scoring, validation placement, structure niveaux",
+        "221f29c test: helpers communs (charge les moteurs des jeux via vm)",
+        "c31d5f9 chore(events): push events",
+        "---",
+        "# tests 62",
+        "# suites 0",
+        "# pass 62",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 611.225227",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 824
+  }
+}

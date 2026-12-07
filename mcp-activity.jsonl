@@ -1,0 +1,31 @@
+{"ts":"2026-12-07T08:51:10.817Z","event":"session_start","clientProtocol":"2024-11-05","server":"picbird@1.0.0"}
+{"ts":"2026-12-07T08:51:11.377Z","event":"call","tool":"picbird_status","args":{},"durationMs":11,"ok":true}
+{"ts":"2026-12-07T08:51:11.633Z","event":"call","tool":"picbird_catchbird_photo","args":{"score":120},"durationMs":4,"ok":true}
+{"ts":"2026-12-07T08:51:11.936Z","event":"call","tool":"picbird_catchbird_status","args":{},"durationMs":1,"ok":true}
+{"ts":"2026-12-07T08:51:12.141Z","event":"call","tool":"picbird_plan_levels","args":{},"durationMs":2,"ok":true}
+{"ts":"2026-12-07T08:51:12.460Z","event":"call","tool":"picbird_plan_solve","args":{"level":0,"seed":7},"durationMs":67,"ok":true}
+{"ts":"2026-12-07T08:51:12.716Z","event":"call","tool":"picbird_plan_score","args":{"level":0,"placement":"0:0:2,1:0:3,2:0:0,3:0:1,4:1:3,5:1:2,6:1:0,7:1:1"},"durationMs":4,"ok":true}
+{"ts":"2026-12-07T08:51:12.928Z","event":"call","tool":"picbird_plan_validate","args":{"level":0,"placement":"0:0:2,1:0:3,2:0:0,3:0:1,4:1:3,5:1:2,6:1:0,7:1:1"},"durationMs":10,"ok":true}
+{"ts":"2026-12-07T08:51:13.342Z","event":"call","tool":"picbird_plan_solve","args":{"level":1,"seed":7},"durationMs":112,"ok":true}
+{"ts":"2026-12-07T08:51:13.598Z","event":"call","tool":"picbird_plan_score","args":{"level":1,"placement":"0:0:2,1:0:1,2:0:0,3:0:3,4:1:2,5:1:1,6:1:0,7:1:3,8:2:1,9:2:2,10:2:3,11:2:0"},"durationMs":4,"ok":true}
+{"ts":"2026-12-07T08:51:13.811Z","event":"call","tool":"picbird_plan_validate","args":{"level":1,"placement":"0:0:2,1:0:1,2:0:0,3:0:3,4:1:2,5:1:1,6:1:0,7:1:3,8:2:1,9:2:2,10:2:3,11:2:0"},"durationMs":11,"ok":true}
+{"ts":"2026-12-07T08:51:14.761Z","event":"call","tool":"picbird_plan_solve","args":{"level":2,"seed":7},"durationMs":645,"ok":true}
+{"ts":"2026-12-07T08:51:15.021Z","event":"call","tool":"picbird_plan_score","args":{"level":2,"placement":"0:1:3,1:1:2,2:1:0,3:1:1,4:0:2,5:0:1,6:0:3,7:0:0,8:2:0,9:2:1,10:2:3,11:2:2,12:3:1,13:3:2,14:3:0,15:3:3"},"durationMs":3,"ok":true}
+{"ts":"2026-12-07T08:51:15.235Z","event":"call","tool":"picbird_plan_validate","args":{"level":2,"placement":"0:1:3,1:1:2,2:1:0,3:1:1,4:0:2,5:0:1,6:0:3,7:0:0,8:2:0,9:2:1,10:2:3,11:2:2,12:3:1,13:3:2,14:3:0,15:3:3"},"durationMs":10,"ok":true}
+{"ts":"2026-12-07T08:51:15.539Z","event":"call","tool":"picbird_plan_score","args":{"level":0,"placement":"bidon"},"durationMs":2,"ok":false,"error":"segment invalide (attendu invité:table:siège): bidon"}
+{"ts":"2026-12-07T08:51:15.800Z","event":"call","tool":"picbird_parking_levels","args":{},"durationMs":9,"ok":true}
+{"ts":"2026-12-07T08:51:16.057Z","event":"call","tool":"picbird_parking_state","args":{"level":0},"durationMs":4,"ok":true}
+{"ts":"2026-12-07T08:51:30.088Z","event":"call","tool":"picbird_parking_solve","args":{"level":0,"seed":3},"durationMs":13729,"ok":true}
+{"ts":"2026-12-07T08:51:30.520Z","event":"call","tool":"picbird_parking_drive","args":{"level":0,"script":"0.25:up+right; 0.25:up+right; 0.25:up+right; 0.25:up; 0.25:up; 0.25:up+left; 0.25:up+right; 0.25:up; 0.25:up; 0.25:up+le…","seed":3},"durationMs":30,"ok":true}
+{"ts":"2026-12-07T08:51:30.880Z","event":"call","tool":"picbird_cuisto_info","args":{},"durationMs":8,"ok":true}
+{"ts":"2026-12-07T08:51:31.152Z","event":"call","tool":"picbird_cuisto_auto","args":{"seed":1,"maxTime":60},"durationMs":20,"ok":true}
+{"ts":"2026-12-07T08:51:31.554Z","event":"call","tool":"picbird_cuisto_status","args":{},"durationMs":0,"ok":true}
+{"ts":"2026-12-07T08:51:31.760Z","event":"call","tool":"picbird_status","args":{},"durationMs":4,"ok":true}
+{"ts":"2026-12-07T08:51:31.963Z","event":"session_end"}
+{"ts":"2026-12-07T08:59:19.891Z","event":"session_start","clientProtocol":"2024-11-05","server":"picbird@1.0.0"}
+{"ts":"2026-12-07T08:59:20.634Z","event":"call","tool":"picbird_status","args":{},"durationMs":19,"ok":true}
+{"ts":"2026-12-07T08:59:21.042Z","event":"call","tool":"picbird_catchbird_photo","args":{"score":80},"durationMs":6,"ok":true}
+{"ts":"2026-12-07T08:59:21.556Z","event":"call","tool":"picbird_parking_state","args":{"level":1},"durationMs":12,"ok":true}
+{"ts":"2026-12-07T08:59:21.959Z","event":"call","tool":"picbird_xxx","args":{},"durationMs":0,"ok":false,"error":"Outil inconnu: picbird_xxx"}
+{"ts":"2026-12-07T08:59:22.262Z","event":"call","tool":"picbird_cuisto_status","args":{},"durationMs":1,"ok":true}
+{"ts":"2026-12-07T08:59:22.566Z","event":"session_end"}

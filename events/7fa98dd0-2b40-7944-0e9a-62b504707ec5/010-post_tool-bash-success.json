@@ -1,0 +1,35 @@
+{
+  "seq": 10,
+  "received_at": "2026-12-07T08:48:03.569275+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DylmDbeE0",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"log\\|journal\\|history\\|timestamp\\|Date\" cli/mcp.js | head -30 && echo \"===\" && wc -l cli/mcp.js cli/core.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && grep -n \"log\\|journal\\|history\\|timestamp\\|Date\" cli/mcp.js | head -30 && echo \"===\" && wc -l cli/mcp.js cli/core.js",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "===",
+        "  161 cli/mcp.js",
+        "  760 cli/core.js",
+        "  921 total",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 53
+  }
+}

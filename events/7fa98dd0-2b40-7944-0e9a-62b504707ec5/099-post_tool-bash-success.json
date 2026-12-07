@@ -1,0 +1,34 @@
+{
+  "seq": 99,
+  "received_at": "2026-12-07T08:59:29.093233+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6hxmgWpy8",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && (python3 -m http.server 8765 >/dev/null 2>&1 & echo $! > /tmp/http.pid) && sleep 1 && curl -s -o /dev/null -w \"HTTP %{http_code}, %{size_download} octets\\n\" http://127.0.0.1:8765/mcp-viz.html && curl -s http://127.0.0.1:8765/mcp-viz.html | grep -o \"<title>[^<]*</title>\" && curl -s http://127.0.0.1:8765/mcp-viz.html | grep -c 'picbird_parking_solve' && kill $(cat /tmp/http.pid)"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && (python3 -m http.server 8765 >/dev/null 2>&1 & echo $! > /tmp/http.pid) && sleep 1 && curl -s -o /dev/null -w \"HTTP %{http_code}, %{size_download} octets\\n\" http://127.0.0.1:8765/mcp-viz.html && curl -s http://127.0.0.1:8765/mcp-viz.html | grep -o \"<title>[^<]*</title>\" && curl -s http://127.0.0.1:8765/mcp-viz.html | grep -c 'picbird_parking_solve' && kill $(cat /tmp/http.pid)",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "HTTP 200, 14501 octets",
+        "<title>Pic'Bird — activité MCP des agents</title>",
+        "1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1175
+  }
+}

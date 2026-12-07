@@ -1,0 +1,29 @@
+{
+  "seq": 89,
+  "received_at": "2026-12-07T08:54:02.736373+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-bdc8e734cbe02e906f0ce4e4af81b2f4",
+    "response_text": [
+      "Oui — c'est en place. Dès qu'un agent joue via MCP, on peut maintenant voir quand et quoi :",
+      "",
+      "**Ce qui a été ajouté**",
+      "",
+      "- `cli/mcp.js` (modifié) : journalise chaque session agent dans `mcp-activity.jsonl` (JSONL, jamais sur stdout pour ne pas casser le protocole JSON-RPC) — `session_start` au `initialize`, chaque appel `picbird_*` avec heure, outil, arguments tronqués, durée, OK/erreur, puis `session_end` à la déconnexion. Chemin surchargeable via `PICBIRD_MCP_LOG`, désactivable avec `PICBIRD_MCP_LOG=off`.",
+      "- `cli/mcp-viz.js` (nouveau) : `node cli/mcp-viz.js` génère **`mcp-viz.html`**, une page autonome (zéro dépendance) à ouvrir dans un navigateur avec :",
+      "  - une **timeline** : une piste par session agent, chaque appel = une barre positionnée dans le temps, colorée par jeu (Catch Bird ambre, Plan de Table bleu, Parking vert, Cuisto violet, gris pour statut/sauvegarde, **rouge = erreur**), largeur ∝ durée, tooltip avec heure/durée/args ;",
+      "  - des **stats** (sessions, appels, erreurs, temps cumulé, plage horaire) et un **graphique par outil** ;",
+      "  - un **tableau détaillé** filtrable.",
+      "",
+      "**Vérifié avec de vraies données** : j'ai fait jouer un faux client MCP (`node cli/mcp.js` en JSON-RPC stdio : photo à 120, plan solve/validate ×3, parking solve/drive, cuisto auto, + une erreur volontaire) → 24 événements journalisés, `mcp-viz.html` généré, le script client exécuté sans erreur (22 barres, 14 outils, 1 erreur rouge), et `check-coverage.js` passe toujours (84.04% lignes, seuils atteints).",
+      "",
+      "Pour voir une vraie session d'agent : connectez votre client MCP à `node cli/mcp.js`, jouez, puis régénérez la page avec `node cli/mcp-viz.js`. Rien n'a été commité."
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "seq": 51,
+  "received_at": "2026-12-07T08:35:19.016943+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kC0debfJm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/agent-demo.js --fresh 2>&1 | tail -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node cli/agent-demo.js --fresh 2>&1 | tail -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== 3. Parking Panic — auto sur les batailles/épi, itératif sur un créneau ===",
+        "  niveau 0 (Première place) : garé en 6.6 s, 0 choc(s) -> enregistré",
+        "  niveau 1 (Entre deux voitures) : garé en 6.4 s, 0 choc(s) -> enregistré",
+        "  niveau 3 (Bataille serrée) : garé en 6.8 s, 0 choc(s) -> enregistré",
+        "  niveau 4 (Parking en épi) : garé en 7.8 s, 0 choc(s) -> enregistré",
+        "  créneau niveau 2 : success=true score=27.9 s, chocs=0 (141 appels drive)",
+        "",
+        "=== état final ===",
+        "parcours :",
+        "  Catch Bird — REUSSI — Record 120 pts · 1 photo",
+        "  Plan de Table — REUSSI — Niveaux réussis 3/3 · meilleure ambiance 92 %",
+        "  Parking Panic — REUSSI — Niveaux réussis 5/8",
+        "  Cuisto Dingo — débloqué — Aucune partie pour le moment (objectif 150 pts)",
+        "",
+        "Parcours non terminé (voir ci-dessus).",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1417
+  }
+}

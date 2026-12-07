@@ -1,0 +1,44 @@
+{
+  "seq": 132,
+  "received_at": "2026-12-07T08:39:43.549582+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DkfPhhX2T",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git log --oneline -9 && echo \"---\" && node cli/check-coverage.js 2>&1 | tail -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git log --oneline -9 && echo \"---\" && node cli/check-coverage.js 2>&1 | tail -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "3f4e6b9 ci: workflow GitHub Actions (tests + couverture + smoke démo agent)",
+        "f3ae73f ci: script check-coverage avec seuils (lignes 80%, branches 75%, fonctions 80%)",
+        "c98cfc5 test(cuisto-dingo): take réserve, découpe planche, serialize/deserialize, bot",
+        "4223d25 test(cuisto-dingo): grille, moteur, déterminisme seed, déplacements joueur",
+        "da8e2d9 test(cli): parsing placement/script, sauvegarde, progression, parking drive, export/import",
+        "102c773 test(parking-panic): engine, sim, collisions OBB, niveaux, trafic, déterminisme",
+        "f393957 test(plan-de-table): scoring, validation placement, structure niveaux",
+        "221f29c test: helpers communs (charge les moteurs des jeux via vm)",
+        "c31d5f9 chore(events): push events",
+        "---",
+        "",
+        "[check-coverage] Couverture globale : lignes 84.04% (min 80%), branches 82.6% (min 75%), fonctions 86.26% (min 80%).",
+        "[check-coverage] ✅ Seuils atteints.",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1121
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 108,
+  "received_at": "2026-12-07T08:39:00.975859+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/f70c0fcf-47ca-127a-8d14-4fa16b13a64c",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "j68J3NA8v",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --test tests/cuisto-dingo.test.js 2>&1 | grep -B 5 \"not ok\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node --test tests/cuisto-dingo.test.js 2>&1 | grep -B 5 \"not ok\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  ---",
+        "  duration_ms: 4.001668",
+        "  type: 'test'",
+        "  ...",
+        "# Subtest: partie complète avec le bot atteint game over",
+        "not ok 14 - partie complète avec le bot atteint game over",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 482
+  }
+}

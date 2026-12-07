@@ -1,0 +1,58 @@
+{
+  "seq": 29,
+  "received_at": "2026-12-07T08:49:35.947513+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "0sr69Qg0S",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "old_string": [
+        "const core = require('./core');",
+        "",
+        "const PROTOCOL_VERSION = '2024-11-05';",
+        "const SERVER_INFO = { name: 'picbird', version: '1.0.0' };"
+      ],
+      "new_string": [
+        "const core = require('./core');",
+        "const fs = require('fs');",
+        "const path = require('path');",
+        "",
+        "const PROTOCOL_VERSION = '2024-11-05';",
+        "const SERVER_INFO = { name: 'picbird', version: '1.0.0' };",
+        "",
+        "// --- Journal d'activité MCP (visualisable avec cli/mcp-viz.js) ---",
+        "// Chaque session agent (initialize -> fin de stdin) et chaque appel",
+        "// d'outil est journalisé en JSON Lines, JAMAIS sur stdout (protocole",
+        "// JSON-RPC). Chemin : $PICBIRD_MCP_LOG, défaut <racine>/mcp-activity.jsonl,",
+        "// \"off\" désactive le journal.",
+        "const MCP_LOG = process.env.PICBIRD_MCP_LOG === 'off'",
+        "  ? null",
+        "  : (process.env.PICBIRD_MCP_LOG || path.join(core.ROOT, 'mcp-activity.jsonl'));",
+        "",
+        "function logActivity(entry) {",
+        "  if (!MCP_LOG) return;",
+        "  try {",
+        "    fs.appendFileSync(MCP_LOG, JSON.stringify(Object.assign({ ts: new Date().toISOString() }, entry)) + '\\n');",
+        "  } catch (e) { /* un log défaillant ne doit jamais casser le protocole */ }",
+        "}",
+        "",
+        "// Tronque les longues valeurs (scripts de conduite, etc.) pour le journal.",
+        "function summarizeArgs(args) {",
+        "  if (!args || typeof args !== 'object') return args;",
+        "  const out = {};",
+        "  for (const k of Object.keys(args)) {",
+        "    const v = args[k];",
+        "    out[k] = (typeof v === 'string' && v.length > 120) ? v.slice(0, 120) + '…' : v;",
+        "  }",
+        "  return out;",
+        "}"
+      ]
+    }
+  }
+}

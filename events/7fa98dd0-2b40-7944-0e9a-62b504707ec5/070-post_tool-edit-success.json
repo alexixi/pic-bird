@@ -1,0 +1,35 @@
+{
+  "seq": 70,
+  "received_at": "2026-12-07T08:52:55.983387+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ol2YdsU3x",
+    "tool_input": {
+      "file_path": "/tmp/check-viz.js",
+      "new_string": [
+        "const script = html.match(/<script>([\\s\\S]*)<\\/script>/)[1];",
+        "const body = script.replace(/const DATA = \\[[\\s\\S]*?\\];/, 'const DATA = __DATA__;');",
+        "if (body.includes('__DATA__') === false) throw new Error('déclaration DATA non trouvée dans le script client');",
+        "new Function('document', '__DATA__', body)(documentStub, data);"
+      ],
+      "old_string": [
+        "const script = html.match(/<script>([\\s\\S]*)<\\/script>/)[1];",
+        "new Function('document', 'DATA_PLACEHOLDER', script.replace('const DATA = ' + m[1] + ';', 'const DATA = ' + JSON.stringify(data) + ';'))(documentStub);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/tmp/check-viz.js",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 52
+  }
+}

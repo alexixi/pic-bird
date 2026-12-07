@@ -1,0 +1,63 @@
+{
+  "seq": 44,
+  "received_at": "2026-12-07T08:51:32.160998+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KzkmNEAnj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && rm -f mcp-activity.jsonl && node /tmp/picbird-demo-mcp.js && echo \"=== journal ===\" && wc -l mcp-activity.jsonl && head -4 mcp-activity.jsonl && tail -2 mcp-activity.jsonl"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && rm -f mcp-activity.jsonl && node /tmp/picbird-demo-mcp.js && echo \"=== journal ===\" && wc -l mcp-activity.jsonl && head -4 mcp-activity.jsonl && tail -2 mcp-activity.jsonl",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Outils exposés : 21",
+        "> status",
+        "> photo 120",
+        "> catchbird status",
+        "> plan levels",
+        "> plan solve 0",
+        "> plan score 0",
+        "> plan validate 0",
+        "> plan solve 1",
+        "> plan score 1",
+        "> plan validate 1",
+        "> plan solve 2",
+        "> plan score 2",
+        "> plan validate 2",
+        "> erreur volontaire (placement invalide)",
+        "> parking levels",
+        "> parking state 0",
+        "> parking solve 0",
+        "> parking drive 0",
+        "> cuisto info",
+        "> cuisto auto",
+        "> cuisto status",
+        "> status final",
+        "Session MCP terminée.",
+        "=== journal ===",
+        "24 mcp-activity.jsonl",
+        "{\"ts\":\"2026-12-07T08:51:10.817Z\",\"event\":\"session_start\",\"clientProtocol\":\"2024-11-05\",\"server\":\"picbird@1.0.0\"}",
+        "{\"ts\":\"2026-12-07T08:51:11.377Z\",\"event\":\"call\",\"tool\":\"picbird_status\",\"args\":{},\"durationMs\":11,\"ok\":true}",
+        "{\"ts\":\"2026-12-07T08:51:11.633Z\",\"event\":\"call\",\"tool\":\"picbird_catchbird_photo\",\"args\":{\"score\":120},\"durationMs\":4,\"ok\":true}",
+        "{\"ts\":\"2026-12-07T08:51:11.936Z\",\"event\":\"call\",\"tool\":\"picbird_catchbird_status\",\"args\":{},\"durationMs\":1,\"ok\":true}",
+        "{\"ts\":\"2026-12-07T08:51:31.760Z\",\"event\":\"call\",\"tool\":\"picbird_status\",\"args\":{},\"durationMs\":4,\"ok\":true}",
+        "{\"ts\":\"2026-12-07T08:51:31.963Z\",\"event\":\"session_end\"}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21814
+  }
+}
