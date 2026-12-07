@@ -302,7 +302,7 @@ function parkingLevels(opts) {
       index: i, name: lv.name, desc: lv.desc,
       car: lv.car, carNom: ctx.CAR_SPECS[lv.car].nom,
       nbPlaces: lv.spots.length, cible: lv.target,
-      voituresGarees: lv.parked.length, trafic: lv.traffic.length
+      voituresGarees: lv.parked.length, trafic: lv.traffic.length, pietons: (lv.pedestrians || []).length
     })),
     needDone: PARKING_NEED_DONE
   };
@@ -321,6 +321,7 @@ function parkingState(opts, i) {
     spot: lv.spots[lv.target],
     parked: lv.parked.map((p) => ({ x: p.x, y: p.y, angle: p.angle, w: p.w, h: p.h })),
     traffic: lv.traffic.map((t) => ({ path: t.path, speed: t.speed, loop: t.loop, spec: t.spec, phase: t.phase })),
+    pedestrians: (lv.pedestrians || []).map((p) => ({ path: p.path, speed: p.speed, loop: p.loop, phase: p.phase, color: p.color })),
     player: { x: sim.player.x, y: sim.player.y, angle: sim.player.angle, speed: sim.player.speed, gear: sim.player.gear },
     commandes: ['up (accélérer)', 'down (freiner)', 'left/right (volant)', 'hand (frein à main)', 'gear (bascule AV/AR à l\'arrêt)']
   };
@@ -384,6 +385,10 @@ function simToState(sim) {
       dist: t.dist, x: t.x, y: t.y, angle: t.angle, speed: t.speed,
       braking: t.braking, angry: t.angry, active: t.active, wait: t.wait
     })),
+    pedestrians: (sim.pedestrians || []).map((p) => ({
+      dist: p.dist, x: p.x, y: p.y, angle: p.angle, speed: p.speed,
+      active: p.active, wait: p.wait, scared: p.scared
+    })),
     inp: Object.assign({}, sim.inp),
     time: sim.time, shocks: sim.shocks, parkT: sim.parkT, lastShock: sim.lastShock,
     playing: sim.playing, success: sim.success, path: sim.path.slice()
@@ -395,6 +400,7 @@ function simFromState(ctx, level, st) {
   Object.assign(sim.player, st.player);
   sim.player.spec = ctx.CAR_SPECS[level.car]; // spec non sérialisé : on le remet
   st.traffic.forEach((ts, k) => { if (sim.traffic[k]) Object.assign(sim.traffic[k], ts); });
+  (st.pedestrians || []).forEach((ps, k) => { if (sim.pedestrians[k]) Object.assign(sim.pedestrians[k], ps); });
   Object.assign(sim.inp, st.inp);
   sim.time = st.time; sim.shocks = st.shocks; sim.parkT = st.parkT;
   sim.lastShock = st.lastShock; sim.playing = st.playing; sim.success = st.success;

@@ -24,6 +24,7 @@ function createSim(level) {
     spot: level.spots[level.target],
     player: makeCar(CAR_SPECS[level.car], level.start.x, level.start.y, level.start.angle),
     traffic: level.traffic.map(makeTraffic),
+    pedestrians: (level.pedestrians || []).map(makePedestrian),
     inp: { up: false, down: false, left: false, right: false, hand: false },
     time: 0, shocks: 0, parkT: 0, lastShock: -10,
     playing: true, success: false,
@@ -77,6 +78,26 @@ function createSim(level) {
         }
       }
     }
+    // piétons : ils traversent, et un contact avec la voiture = choc
+    for (const p of s.pedestrians) {
+      updatePedestrian(p, dt, s.player);
+      if (p.active) {
+        const c = satCollide(s.player, p);
+        if (c) {
+          s.player.x += c.nx * c.depth;
+          s.player.y += c.ny * c.depth;
+          const ps = Math.abs(s.player.speed);
+          s.player.speed *= -0.3;
+          p.scared = 1.5; // le piéton sursaute et détale
+          if (ps > SHOCK_MIN_SPEED * 0.5 && s.time - s.lastShock > 0.6) {
+            s.shocks++; s.lastShock = s.time;
+            events.push({ type: 'shock', impact: ps, by: 'pedestrian' });
+          } else {
+            events.push({ type: 'impact', impact: ps, by: 'pedestrian' });
+          }
+        }
+      }
+    }
     // stationnement dans la place cible
     if (canPark(s.player, s.spot)) {
       s.parkT += dt;
@@ -96,6 +117,7 @@ function createSim(level) {
     const c = createSim(s.level);
     c.player = Object.assign({}, s.player);
     c.traffic = s.traffic.map((t) => Object.assign({}, t));
+    c.pedestrians = s.pedestrians.map((p) => Object.assign({}, p));
     c.inp = Object.assign({}, s.inp);
     c.time = s.time; c.shocks = s.shocks; c.parkT = s.parkT;
     c.lastShock = s.lastShock; c.playing = s.playing; c.success = s.success;

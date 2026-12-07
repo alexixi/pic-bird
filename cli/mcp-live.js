@@ -65,6 +65,7 @@ function replayParking(entry, a) {
   const meta = {
     level: a.level, name: lv.name,
     world: lv.world, start: lv.start, spot: sim.spot, parked: lv.parked,
+    blocks: lv.blocks || [],
     car: lv.car, carNom: ctx.CAR_SPECS[lv.car].nom, L: sim.player.L, W: sim.player.W
   };
   const frames = [];
@@ -79,7 +80,9 @@ function replayParking(entry, a) {
     parkT: Math.round(sim.parkT * 100) / 100,
     playing: sim.playing, success: sim.success,
     traffic: sim.traffic.filter((tr) => tr.active !== false)
-      .map((tr) => ({ x: Math.round(tr.x), y: Math.round(tr.y), angle: Math.round(tr.angle * 100) / 100 }))
+      .map((tr) => ({ x: Math.round(tr.x), y: Math.round(tr.y), angle: Math.round(tr.angle * 100) / 100 })),
+    peds: (sim.pedestrians || []).filter((p) => p.active !== false)
+      .map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), angle: Math.round(p.angle * 100) / 100, scared: p.scared > 0 }))
   });
   for (const seg of segs) {
     if (!sim.playing) break;

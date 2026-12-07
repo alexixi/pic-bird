@@ -70,6 +70,32 @@ function drawCar(c, x, y, angle, L, W, opts) {
   }
 }
 
+// Piéton : petit bonhomme (corps + tête), ~70 cm.
+function drawPedestrian(c, p) {
+  c.save();
+  c.translate(p.x, p.y);
+  c.rotate(p.angle);
+  // ombre
+  c.fillStyle = 'rgba(0,0,0,0.3)';
+  c.beginPath(); c.arc(1.5, 2, 5, 0, Math.PI * 2); c.fill();
+  // corps (manteau)
+  c.fillStyle = p.def.color || '#d9a13a';
+  c.beginPath(); c.arc(0, 0, 4.6, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,0.4)'; c.lineWidth = 1; c.stroke();
+  // tête
+  c.fillStyle = '#e8c39a';
+  c.beginPath(); c.arc(1.5, 0, 2.4, 0, Math.PI * 2); c.fill();
+  // si percuté : petit nuage de poussière / point d'exclamation
+  if (p.scared > 0) {
+    c.rotate(-p.angle);
+    c.fillStyle = '#ffd23a';
+    c.font = 'bold 13px sans-serif';
+    c.textAlign = 'center';
+    c.fillText('!', 0, -9);
+  }
+  c.restore();
+}
+
 // ---------- Blocs bloquants ----------
 // b : { x, y, w, h, kind } — x,y = coin haut-gauche
 function drawBlock(c, b) {
@@ -105,6 +131,14 @@ function drawBlock(c, b) {
     c.fillStyle = '#4a3826'; c.fillRect(x + w / 2 - 2.5, y + h / 2 - 2, 5, 10);
     c.fillStyle = '#3f6b35'; c.beginPath(); c.arc(x + w / 2, y + h / 2 - 8, 11, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#4d8242'; c.beginPath(); c.arc(x + w / 2 - 4, y + h / 2 - 12, 6.5, 0, Math.PI * 2); c.fill();
+  } else if (b.kind === 'pillar') {
+    // pilier béton (parking souterrain) : carré avec ombre portée
+    c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(x + 4, y + 5, w, h);
+    c.fillStyle = '#565a66'; c.fillRect(x, y, w, h);
+    c.strokeStyle = '#2e3038'; c.lineWidth = 2.5; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
+    c.fillStyle = '#6a6f7d'; c.fillRect(x + 4, y + 4, w - 8, 6);
+    // bande réfléchissante jaune en pied de pilier
+    c.fillStyle = '#d9b23a'; c.fillRect(x, y + h - 5, w, 5);
   } else { // grass / défaut
     c.fillStyle = '#5d7a4c'; c.fillRect(x, y, w, h);
   }
@@ -203,6 +237,10 @@ function drawGame(c, CW, CH, S) {
     if (t.active) {
       drawCar(c, t.x, t.y, t.angle, t.spec.L, t.spec.W, { color: t.def.color, braking: t.braking, angry: t.angry });
     }
+  }
+  // piétons
+  for (const p of S.pedestrians || []) {
+    if (p.active) drawPedestrian(c, p);
   }
   // voiture du joueur
   if (S.player) {

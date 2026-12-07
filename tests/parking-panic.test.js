@@ -221,15 +221,31 @@ test('sim.success se déclenche après 1s dans la place', () => {
 
 // ---------- Niveaux et voitures ----------
 
-test('8 niveaux cohérents', () => {
+test('12 niveaux cohérents', () => {
   const ctx = loadParking();
-  assert.equal(ctx.PARKING_LEVELS.length, 8);
+  assert.equal(ctx.PARKING_LEVELS.length, 12);
   for (const lv of ctx.PARKING_LEVELS) {
     assert.ok(lv.world && lv.world.w > 0 && lv.world.h > 0, `"${lv.name}"`);
     assert.ok(ctx.CAR_SPECS[lv.car], `voiture "${lv.car}"`);
     assert.ok(lv.start && typeof lv.start.x === 'number');
     assert.ok(lv.spots.length > 0 && lv.target >= 0 && lv.target < lv.spots.length);
     assert.ok(Array.isArray(lv.parked) && Array.isArray(lv.traffic));
+
+    // validité géométrique : départ sans collision, cible dans le monde,
+    // non chevauchée par une voiture garée, et assez grande pour la voiture
+    const spec = ctx.CAR_SPECS[lv.car];
+    const start = { x: lv.start.x, y: lv.start.y, angle: lv.start.angle, speed: 0, L: spec.L, W: spec.W };
+    const impact = runIn(ctx, 'collideStatic(' + JSON.stringify(start) + ', ' + JSON.stringify(lv) + ')');
+    assert.equal(impact, 0, `"${lv.name}" : départ en collision`);
+    const spot = lv.spots[lv.target];
+    assert.ok(spot.x > 0 && spot.x < lv.world.w && spot.y > 0 && spot.y < lv.world.h, `"${lv.name}" : cible hors du monde`);
+    const spotCar = { x: spot.x, y: spot.y, angle: spot.angle, L: Math.max(spot.w, spot.h), W: Math.min(spot.w, spot.h) };
+    for (const p of lv.parked) {
+      const r = runIn(ctx, 'satCollide(' + JSON.stringify(spotCar) + ', ' + JSON.stringify(p) + ')');
+      assert.equal(r, null, `"${lv.name}" : cible chevauchée par une voiture garée`);
+    }
+    const car = { x: spot.x, y: spot.y, angle: spot.angle, speed: 0, L: spec.L, W: spec.W };
+    assert.equal(runIn(ctx, 'canPark(' + JSON.stringify(car) + ', ' + JSON.stringify(spot) + ')'), true, `"${lv.name}" : voiture trop grosse pour la place`);
   }
 });
 
@@ -268,6 +284,71 @@ test('updateTraffic fait avancer puis désactive en bout de route', () => {
     runIn(ctx, 'updateTraffic(__t, 0.1, null)');
   }
   assert.equal(ctx.__t.active, false, 'inactive en bout de route');
+});
+
+// ---------- Piétons ----------
+
+test('makePedestrian place le piéton sur le chemin', () => {
+  const ctx = loadParking();
+  const p = runIn(ctx, 'makePedestrian({ path: [[0,0],[1000,0]], speed: 20, loop: false, phase: 0.5 })');
+  assert.ok(Math.abs(p.x - 500) < 1, `x=${p.x}`);
+  assert.ok(Math.abs(p.y) < 1e-9);
+  assert.equal(p.L, 7);
+  assert.equal(p.active, true);
+});
+
+test('updatePedestrian fait avancer et reste dans le chemin en boucle', () => {
+  const ctx = loadParking();
+  ctx.__p = runIn(ctx, 'makePedestrian({ path: [[0,0],[100,0]], speed: 50, loop: true, phase: 0 })');
+  const x0 = ctx.__p.x;
+  runIn(ctx, 'updatePedestrian(__p, 0.5, null)');
+  assert.ok(ctx.__p.x > x0, `x=${ctx.__p.x} devrait > ${x0}`);
+  for (let k = 0; k < 60; k++) runIn(ctx, 'updatePedestrian(__p, 0.5, null)');
+  assert.ok(ctx.__p.x <= 100 + 1e-6 && ctx.__p.x >= -1e-6, `x=${ctx.__p.x} hors boucle`);
+});
+
+test('updatePedestrian s\'arrête si le joueur est juste devant', () => {
+  const ctx = loadParking();
+  ctx.__p = runIn(ctx, 'makePedestrian({ path: [[0,0],[1000,0]], speed: 30, loop: true, phase: 0 })');
+  const player = { x: ctx.__p.x + 30, y: ctx.__p.y, angle: 0, speed: 0 };
+  runIn(ctx, 'updatePedestrian(__p, 1.0, ' + JSON.stringify(player) + ')');
+  assert.ok(ctx.__p.speed < 1, `vitesse=${ctx.__p.speed}, devrait être à l'arrêt`);
+});
+
+test('piéton percuté par la voiture -> choc (by: pedestrian)', () => {
+  const ctx = loadParking();
+  const lv = {
+    world: { w: 800, h: 400 }, ground: '#333', blocks: [], roads: [], decor: [],
+    car: 'citadine',
+    start: { x: 100, y: 200, angle: 0 },
+    spots: [{ x: 600, y: 200, w: 100, h: 60, angle: 0 }],
+    target: 0,
+    parked: [],
+    traffic: [],
+    pedestrians: [{ path: [[220, 200], [230, 200]], speed: 0, loop: true, phase: 0 }]
+  };
+  const sim = ctx.createSim(lv);
+  assert.equal(sim.pedestrians.length, 1);
+  sim.inp.up = true;
+  let shock = null;
+  for (let k = 0; k < 600 && !shock; k++) {
+    for (const e of sim.step(1 / 60)) if (e.type === 'shock' && e.by === 'pedestrian') shock = e;
+  }
+  assert.ok(shock, 'choc piéton attendu');
+  assert.ok(sim.shocks >= 1);
+  assert.ok(sim.pedestrians[0].scared > 0, 'le piéton sursaute');
+});
+
+test('niveau souterrain : piliers + piétons présents et simulés', () => {
+  const ctx = loadParking();
+  const lv = ctx.PARKING_LEVELS[11];
+  assert.equal(lv.name, 'Parking souterrain');
+  assert.ok(lv.blocks.some((b) => b.kind === 'pillar'), 'des piliers');
+  assert.ok(lv.pedestrians.length >= 3, 'au moins 3 piétons');
+  const sim = ctx.createSim(lv);
+  assert.equal(sim.pedestrians.length, lv.pedestrians.length);
+  const c = sim.clone();
+  assert.equal(c.pedestrians.length, sim.pedestrians.length);
 });
 
 // ---------- Déterminisme ----------

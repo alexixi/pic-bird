@@ -311,5 +311,117 @@ const PARKING_LEVELS = [
       laneBwd(1500, 95, { color: '#4a90d9', spec: 'citadine', phase: 0.45, gap: 3.5 }),
       laneFwd(1500, 80, { color: '#5f8f5a', spec: 'break', phase: 0.8, gap: 4 })
     ]
-  })
+  }),
+
+  // 9 — places en épi serrées, une mal garée déborde sur la cible, trafic qui traverse
+  Object.assign(withIsland(withParkingDecor(parkingWorld(1300, 850)), 950, 430, 140, 70), {
+    name: 'Épi serré',
+    desc: 'Places en épi rapprochées : une voiture de travers déborde sur la place visée. Le break est long.',
+    car: 'break',
+    start: { x: 150, y: 680, angle: 0 },
+    roads: [ { x: 60, y: 650, w: 1180, h: 60 } ],
+    spots: [
+      { x: 560, y: 280, w: 62, h: 34, angle: -Math.PI / 3 },
+      { x: 680, y: 280, w: 62, h: 34, angle: -Math.PI / 3 },
+      { x: 800, y: 280, w: 62, h: 34, angle: -Math.PI / 3 }
+    ],
+    target: 1,
+    parked: [
+      { x: 560, y: 280, angle: -Math.PI / 3, w: 48, h: 22, color: '#5f8f5a' },
+      { x: 806, y: 296, angle: -Math.PI / 3 + 0.4, w: 48, h: 22, color: '#a85f5f' }
+    ],
+    traffic: [
+      { path: [[100, 680], [1200, 680]], speed: 100, loop: false, gap: 3, color: '#c94f4f', spec: 'citadine', phase: 0.5 }
+    ]
+  }),
+
+  // 10 — créneau un peu plus étroit qu'au niveau 6, citadine maniable, trafic rapide
+  Object.assign(streetWorld(1400, 780), {
+    name: 'Créneau éclair',
+    desc: 'Un créneau juste assez long pour la citadine, entre deux voitures de travers. La circulation file vite.',
+    car: 'citadine',
+    start: { x: 180, y: 585, angle: 0 },
+    spots: [ { x: 700, y: 500, w: 112, h: 42, angle: 0 } ],
+    target: 0,
+    parked: [
+      { x: 616, y: 502, angle: 0.05, w: 46, h: 22, color: '#9aa0a8' },
+      { x: 788, y: 498, angle: -0.06, w: 46, h: 22, color: '#7d6a55' },
+      { x: 320, y: 500, angle: 0, w: 46, h: 22, color: '#5f8f5a' },
+      { x: 1100, y: 500, angle: 0.06, w: 46, h: 22, color: '#8f6fb8' }
+    ],
+    traffic: [
+      laneFwd(1400, 120, { color: '#c94f4f', spec: 'berline', phase: 0.3, gap: 3 })
+    ]
+  }),
+
+  // 11 — petit parking, bataille serrée entre deux mal garées qui mordent sur la place
+  Object.assign(withIsland(withParkingDecor(parkingWorld(1100, 760)), 880, 500, 150, 80), {
+    name: 'Box exigu',
+    desc: 'Un petit parking, un îlot qui gêne la manœuvre, et deux voitures mal garées qui mordent sur la place.',
+    car: 'berline',
+    start: { x: 550, y: 640, angle: -Math.PI / 2 },
+    spots: [
+      { x: 480, y: 240, w: 64, h: 36, angle: Math.PI / 2 },
+      { x: 650, y: 240, w: 76, h: 48, angle: Math.PI / 2 },
+      { x: 820, y: 240, w: 64, h: 36, angle: Math.PI / 2 }
+    ],
+    target: 1,
+    parked: [
+      { x: 592, y: 250, angle: Math.PI / 2 + 0.12, w: 54, h: 24, color: '#8f6fb8' },
+      { x: 708, y: 234, angle: Math.PI / 2 - 0.14, w: 54, h: 24, color: '#b8a44a' },
+      { x: 480, y: 560, angle: Math.PI / 2, w: 54, h: 24, color: '#5f8f5a' },
+      { x: 820, y: 560, angle: Math.PI / 2, w: 54, h: 24, color: '#7d6a55' }
+    ],
+    traffic: []
+  }),
+
+  // 12 — parking souterrain : piliers, places serrées, piétons qui traversent
+  (function () {
+    const lv = parkingWorld(1300, 900);
+    lv.ground = '#23252e'; // dalle béton sombre, niveau -1
+    // piliers porteurs en quinconce (bloquants) : allées étroites,
+    // deux d'entre eux resserrent l'accès aux places du haut
+    for (const [px, py] of [[350, 300], [650, 300], [950, 300], [500, 540], [800, 540], [350, 700], [950, 700], [620, 330], [780, 330]]) {
+      lv.blocks.push({ x: px, y: py, w: 34, h: 34, kind: 'pillar' });
+    }
+    // éclairage au plafond (lampadaires) + passage piéton peint
+    for (let x = 150; x < 1200; x += 220) {
+      lv.decor.push({ type: 'lamp', x, y: 110 });
+      lv.decor.push({ type: 'lamp', x: x + 110, y: 790 });
+    }
+    lv.decor.push({ type: 'zebra', x: 620, y: 395, w: 160, h: 70 });
+    lv.roads = [
+      { x: 60, y: 395, w: 1180, h: 70 },  // allée piétonne centrale
+      { x: 60, y: 810, w: 1180, h: 60 }   // voie de circulation en bas
+    ];
+    Object.assign(lv, {
+      name: 'Parking souterrain',
+      desc: 'Niveau -1 : piliers partout, places en bataille serrées, des piétons traversent les allées et une voiture roule en bas. Toucher un piéton = choc (+2 s).',
+      car: 'break',
+      start: { x: 650, y: 760, angle: -Math.PI / 2 },
+      spots: [
+        { x: 560, y: 190, w: 62, h: 36, angle: Math.PI / 2 },
+        { x: 700, y: 190, w: 64, h: 38, angle: Math.PI / 2 },
+        { x: 840, y: 190, w: 62, h: 36, angle: Math.PI / 2 }
+      ],
+      target: 1,
+      parked: [
+        { x: 560, y: 196, angle: Math.PI / 2 + 0.14, w: 46, h: 22, color: '#8f6fb8' },
+        { x: 840, y: 188, angle: Math.PI / 2 - 0.16, w: 46, h: 22, color: '#b8a44a' }
+      ],
+      traffic: [
+        { path: [[100, 840], [1200, 840]], speed: 80, loop: false, gap: 4, color: '#c94f4f', spec: 'citadine', phase: 0.5 }
+      ],
+      pedestrians: [
+        // deux piétons qui font l'aller-retour sur l'allée centrale, en sens inverse
+        { path: [[140, 430], [1160, 430]], speed: 22, loop: true, phase: 0.25, color: '#4a90d9' },
+        { path: [[1160, 430], [140, 430]], speed: 20, loop: true, phase: 0.75, color: '#d9a13a' },
+        // un troisième qui traverse en vertical à droite
+        { path: [[1100, 140], [1100, 780]], speed: 18, loop: true, phase: 0.5, color: '#5f8f5a' },
+        // un quatrième qui traverse juste devant la place visée : timing serré
+        { path: [[700, 130], [700, 360]], speed: 24, loop: true, phase: 0.5, color: '#e05555' }
+      ]
+    });
+    return lv;
+  })()
 ];

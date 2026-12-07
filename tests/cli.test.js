@@ -191,7 +191,7 @@ test('parkingState et parkingLevels renvoient les infos', () => {
     const st = core.api.parkingState({ save: f }, 0);
     assert.ok(st.name && st.spot && st.player && Array.isArray(st.commandes));
     const lv = core.api.parkingLevels({ save: f });
-    assert.equal(lv.niveaux.length, 8);
+    assert.equal(lv.niveaux.length, 12);
     assert.equal(lv.needDone, 5);
   } finally { cleanupTmp(f); }
 });

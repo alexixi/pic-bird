@@ -158,7 +158,7 @@ function frame(ts) {
     if (won) levelSuccess();
     updateHUD();
   }
-  drawGame(ctx, CW, CH, { level, player, traffic, parkT, flash, inp });
+  drawGame(ctx, CW, CH, { level, player, traffic, pedestrians: sim ? sim.pedestrians : [], parkT, flash, inp });
 }
 
 // ---------- Toast ----------

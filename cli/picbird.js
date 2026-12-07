@@ -105,7 +105,7 @@ function render(o) {
     console.log(titre + ' — ' + o.niveaux.length + ' niveau(x)' + (o.needDone ? ' (objectif : ' + o.needDone + ' réussis)' : ''));
     o.niveaux.forEach((n) => {
       if (n.guests) console.log('  ' + n.index + '. ' + n.name + ' — ' + n.guests.length + ' invités, ' + n.tables + ' tables de ' + n.seats + ', objectif ' + n.seuil + ' %');
-      else console.log('  ' + n.index + '. ' + n.name + ' — ' + n.carNom + ', ' + n.voituresGarees + ' voitures garées, trafic ' + n.trafic);
+      else console.log('  ' + n.index + '. ' + n.name + ' — ' + n.carNom + ', ' + n.voituresGarees + ' voitures garées, trafic ' + n.trafic + ', piétons ' + (n.pietons || 0));
     });
     return;
   }
@@ -152,7 +152,7 @@ function render(o) {
     console.log('Niveau ' + o.index + ' — ' + o.name + ' (' + o.carNom + ')');
     console.log('  départ : x=' + o.start.x + ' y=' + o.start.y + ' cap=' + o.start.angle);
     console.log('  place cible : x=' + o.spot.x + ' y=' + o.spot.y + ' w=' + o.spot.w + ' h=' + o.spot.h + ' cap=' + o.spot.angle);
-    console.log('  voitures garées : ' + o.parked.length + ', trafic : ' + o.traffic.length);
+    console.log('  voitures garées : ' + o.parked.length + ', trafic : ' + o.traffic.length + ', piétons : ' + (o.pedestrians ? o.pedestrians.length : 0));
     console.log('  commandes : ' + o.commandes.join(', '));
     return;
   }

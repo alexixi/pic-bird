@@ -199,6 +199,9 @@ function drawParking(rep, idx) {
     ctx.save(); ctx.translate(X(p.x), Y(p.y)); ctx.rotate(p.angle);
     ctx.fillRect(-p.w * s / 2, -p.h * s / 2, p.w * s, p.h * s); ctx.restore();
   }
+  // blocs bloquants (piliers, bordures...)
+  ctx.fillStyle = '#374151';
+  for (const b of m.blocks || []) ctx.fillRect(X(b.x), Y(b.y), b.w * s, b.h * s);
   // trajectoire
   ctx.strokeStyle = 'rgba(96,165,250,.45)'; ctx.lineWidth = 2; ctx.beginPath();
   for (let k = 0; k <= idx; k++) { const fr = rep.frames[k]; k ? ctx.lineTo(X(fr.x), Y(fr.y)) : ctx.moveTo(X(fr.x), Y(fr.y)); }
@@ -206,6 +209,11 @@ function drawParking(rep, idx) {
   // trafic
   ctx.fillStyle = '#f97316';
   for (const tr of f.traffic) { ctx.beginPath(); ctx.arc(X(tr.x), Y(tr.y), 6, 0, 7); ctx.fill(); }
+  // piétons
+  for (const p of f.peds || []) {
+    ctx.fillStyle = p.scared ? '#facc15' : '#e5e9f2';
+    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 4, 0, 7); ctx.fill();
+  }
   // joueur
   ctx.save(); ctx.translate(X(f.x), Y(f.y)); ctx.rotate(f.angle);
   ctx.fillStyle = f.success ? '#34d399' : '#3b82f6';
