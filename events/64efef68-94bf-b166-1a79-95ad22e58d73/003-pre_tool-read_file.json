@@ -1,0 +1,17 @@
+{
+  "seq": 3,
+  "received_at": "2026-12-07T14:08:33.788675+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "o2INmGYJJ",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.github/workflows/tests.yml"
+    }
+  }
+}

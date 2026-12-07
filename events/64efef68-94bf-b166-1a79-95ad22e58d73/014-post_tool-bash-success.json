@@ -1,0 +1,46 @@
+{
+  "seq": 14,
+  "received_at": "2026-12-07T14:08:57.327153+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zhHcZnFW7",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && git status --short && git diff",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M .github/workflows/tests.yml",
+        "?? events/64efef68-94bf-b166-1a79-95ad22e58d73/",
+        "diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml",
+        "index 2f01f55..e9bd5c7 100644",
+        "--- a/.github/workflows/tests.yml",
+        "+++ b/.github/workflows/tests.yml",
+        "@@ -23,7 +23,7 @@ jobs:",
+        "         with:",
+        "           node-version: ${{ matrix.node-version }}",
+        " ",
+        "-      - name: Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)",
+        "+      - name: \"Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)\"",
+        "         run: node cli/check-coverage.js",
+        " ",
+        "       - name: Démo agent (smoke test du parcours complet)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 94
+  }
+}

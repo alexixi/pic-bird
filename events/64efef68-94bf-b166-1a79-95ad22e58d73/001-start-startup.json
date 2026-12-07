@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "received_at": "2026-12-07T14:08:25.819531+00:00",
+  "hook_event_name": "session_start",
+  "event": {
+    "hook_event_name": "session_start",
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "source": "startup",
+    "agent_name": "default",
+    "model": "mistral-large-4-0"
+  }
+}

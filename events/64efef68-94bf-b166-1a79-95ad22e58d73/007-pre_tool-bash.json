@@ -1,0 +1,18 @@
+{
+  "seq": 7,
+  "received_at": "2026-12-07T14:08:40.641962+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZqpAtQPo3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && (node -e \"const yaml=require('js-yaml');const fs=require('fs');yaml.load(fs.readFileSync('.github/workflows/tests.yml','utf8'));console.log('YAML OK')\" 2>/dev/null || python3 -c \"import yaml,sys; yaml.safe_load(open('.github/workflows/tests.yml')); print('YAML OK')\")"
+    }
+  }
+}

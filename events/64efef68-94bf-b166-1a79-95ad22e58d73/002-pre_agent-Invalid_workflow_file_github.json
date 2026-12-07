@@ -1,0 +1,19 @@
+{
+  "seq": 2,
+  "received_at": "2026-12-07T14:08:30.485489+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-6f1e25cfb63927b6ff8fa2bf38b9a154",
+    "input_kind": "user",
+    "prompt": [
+      "Invalid workflow file: .github/workflows/tests.yml#L26",
+      "You have an error in your yaml syntax on line 26"
+    ]
+  }
+}

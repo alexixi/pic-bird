@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)
+      - name: "Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)"
         run: node cli/check-coverage.js
 
       - name: Démo agent (smoke test du parcours complet)

@@ -1,0 +1,63 @@
+{
+  "seq": 4,
+  "received_at": "2026-12-07T14:08:33.926863+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "o2INmGYJJ",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.github/workflows/tests.yml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "name: Tests",
+        "",
+        "on:",
+        "  push:",
+        "    branches: [main]",
+        "  pull_request:",
+        "    branches: [main]",
+        "",
+        "jobs:",
+        "  test:",
+        "    runs-on: ubuntu-latest",
+        "    strategy:",
+        "      fail-fast: false",
+        "      matrix:",
+        "        node-version: ['22.x']",
+        "",
+        "    steps:",
+        "      - name: Checkout",
+        "        uses: actions/checkout@v4",
+        "",
+        "      - name: Setup Node.js ${{ matrix.node-version }}",
+        "        uses: actions/setup-node@v4",
+        "        with:",
+        "          node-version: ${{ matrix.node-version }}",
+        "",
+        "      - name: Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)",
+        "        run: node cli/check-coverage.js",
+        "",
+        "      - name: Démo agent (smoke test du parcours complet)",
+        "        run: node cli/agent-demo.js --fresh",
+        ""
+      ],
+      "file_size_bytes": 662,
+      "lines_read": 30,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.github/workflows/tests.yml",
+      "returned_bytes": 662,
+      "total_lines": 30,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 38
+  }
+}

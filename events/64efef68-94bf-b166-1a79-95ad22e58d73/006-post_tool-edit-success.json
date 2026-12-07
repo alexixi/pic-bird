@@ -1,0 +1,27 @@
+{
+  "seq": 6,
+  "received_at": "2026-12-07T14:08:38.507210+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "64efef68-94bf-b166-1a79-95ad22e58d73",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/64efef68-94bf-b166-1a79-95ad22e58d73",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Va5lxE6ah",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.github/workflows/tests.yml",
+      "new_string": "      - name: \"Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)\"",
+      "old_string": "      - name: Tests + couverture (seuils : lignes 80%, branches 75%, fonctions 80%)"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/.github/workflows/tests.yml",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 41
+  }
+}
