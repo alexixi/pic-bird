@@ -1,0 +1,18 @@
+{
+  "seq": 161,
+  "received_at": "2026-12-07T09:52:02.835606+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZAdsyRWmP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s \"http://127.0.0.1:8766/api/replay?i=67\" | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const r=JSON.parse(d);const f=r.frames;console.log('kind='+r.kind,'frames='+f.length,'result='+JSON.stringify(r.result));console.log('trajet: ('+f[0].x+','+f[0].y+') -> ('+f[f.length-1].x+','+f[f.length-1].y+')');console.log('traffic frame 30:', JSON.stringify(f[30].traffic))})\""
+    }
+  }
+}

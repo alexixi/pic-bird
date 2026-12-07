@@ -1,0 +1,18 @@
+{
+  "seq": 134,
+  "received_at": "2026-12-07T09:49:50.028596+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8wBEz6ovF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && nohup node cli/mcp-live.js --port 8766 > /tmp/mcp-live.log 2>&1 & echo \"PID $!\" > /tmp/mcp-live.pid && sleep 1.5 && cat /tmp/mcp-live.log && curl -s http://127.0.0.1:8766/ | grep -o \"<title>[^<]*</title>\" && curl -s http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);console.log('count=',j.count,'calls=',j.entries.filter(e=>e.event==='call').length)})\""
+    }
+  }
+}

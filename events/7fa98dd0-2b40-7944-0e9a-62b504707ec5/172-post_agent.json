@@ -1,0 +1,33 @@
+{
+  "seq": 172,
+  "received_at": "2026-12-07T09:52:21.468131+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-12b2d45621aacaa5348a038b0dee88f7",
+    "response_text": [
+      "C'est en place et testé en conditions réelles. Pour voir les parties se jouer devant vous :",
+      "",
+      "```bash",
+      "node cli/mcp-live.js          # puis ouvrir http://localhost:8766",
+      "# dans un autre terminal, faites jouer un agent via MCP :",
+      "node cli/agent-demo.js --fresh   # ou votre client MCP sur node cli/mcp.js",
+      "```",
+      "",
+      "**Ce qui a été ajouté**",
+      "",
+      "- `cli/mcp-live.js` — serveur HTTP zéro dépendance (port 8766) : il surveille `mcp-activity.jsonl` (rempli automatiquement par `mcp.js`) et expose `/api/activity` (journal) + `/api/replay?i=N` qui **rejoue l'appel contre les vrais moteurs** (`core.js`) pour produire des frames : trajectoire parking (voiture, place cible, voitures garées, trafic), placement Plan de Table invité par invité avec ambiance progressive, partie Cuisto Dingo tick par tick.",
+      "- `cli/mcp-live.html` — la page : canvas animé + liste des appels à droite (clic pour rejouer), mode **LIVE** (par défaut) qui enfile automatiquement chaque nouvel appel dès son arrivée, vitesse ×1 à ×16, \"▶ tout rejouer\", pause. Codes couleur par jeu, ✖ sur les erreurs.",
+      "- `cli/mcp.js` — limite de troncature des args relevée à 10 000 caractères pour que les scripts de conduite restent rejouables en entier.",
+      "",
+      "**Tests effectués en live** : serveur lancé, 4 sessions d'agent jouées via MCP pendant qu'il tournait — le journal est monté de 49 à 73 événements, visible poll par poll (avec le plateau de 13 s pendant le `parking_solve`). Replays vérifiés : parking → 131 frames, trajet (650,720)→(665,220) ; plan → 8 frames, ambiance 92 % ≥ seuil ✅ ; cuisto play/auto → frames avec joueur qui bouge ; photo ; erreurs bien rendues. Syntaxe du JS client validée, `check-coverage` toujours au-dessus des seuils. Le serveur de test est arrêté.",
+      "",
+      "Voulez-vous que je committe ça (avec les nouveaux `events/` et le journal enrichi) ?"
+    ]
+  }
+}

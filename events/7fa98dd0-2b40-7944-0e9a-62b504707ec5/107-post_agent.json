@@ -1,0 +1,30 @@
+{
+  "seq": 107,
+  "received_at": "2026-12-07T09:04:11.334581+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-4f49684c6d89e1d86df80cb563f0fc0d",
+    "response_text": [
+      "Committé ✅ — `f168901` sur `main` :",
+      "",
+      "```",
+      "feat(mcp): journal d'activité du serveur MCP + visualisation HTML (mcp-viz.html)",
+      "246 fichiers, +15837/-1",
+      "```",
+      "",
+      "Le commit contient :",
+      "- `cli/mcp.js` modifié (journal JSONL de l'activité MCP)",
+      "- `cli/mcp-viz.js` nouveau (générateur de la page)",
+      "- `mcp-activity.jsonl` + `mcp-viz.html` (données de démo : 2 sessions, 27 appels)",
+      "- les nouveaux logs `events/` des sessions courantes, comme le veut l'AGENTS.md du projet",
+      "",
+      "Arbre de travail propre après le commit. Pas de push effectué — dites-moi si vous voulez l'envoyer sur le remote."
+    ]
+  }
+}

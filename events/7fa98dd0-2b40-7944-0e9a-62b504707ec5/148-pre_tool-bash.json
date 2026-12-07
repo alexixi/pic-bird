@@ -1,0 +1,25 @@
+{
+  "seq": 148,
+  "received_at": "2026-12-07T09:50:48.314635+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1xenHPmJj",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "for i in 36 35 37 38 33 39 18; do curl -s \"http://127.0.0.1:8766/api/replay?i=$i\" | node -e \"",
+        "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{",
+        "  const r=JSON.parse(d);",
+        "  const f=r.frames||[];",
+        "  console.log('#$i', r.kind, '| tool='+r.tool, '| frames='+f.length, f.length?('t0='+JSON.stringify(f[0]).slice(0,90)):'', '| result='+JSON.stringify(r.result||r.error||'').slice(0,110));",
+        "})\"; done"
+      ]
+    }
+  }
+}

@@ -38,13 +38,14 @@ function logActivity(entry) {
   } catch (e) { /* un log défaillant ne doit jamais casser le protocole */ }
 }
 
-// Tronque les longues valeurs (scripts de conduite, etc.) pour le journal.
+// Tronque les très longues valeurs pour le journal (limite haute : les scripts
+// de conduite / placements doivent rester rejouables en entier par mcp-live).
 function summarizeArgs(args) {
   if (!args || typeof args !== 'object') return args;
   const out = {};
   for (const k of Object.keys(args)) {
     const v = args[k];
-    out[k] = (typeof v === 'string' && v.length > 120) ? v.slice(0, 120) + '…' : v;
+    out[k] = (typeof v === 'string' && v.length > 10000) ? v.slice(0, 10000) + '…' : v;
   }
   return out;
 }

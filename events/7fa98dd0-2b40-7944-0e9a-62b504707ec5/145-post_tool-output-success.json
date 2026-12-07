@@ -1,0 +1,38 @@
+{
+  "seq": 145,
+  "received_at": "2026-12-07T09:50:35.052822+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:132:DfmwTgFA4:1:tool:1",
+    "tool_input": {
+      "from": "end",
+      "processId": "process-827994fe6225-dee631b65746f243890d0e23",
+      "waitMs": 800
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 332,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 332,
+      "output": [
+        "Pic'Bird MCP live — http://localhost:8766\r",
+        "Journal surveillé : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-activity.jsonl (rempli automatiquement par cli/mcp.js quand un agent joue)\r",
+        "Astuce : dans un autre terminal, lancez un agent MCP, ex. : node cli/agent-demo.js ou votre client MCP sur node cli/mcp.js\r",
+        ""
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-827994fe6225-dee631b65746f243890d0e23",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

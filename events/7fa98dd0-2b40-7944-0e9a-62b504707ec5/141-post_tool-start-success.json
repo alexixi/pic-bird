@@ -1,0 +1,25 @@
+{
+  "seq": 141,
+  "received_at": "2026-12-07T09:50:31.517159+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:130:uyl8WaIyb:0:tool:0",
+    "tool_input": {
+      "command": "node cli/mcp-live.js --port 8766",
+      "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-827994fe6225-dee631b65746f243890d0e23",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 1568
+  }
+}

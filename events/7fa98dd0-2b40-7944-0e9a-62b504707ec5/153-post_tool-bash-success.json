@@ -1,0 +1,39 @@
+{
+  "seq": 153,
+  "received_at": "2026-12-07T09:51:19.755722+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FKE4pwcYj",
+    "tool_input": {
+      "timeout": 30,
+      "command": "for k in 1 2 3 4 5 6 7 8; do C=$(curl -s -m 3 http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{const j=JSON.parse(d);const c=j.entries.filter(e=>e.event==='call');console.log(j.count+' events, '+c.length+' calls, dernier: '+(c.length?c[c.length-1].tool+' ok='+c[c.length-1].ok:'-'))}catch(e){console.log('?')}})\"); echo \"poll $k: $C\"; sleep 1; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "for k in 1 2 3 4 5 6 7 8; do C=$(curl -s -m 3 http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{const j=JSON.parse(d);const c=j.entries.filter(e=>e.event==='call');console.log(j.count+' events, '+c.length+' calls, dernier: '+(c.length?c[c.length-1].tool+' ok='+c[c.length-1].ok:'-'))}catch(e){console.log('?')}})\"); echo \"poll $k: $C\"; sleep 1; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "poll 1: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 2: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 3: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 4: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 5: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 6: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 7: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        "poll 8: 49 events, 41 calls, dernier: picbird_cuisto_status ok=true",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9195
+  }
+}

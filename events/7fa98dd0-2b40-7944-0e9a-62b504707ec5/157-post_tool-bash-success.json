@@ -1,0 +1,45 @@
+{
+  "seq": 157,
+  "received_at": "2026-12-07T09:51:49.304196+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jAiXxv7fm",
+    "tool_input": {
+      "timeout": 40,
+      "command": "for k in $(seq 1 14); do C=$(curl -s -m 3 http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{const j=JSON.parse(d);const c=j.entries.filter(e=>e.event==='call');console.log(j.count+' events, '+c.length+' calls, dernier: '+(c.length?c[c.length-1].tool:'-'))}catch(e){console.log('?')}})\"); echo \"poll $k: $C\"; sleep 1.3; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "for k in $(seq 1 14); do C=$(curl -s -m 3 http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{const j=JSON.parse(d);const c=j.entries.filter(e=>e.event==='call');console.log(j.count+' events, '+c.length+' calls, dernier: '+(c.length?c[c.length-1].tool:'-'))}catch(e){console.log('?')}})\"); echo \"poll $k: $C\"; sleep 1.3; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "poll 1: 60 events, 51 calls, dernier: picbird_plan_validate",
+        "poll 2: 64 events, 55 calls, dernier: picbird_plan_score",
+        "poll 3: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 4: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 5: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 6: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 7: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 8: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 9: 66 events, 57 calls, dernier: picbird_parking_state",
+        "poll 10: 69 events, 60 calls, dernier: picbird_cuisto_info",
+        "poll 11: 73 events, 63 calls, dernier: picbird_status",
+        "poll 12: 73 events, 63 calls, dernier: picbird_status",
+        "poll 13: 73 events, 63 calls, dernier: picbird_status",
+        "poll 14: 73 events, 63 calls, dernier: picbird_status",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 20665
+  }
+}

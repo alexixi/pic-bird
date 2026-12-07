@@ -1,0 +1,50 @@
+{
+  "seq": 125,
+  "received_at": "2026-12-07T09:06:46.118390+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "etyx7C4mA",
+    "tool_input": {
+      "file_path": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "new_string": [
+        "// Tronque les très longues valeurs pour le journal (limite haute : les scripts",
+        "// de conduite / placements doivent rester rejouables en entier par mcp-live).",
+        "function summarizeArgs(args) {",
+        "  if (!args || typeof args !== 'object') return args;",
+        "  const out = {};",
+        "  for (const k of Object.keys(args)) {",
+        "    const v = args[k];",
+        "    out[k] = (typeof v === 'string' && v.length > 10000) ? v.slice(0, 10000) + '…' : v;",
+        "  }",
+        "  return out;",
+        "}"
+      ],
+      "old_string": [
+        "// Tronque les longues valeurs (scripts de conduite, etc.) pour le journal.",
+        "function summarizeArgs(args) {",
+        "  if (!args || typeof args !== 'object') return args;",
+        "  const out = {};",
+        "  for (const k of Object.keys(args)) {",
+        "    const v = args[k];",
+        "    out[k] = (typeof v === 'string' && v.length > 120) ? v.slice(0, 120) + '…' : v;",
+        "  }",
+        "  return out;",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/cli/mcp.js",
+      "lines_changed": 11,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 38
+  }
+}

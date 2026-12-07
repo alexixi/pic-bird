@@ -1,0 +1,16 @@
+{
+  "seq": 109,
+  "received_at": "2026-12-07T09:04:11.945225+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-12b2d45621aacaa5348a038b0dee88f7",
+    "input_kind": "user",
+    "prompt": "Maintenant je veux voir les parties se jouer devant moi"
+  }
+}

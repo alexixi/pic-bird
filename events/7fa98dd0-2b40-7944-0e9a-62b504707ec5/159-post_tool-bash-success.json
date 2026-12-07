@@ -1,0 +1,50 @@
+{
+  "seq": 159,
+  "received_at": "2026-12-07T09:51:58.851461+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pIDEKO6hJ",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node -e \"",
+        "const fs=require('fs');",
+        "const html=fs.readFileSync('cli/mcp-live.html','utf8');",
+        "const m=html.match(/<script>([\\s\\S]*)<\\/script>/);",
+        "fs.writeFileSync('/tmp/client-live.js', m[1]);",
+        "console.log('script extrait:', m[1].length, 'caractères');",
+        "\" && node --check /tmp/client-live.js && echo \"JS CLIENT SYNTAXE OK\" && curl -s http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);const c=j.entries.map((e,i)=>({i,...e})).filter(e=>e.event==='call');const last=c.filter(e=>e.tool==='picbird_parking_drive').pop();console.log('dernier parking drive: index', last.i, 'ok='+last.ok, 'script len='+last.args.script.length)})\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && node -e \"",
+        "const fs=require('fs');",
+        "const html=fs.readFileSync('cli/mcp-live.html','utf8');",
+        "const m=html.match(/<script>([\\s\\S]*)<\\/script>/);",
+        "fs.writeFileSync('/tmp/client-live.js', m[1]);",
+        "console.log('script extrait:', m[1].length, 'caractères');",
+        "\" && node --check /tmp/client-live.js && echo \"JS CLIENT SYNTAXE OK\" && curl -s http://127.0.0.1:8766/api/activity | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);const c=j.entries.map((e,i)=>({i,...e})).filter(e=>e.event==='call');const last=c.filter(e=>e.tool==='picbird_parking_drive').pop();console.log('dernier parking drive: index', last.i, 'ok='+last.ok, 'script len='+last.args.script.length)})\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "script extrait: 15900 caractères",
+        "JS CLIENT SYNTAXE OK",
+        "dernier parking drive: index 67 ok=true script len=344",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 648
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 116,
+  "received_at": "2026-12-07T09:05:16.517140+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PCt3EbKR6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird && ls src/js && ls src/js/parking-panic src/js/plan-de-table src/js/cuisto-dingo 2>/dev/null && grep -n \"world\\|spots\\|parked\\|start\" src/js/parking-panic/levels.js | head -20"
+    }
+  }
+}

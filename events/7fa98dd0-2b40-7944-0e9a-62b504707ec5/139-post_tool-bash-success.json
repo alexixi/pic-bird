@@ -1,0 +1,38 @@
+{
+  "seq": 139,
+  "received_at": "2026-12-07T09:50:15.850023+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "transcript_path": "/home/alexisgb/.vibe-enseirb/logs/session/unified/7fa98dd0-2b40-7944-0e9a-62b504707ec5",
+    "cwd": "/home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ogDh4jNt6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cat /tmp/mcp-live.pid; ps aux | grep -v grep | grep mcp-live; echo \"---log---\"; cat /tmp/mcp-live.log; echo \"---curl---\"; curl -s -m 3 http://127.0.0.1:8766/api/activity | head -c 200; echo"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cat /tmp/mcp-live.pid; ps aux | grep -v grep | grep mcp-live; echo \"---log---\"; cat /tmp/mcp-live.log; echo \"---curl---\"; curl -s -m 3 http://127.0.0.1:8766/api/activity | head -c 200; echo",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "PID 78414",
+        "---log---",
+        "Pic'Bird MCP live — http://localhost:8766",
+        "Journal surveillé : /home/alexisgb/Documents/enseirb/Semestre9/agentique/pic-bird/mcp-activity.jsonl (rempli automatiquement par cli/mcp.js quand un agent joue)",
+        "Astuce : dans un autre terminal, lancez un agent MCP, ex. : node cli/agent-demo.js ou votre client MCP sur node cli/mcp.js",
+        "---curl---",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 139
+  }
+}
